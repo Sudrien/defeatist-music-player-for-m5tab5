@@ -113,7 +113,6 @@
 #include "screendim.h"
 #include "powerdown.h"           /* 6000 */
 #include "nvsns.h"              /* 6006 */
-#include "shim_import.h"         /* 8068 */
 #include "defeatist.h"            /* 8074: defeatist_main() */
 #include "rtc8130.h"             /* 6003 */
 #include "sleeptimer.h"

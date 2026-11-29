@@ -58,11 +58,11 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "gfx.h"
-#include "launcher.h"
+#include "feckless_launcher.h"
 #include "lcd.h"
 #include "nvs_handler.h"
 #include "nvsns.h"
-#include "shim_import.h"
+#include "feckless_shim_import.h"
 #include "storage.h"
 #include "storage_io.h"
 #include "tab5io.h"
@@ -255,8 +255,8 @@ void app_main(void)
 
     /* 8068: M5Launcher's saved networks, once, before the radio asks for
      * any. Does nothing unless a launcher booted this from a slot and no
-     * network is saved yet (shim_import.h); the card is up by now. */
-    if (nvs_err == ESP_OK) (void)shim_import_launcher_wifi(DEFEATIST_NVS_NS);
+     * network is saved yet (feckless_shim_import.h); the card is up by now. */
+    if (nvs_err == ESP_OK) (void)feckless_shim_import_launcher_wifi(DEFEATIST_NVS_NS);
 
     /* u-defeatist-0028: the panel, gfx and touch, on core 0, before the box
      * is sized. The player's own inits find them up and return ESP_OK. */
@@ -306,8 +306,8 @@ void app_main(void)
                                            : wish == FECKLESS_BOX_WISH_LAUNCHER  ? ", asking for the launcher"
                                            : wish == FECKLESS_BOX_WISH_RESTART   ? ", asking to start again" : "");
         if (wish == FECKLESS_BOX_WISH_RESTART) esp_restart();
-        if (wish != FECKLESS_BOX_WISH_POWER_OFF && launcher_present()) {
-            launcher_exit_to_launcher();            /* back to M5Launcher; no return */
+        if (wish != FECKLESS_BOX_WISH_POWER_OFF && feckless_launcher_present()) {
+            feckless_launcher_exit();                /* back to M5Launcher; no return */
         }
         power_off();
     }

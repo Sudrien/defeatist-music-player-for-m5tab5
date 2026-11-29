@@ -20,7 +20,7 @@
 
 #include "ui.h"
 #include "i18n.h"         /* 6017 */
-#include "launcher.h"   /* launcher_present(), launcher_exit_to_launcher() */
+#include "feckless_launcher.h"   /* feckless_launcher_present(), feckless_launcher_exit() */
 #include "hotspot.h"    /* u-defeatist-0053 */
 #include "waveform.h"
 #include "varispeed.h"       /* 6076 */
@@ -2155,13 +2155,13 @@ bool ui_in_art(int x, int y)
  * the right block of row 9, where the battery icon used to be and
  * directly above the battery words on the status line. Shown only when
  * we were launched from Launcher; on a standalone flash there is nothing
- * to return to. launcher_present() is a partition-table lookup whose
+ * to return to. feckless_launcher_present() is a partition-table lookup whose
  * answer cannot change at runtime, so it is cached.
  */
 static bool launcher_here(void)
 {
     static int cached = -1;
-    if (cached < 0) cached = launcher_present() ? 1 : 0;
+    if (cached < 0) cached = feckless_launcher_present() ? 1 : 0;
     return cached == 1;
 }
 
@@ -2999,7 +2999,7 @@ ui_action_t ui_touch(const ui_state_t *st, bool down, int x, int y)
             const int which = s_confirm;
             s_confirm = CONFIRM_NONE;
             if (ok && which == CONFIRM_EXIT) {
-                launcher_exit_to_launcher();   /* no return when under Launcher */
+                feckless_launcher_exit();   /* no return when under Launcher */
             } else if (ok && which == CONFIRM_POWER) {
                 act.kind = UI_ACTION_POWER_OFF;
             }

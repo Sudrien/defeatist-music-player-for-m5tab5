@@ -69,6 +69,7 @@
 #include "esp_partition.h"
 #include "esp_sleep.h"
 #include "esp_system.h"   /* u-defeatist-0025: esp_restart */
+#include "feckless_launcher.h"   /* u-defeatist-0059: the weak hook this overrides */
 #include "driver/i2c_master.h"
 #include "lwip/inet.h"
 #include "lwip/netdb.h"
@@ -133,7 +134,7 @@ esp_err_t esp_netif_dhcps_option(esp_netif_t *n, esp_netif_dhcp_option_mode_t op
  * back. Without it every lookup was NULL, launcher_present() false, and
  * Exit to Launcher was hidden: power off was the only way out.
  *
- * launcher.c, the only caller in this ELF, compares the pointers and never
+ * feckless_launcher.c, the only caller in this ELF, compares the pointers and never
  * reads through them; the entries are filled in all the same, so anything
  * that did would read a plausible, empty, unencrypted app slot. */
 static const esp_partition_t s_box_factory = {
@@ -193,10 +194,10 @@ void esp_deep_sleep_start(void)
     esp_restart();
 }
 
-/* launcher.c's hook, before its restart: back to the launcher's menu, not
- * a power off (u-defeatist-0055). The trusted build has launcher.c's weak
- * one, which does nothing. */
-void launcher_before_restart(void)
+/* feckless_launcher's hook, before its restart: back to the launcher's
+ * menu, not a power off (u-defeatist-0055). The trusted .bin has
+ * feckless_launcher's weak one, which does nothing. */
+void feckless_launcher_before_restart(void)
 {
     feckless_box_end_wish(BOX_WISH_LAUNCHER);
 }

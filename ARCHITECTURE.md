@@ -31228,3 +31228,38 @@ The margin is small. The next patch that adds code may need room:
 
 *Checked:* the table's offsets (app1 ends at 0x610000, where ffat
 starts). *Not checked:* a build with it; a board.
+
+### u-defeatist-0059 -- the launcher layer and the Wi-Fi import go to feckless
+
+The launcher-presence decision (8067) and the alternate-launcher Wi-Fi
+import (8068) were the shim's, not the player's, and every standalone app
+wants them the same way. They are feckless-libs' now (u-feckless-0089):
+`feckless_launcher` and `feckless_shim_import`.
+
+Gone from `main/`: `launcher.c`, `launcher.h`, `launcherpresence.h`,
+`shim_import.c`, `shim_import.h`, and `texttest/launcherpresencetest.c`
+(the decision's host test is `feckless_launcher`'s now). The manifest pins
+the two components; `idf.py update-dependencies` moves the lock.
+
+- **The shim's `.bin`** (`standalone.c`) calls
+  `feckless_shim_import_launcher_wifi()`, `feckless_launcher_present()` and
+  `feckless_launcher_exit()`. Its component list drops the two files and
+  adds both components.
+- **The ELF** (`ui.c`'s Exit button) calls `feckless_launcher_present()` /
+  `_exit()`, so the ELF requires `feckless_launcher`. As before, the box
+  cannot touch the partition table: `absent.c` fakes esp_ota/esp_partition
+  (u-defeatist-0025), and `feckless_launcher`'s calls resolve to those
+  fakes -- the same arrangement that `launcher.c` had when it was in the
+  ELF. `absent.c` now overrides `feckless_launcher_before_restart()`.
+- `player.c` had a stale `#include "shim_import.h"` with no call behind it;
+  removed. The import never belonged in the app, and still does not: it is
+  shim-only and the ELF never links `feckless_shim_import`.
+
+Behaviour is unchanged: the same detection, the same one-shot import before
+the radio, the same vendored AES and run-time key recovery -- only their
+home moved.
+
+*Checked:* the rename left no stale `launcher_*`/`shim_import_*` call
+(`git grep`, bar one history comment); the texttest Makefile no longer
+names the launcher test and still parses. *Not checked:* an ESP-IDF build
+(needs the new pins resolved first); a board.

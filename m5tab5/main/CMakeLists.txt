@@ -23,7 +23,7 @@ idf_build_get_property(_dmp_elf DEFEATIST_ELF)
 
 if(NOT _dmp_elf)
     idf_component_register(
-        SRCS "standalone.c" "shim_import.c" "nvsns.c" "launcher.c"
+        SRCS "standalone.c" "nvsns.c"   # u-defeatist-0059: launcher.c + shim_import.c are feckless_launcher + feckless_shim_import now
         INCLUDE_DIRS "."
         PRIV_REQUIRES feckless_abi feckless_abi_storage feckless_abi_network
                       feckless_abi_nvs feckless_abi_image feckless_abi_crypto
@@ -33,6 +33,7 @@ if(NOT _dmp_elf)
                       feckless_network_handler feckless_nvs_handler ${DMP_JSON}
                       feckless_umode feckless_box_calls       # u-defeatist-0028: the box
                       feckless_graphics_handler               # u-defeatist-0028: the panel first
+                      feckless_launcher feckless_shim_import   # u-defeatist-0059
     )
     if(NOT CMAKE_BUILD_EARLY_EXPANSION)
         include(ExternalProject)
@@ -121,7 +122,7 @@ idf_component_register(
        "browser.c" "panel.c" "i18n.c" "i18n_tab.c" "duration.c" "cbrseek.c" "flacseek.c" "oggseek.c" "tsseek.c" "mp4seek.c" "waveform.c" "replaygain.c" "loudness.c"
          "portal.c" "portalweb.c" "dnsreply.c"
          "sleeppage.c" "streamprobe.c" "netstream.c" "netdec.c" "stations.c" "favorites.c" "starred.c" "streamgain.c" "radiobrowser.c" "bench.c" "cuedir.c" "cardtime.c" "mediacat.c" "mediawalk.c" "mediasync.c" "medialib.c" "mediadir.c" "rateconv.c" "varispeed.c" "fx.c" "radiokeep.c" "heapmap.c" "flacenc.c" "recorder.c" "beam.c"
-         "mpdqueue.c" "mpdproto.c" "mpdfilter.c" "casefold_tab.c" "mpduri.c" "mpdmode.c" "mpdidle.c" "mpd.c" "uireq.c" "m3uline.c" "urlclean.c" "remote.c" "approve.c" "podindex.c" "poddl.c" "remoteproto.c" "wifijoin.c" "launcher.c"
+         "mpdqueue.c" "mpdproto.c" "mpdfilter.c" "casefold_tab.c" "mpduri.c" "mpdmode.c" "mpdidle.c" "mpd.c" "uireq.c" "m3uline.c" "urlclean.c" "remote.c" "approve.c" "podindex.c" "poddl.c" "remoteproto.c" "wifijoin.c"
          "netform.c" "wifiadd.c"   # u-defeatist-0048: adding a network on the screen
          "hotspot.c"               # u-defeatist-0049: Wi-Fi off / on / hotspot
          "elf_main.c" "absent.c"     # u-defeatist-0028: the box's entry; what a box does not answer
@@ -136,7 +137,8 @@ idf_component_register(
              usb usb_host_msc usb_host_uac esp_timer lwip ${DMP_JSON}
              nvs_flash esp_netif esp_event esp_http_server esp_https_server esp_http_client mbedtls
              esp_usbh_asix iot_eth iot_usbh_ecm iot_usbh_cdc
-             app_update spi_flash   # launcher.c: esp_ota_ops + esp_partition
+             app_update spi_flash   # u-defeatist-0059: absent.c fakes esp_ota_ops + esp_partition for feckless_launcher
+             feckless_launcher   # u-defeatist-0059: ui.c's exit button; its esp_* calls hit absent.c's fakes
              feckless_network_handler feckless_storage_handler   # 6053
              feckless_nvs_handler   # 8064
              feckless_drivers   # 6054

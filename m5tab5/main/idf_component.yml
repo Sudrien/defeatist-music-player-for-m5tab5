@@ -265,3 +265,15 @@ dependencies:
     git: https://github.com/Sudrien/feckless-libs-for-m5tab5.git
     path: components/feckless_keyboard
     version: "umode"
+  # u-defeatist-0059: the launcher layer and the alternate-launcher Wi-Fi
+  # import left this app's main/ for feckless-libs (its u-feckless-0089).
+  # feckless_launcher goes into both builds (the ELF's esp_* calls hit
+  # absent.c's fakes); feckless_shim_import only into the shim's .bin.
+  feckless_launcher:
+    git: https://github.com/Sudrien/feckless-libs-for-m5tab5.git
+    path: components/feckless_launcher
+    version: "umode"
+  feckless_shim_import:
+    git: https://github.com/Sudrien/feckless-libs-for-m5tab5.git
+    path: components/feckless_shim_import
+    version: "umode"

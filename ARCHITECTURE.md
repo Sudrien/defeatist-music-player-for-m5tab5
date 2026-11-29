@@ -31206,3 +31206,25 @@ launcher decides its own slot.
 ESP-IDF build, the size it reaches, a board. What to look for:
 `app_check_size`'s size under 0x300000, then on the board `the player
 inflated: ...` followed by `the player in a box of N KB`.
+
+### u-defeatist-0058 -- two 3 MB app slots again
+
+`partitions.csv` is the Arduino core's app3M_fat9M_16MB again: `app0`
+(ota_0) and `app1` (ota_1), 0x300000 each, as before 8142. With
+u-defeatist-0057 the .bin is
+
+    defeatist_music_player_for_m5tab5.bin binary size 0x2ff9f0 bytes.
+
+which is 0x610 bytes (1,552) under 3 MB. `app_check_size` now checks
+against 3 MB itself, so the build is what says when it has grown past
+it. nvs, otadata, ffat and coredump keep their offsets and sizes, so
+settings and the flash FAT survive. **Flashing this table over a 6 MB
+app0 cuts it in half**: flash the whole image (`idf.py flash`, or the
+standalone .bin at 0x0), not the app alone.
+
+The margin is small. The next patch that adds code may need room:
+8095's silent asserts and checks (put back by u-defeatist-0037), or
+`-Os` for files that don't need speed.
+
+*Checked:* the table's offsets (app1 ends at 0x610000, where ffat
+starts). *Not checked:* a build with it; a board.

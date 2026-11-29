@@ -1,13 +1,14 @@
-# Was the Arduino core's app3M_fat9M_16MB scheme, so an IDF build and an
-# Arduino build could share a board without invalidating each other's flash.
-# 8142: the image outgrew app0's 3 MB, so app1 (the second OTA slot, which
-# nothing here writes) is gone for now and app0 has its 6 MB. nvs, otadata,
-# ffat and coredump are where they were, so the flash FAT partition and the saved
-# settings survive the change; an Arduino build's app1 does not.
+# The Arduino core's app3M_fat9M_16MB scheme, so an IDF build and an
+# Arduino build -- and the launchers that install into it -- can share a
+# board without invalidating each other's flash. 8142 had made app0 6 MB;
+# u-defeatist-0058 puts app1 back, now that the .bin fits 3 MB again
+# (u-defeatist-0057's compressed ELF). nvs, otadata, ffat and coredump
+# never moved, so settings and the flash FAT survive either way.
 #
 # Name,   Type, SubType, Offset,   Size,     Flags
 nvs,      data, nvs,     0x9000,   0x5000,
 otadata,  data, ota,     0xe000,   0x2000,
-app0,     app,  ota_0,   0x10000,  0x600000,
+app0,     app,  ota_0,   0x10000,  0x300000,
+app1,     app,  ota_1,   0x310000, 0x300000,
 ffat,     data, fat,     0x610000, 0x9E0000,
 coredump, data, coredump,0xFF0000, 0x10000,

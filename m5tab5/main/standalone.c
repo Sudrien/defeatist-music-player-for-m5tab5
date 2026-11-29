@@ -47,6 +47,7 @@
 #include "driver/usb_serial_jtag.h"      /* 5082: the console TX buffer */
 #include "driver/usb_serial_jtag_vfs.h"
 #include "esp_heap_caps.h"
+#include "miniz.h"                 /* u-defeatist-0057: esp_rom's, the ROM's tinfl */
 #include "esp_log.h"
 #include "esp_sleep.h"
 #include "esp_system.h"
@@ -71,8 +72,10 @@
 static const char *TAG = "standalone";
 
 /* The player: elf_loader's embed of build/elf/defeatist_player.app.elf. */
-extern const uint8_t elf_start[] asm("_binary_defeatist_player_app_elf_start");
-extern const uint8_t elf_end[]   asm("_binary_defeatist_player_app_elf_end");
+/* u-defeatist-0057: the ELF's length (4 bytes, little-endian), then the
+ * ELF as a zlib stream; inflated by inflate_elf() below. */
+extern const uint8_t elfz_start[] asm("_binary_defeatist_player_app_elfz_start");
+extern const uint8_t elfz_end[]   asm("_binary_defeatist_player_app_elfz_end");
 
 /* u-defeatist-0028: the box. The largest free PSRAM block less 2 MB for this
  * firmware, measured after the panel's framebuffer is taken, and at most
@@ -81,6 +84,40 @@ extern const uint8_t elf_end[]   asm("_binary_defeatist_player_app_elf_end");
  * its three PCM rings 10.5 MB (BOX.md). */
 #define BOX_MARGIN      (2u << 20)
 #define BOX_MAX         (24u << 20)
+
+/* u-defeatist-0057: the embedded ELF into PSRAM, or NULL. The decompressor
+ * (about 11 KB) on the heap, not this task's stack. The caller frees the
+ * ELF once it is loaded: the load copies it into the box. */
+static uint8_t *inflate_elf(size_t *len)
+{
+    const size_t zlen = (size_t)(elfz_end - elfz_start);
+    if (zlen < 4) return NULL;
+    const size_t want = (size_t)elfz_start[0] | (size_t)elfz_start[1] << 8 |
+                        (size_t)elfz_start[2] << 16 | (size_t)elfz_start[3] << 24;
+    uint8_t *out = heap_caps_malloc(want, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    tinfl_decompressor *d = heap_caps_malloc(sizeof *d, MALLOC_CAP_DEFAULT);
+    if (!out || !d) {
+        ESP_LOGE(TAG, "no room to inflate the player: %u bytes", (unsigned)want);
+        heap_caps_free(out);
+        heap_caps_free(d);
+        return NULL;
+    }
+    tinfl_init(d);
+    size_t in_n = zlen - 4, out_n = want;
+    const tinfl_status st = tinfl_decompress(d, elfz_start + 4, &in_n, out, out, &out_n,
+                                             TINFL_FLAG_PARSE_ZLIB_HEADER |
+                                             TINFL_FLAG_USING_NON_WRAPPING_OUTPUT_BUF);
+    heap_caps_free(d);
+    if (st != TINFL_STATUS_DONE || out_n != want) {
+        ESP_LOGE(TAG, "the player would not inflate (status %d, %u of %u bytes)",
+                 (int)st, (unsigned)out_n, (unsigned)want);
+        heap_caps_free(out);
+        return NULL;
+    }
+    ESP_LOGI(TAG, "the player inflated: %u -> %u bytes", (unsigned)zlen, (unsigned)want);
+    *len = want;
+    return out;
+}
 #define BOX_STACK       (64 * 1024)         /* app_main's, in the box */
 #define BOX_CORE        (1)                 /* not the panel's */
 
@@ -234,6 +271,9 @@ void app_main(void)
      * first, which a window needs. NVS in the player's namespace only:
      * the saved networks and everything else stay out of its reach. */
     feckless_umode_guard_unroute();
+    size_t elf_len = 0;
+    uint8_t *const elf = inflate_elf(&elf_len);
+    if (!elf) return;
     const size_t big = heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM);
     size_t box = big > BOX_MARGIN ? big - BOX_MARGIN : 0;
     if (box > BOX_MAX) box = BOX_MAX;
@@ -243,8 +283,9 @@ void app_main(void)
     uint32_t n;
     const feckless_umode_call_t *calls = feckless_box_calls_v1(&n);
     feckless_umode_app_t *app = NULL;
-    const esp_err_t err = feckless_umode_load(elf_start, (size_t)(elf_end - elf_start), calls, n,
+    const esp_err_t err = feckless_umode_load(elf, elf_len, calls, n,
                                               (uint32_t)box, BOX_STACK, &app);
+    heap_caps_free(elf);
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "the player would not load in a box of %u KB: %s",
                  (unsigned)(box / 1024), esp_err_to_name(err));

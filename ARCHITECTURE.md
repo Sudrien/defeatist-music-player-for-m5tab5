@@ -31167,3 +31167,42 @@ host, nor has any of it run on the board.
 *Checked:* `git grep boxwin` finds only `ARCHITECTURE.md`'s history.
 `idf.py build` in `m5tab5/` is unaffected: boxwin was never part of it.
 *Not checked:* a build after the change (nothing it builds changed).
+
+### u-defeatist-0057 -- the embedded ELF compressed, for a 3 MB slot
+
+The umode build's .bin was 0x347940 bytes (0x2b86c0 free of app0's
+6 MB). Other launchers (bmorcelli/Launcher, M5Launcher) install into a
+3 MB slot, 0x300000, so it was about 290 KB over. Debug symbols were
+never in it: the ELF is stripped before it is embedded, its symbols go
+to `defeatist_player.app.elf.debug` beside it (u-defeatist-0039), and an
+app image carries only loaded sections. The embedded ELF is the
+largest single piece, at more than a megabyte.
+
+- **`main/CMakeLists.txt`**: the ELF is embedded as
+  `defeatist_player.app.elfz`: its length in 4 bytes, little-endian,
+  then the ELF as a zlib stream at level 9. ESP-IDF's Python writes it
+  after the ELF's build. `build/defeatist_player.app.elf`, the file
+  another launcher (Avoidant) is given, is the plain ELF as before.
+- **`main/standalone.c`**: `inflate_elf()` inflates it into PSRAM with
+  the ROM's `tinfl_decompress` (in the P4's ROM on every revision:
+  `esp32p4.rom.ld` and `esp32p4.rom.eco0_4.ld`, IDF 6.1), with the
+  decompressor on the heap. Its result goes to `feckless_umode_load()`
+  and is freed after it, as Avoidant frees a file it loaded (the load
+  relocates the image into the box). The box is sized after the
+  inflate, so it is smaller by the ELF while that is allocated. At
+  24 MB of a 32 MB board, BOX_MAX is usually what limits it anyway.
+  Log: `the player inflated: Z -> N bytes`.
+
+How much it saves isn't known until a build. RISC-V code and string
+tables usually compress to about half, which would be enough. If
+`app_check_size` still reports more than 0x300000, the next levers are
+8095's: silent asserts and checks (u-defeatist-0037 put them back),
+and `-Os` for the player's files that aren't timing-critical. Getting
+under 3 MB doesn't shrink app0, which stays 6 MB here. The other
+launcher decides its own slot.
+
+*Checked:* nothing compiled here. The ROM symbols and `miniz.h`'s
+`tinfl_init`/flags were read from release/v6.1. *Not checked:* an
+ESP-IDF build, the size it reaches, a board. What to look for:
+`app_check_size`'s size under 0x300000, then on the board `the player
+inflated: ...` followed by `the player in a box of N KB`.

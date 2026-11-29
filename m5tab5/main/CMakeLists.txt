@@ -96,8 +96,21 @@ if(NOT _dmp_elf)
             COMMAND ${CMAKE_COMMAND} -E copy_if_different "${_elf}.debug" "${_build_dir}/defeatist_player.app.elf.debug"
             VERBATIM)
 
-        # elf_loader's: 4-byte aligned, as esp_elf_relocate() wants it.
-        elf_embed_aligned_binary(${COMPONENT_LIB} "${_elf}" BINARY)
+        # u-defeatist-0057: embedded compressed, so the .bin fits a 3 MB
+        # slot for other launchers. The file is the ELF's length, 4 bytes
+        # little-endian, then a zlib stream; standalone.c inflates it into
+        # PSRAM with the ROM's tinfl before the load. The ELF a launcher is
+        # given (build/defeatist_player.app.elf) is the plain one.
+        idf_build_get_property(_python PYTHON)
+        set(_elfz "${_build_dir}/defeatist_player.app.elfz")
+        add_custom_command(OUTPUT "${_elfz}"
+            COMMAND ${_python} -c "import sys,zlib,struct; d=open(sys.argv[1],'rb').read(); open(sys.argv[2],'wb').write(struct.pack('<I',len(d))+zlib.compress(d,9))" "${_elf}" "${_elfz}"
+            DEPENDS defeatist_elf "${_elf}"
+            COMMENT "Compressing defeatist_player.app.elf"
+            VERBATIM)
+        add_custom_target(defeatist_elfz DEPENDS "${_elfz}")
+        add_dependencies(${COMPONENT_LIB} defeatist_elfz)
+        target_add_binary_data(${COMPONENT_LIB} "${_elfz}" BINARY)
     endif()
     return()
 endif()

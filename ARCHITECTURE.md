@@ -31263,3 +31263,19 @@ home moved.
 (`git grep`, bar one history comment); the texttest Makefile no longer
 names the launcher test and still parses. *Not checked:* an ESP-IDF build
 (needs the new pins resolved first); a board.
+
+### u-defeatist-0060 -- the saved networks move to the app-neutral store
+
+`standalone.c` gave `feckless_net_start` `nvs_ns = DEFEATIST_NVS_NS`, so the
+credential list lived in this app's own "defeatist" NVS namespace -- the
+list the whole fleet shared, but named for one of its users. It now passes
+`nvs_ns = NULL` (feckless-libs' shared `WIFISTORE_NS`, u-feckless-0090) and
+`migrate_from_ns = DEFEATIST_NVS_NS`, so the "defeatist" list is copied into
+the shared store once, on first boot, and nothing saved before is lost.
+
+`DEFEATIST_NVS_NS` still names the app's own NVS everywhere else -- the box's
+namespace and the import's tried-once marker -- which is correctly keyed to
+the app; only the credential store left it.
+
+*Checked:* the struct passes NULL + the old namespace; feckless does the
+move. *Not checked:* an ESP-IDF build; the migration on a board.

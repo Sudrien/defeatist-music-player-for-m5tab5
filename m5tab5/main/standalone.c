@@ -249,7 +249,8 @@ void app_main(void)
         .exp2                  = tab5io_exp2(),
         .usb_register_class    = usbhost_register_class,
         .usb_set_config_select = usbhost_set_config_select,
-        .nvs_ns                = DEFEATIST_NVS_NS,
+        .nvs_ns                = NULL,              /* u-defeatist-0060: the shared, app-neutral store */
+        .migrate_from_ns       = DEFEATIST_NVS_NS,  /* its old "defeatist" list, moved once */
     };
     feckless_net_start(&net);
 

@@ -31141,3 +31141,29 @@ network, or by cable, is asked as before.
 *Tested:* run-netform, run-i18n, run-approve and run-remote pass.
 *Not checked:* absent.c, launcher.c and standalone.c don't build on a
 host, nor has any of it run on the board.
+
+### u-defeatist-0056 -- boxwin goes; a stray object file
+
+- **`m5tab5/boxwin/` is removed.** It was a measurement, not the
+  player (u-defeatist-0002 to 0005, and the DST probe): the decoders
+  in a box, timed for how long each call holds interrupts off. What it
+  found is in the entries above, from the board; nothing builds or
+  links against it. It had its own manifest and lock, which nobody
+  re-resolved after u-defeatist-0028, and it no longer built.
+  Its host test (`make -C m5tab5/boxwin/test`) goes with it. The
+  decoders are still held to reference output by texttest's
+  `apetest`, `dsdtest`, `mp3walktest` and the rest; what is lost is
+  the hash of every test file's decode in one place, and boxwin's
+  `bw_maths()` check of the box's newlib maths, which feckless-libs'
+  own `feckless_box_libc` tests cover. To measure windows again, it
+  is at c4547be.
+- `.gitignore`, `CLAUDE.md` and `test_audio_files/README.md` stop
+  naming it.
+- **`m5tab5/texttest/i18ntest-miniz.o`** is removed: build output,
+  committed with "sync" (c4eaeac) because texttest's `.gitignore` takes
+  back anything with a dot. It now ignores `/*.o` again. (main has the
+  same file.)
+
+*Checked:* `git grep boxwin` finds only `ARCHITECTURE.md`'s history.
+`idf.py build` in `m5tab5/` is unaffected: boxwin was never part of it.
+*Not checked:* a build after the change (nothing it builds changed).

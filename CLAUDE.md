@@ -224,8 +224,6 @@ and runs that ELF in a box. `main/idf_component.yml` pins feckless-libs'
 own `umode` branch (`u-feckless-NNNN`), not a tag, and the lock records
 its commit; Avoidant's `umode` branch (`u-avoidant-NNNN`) is the launcher
 that runs the same ELF. No trusted build of the player on this branch.
-`boxwin/` is a measurement, not the player: a project of its own with its
-own manifest and lock, as before.
 
 **`ABBREVIATIONS.md` lists every short label and setting the screen
 shows.** A patch that adds, renames or removes one changes that file in

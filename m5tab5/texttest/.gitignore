@@ -11,4 +11,7 @@
 !/fake/
 !/fixtures/
 /*.dSYM/
+# An object file has a dot too (u-defeatist-0056: i18ntest-miniz.o had
+# been committed).
+/*.o
 /mp3walk_lifted.inc

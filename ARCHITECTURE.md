@@ -31279,3 +31279,29 @@ the app; only the credential store left it.
 
 *Checked:* the struct passes NULL + the old namespace; feckless does the
 move. *Not checked:* an ESP-IDF build; the migration on a board.
+
+### u-defeatist-0061 -- feckless_launcher into the ELF (fixes 0059's build)
+
+u-defeatist-0059 moved `launcher.c` into feckless-libs' `feckless_launcher`
+and had `ui.c` call `feckless_launcher_present()` / `_exit()`, but the ELF
+build stopped at the ABI check:
+
+    feckless_abi: defeatist_player.app.elf needs symbols outside the ABI
+      feckless_launcher_exit
+      feckless_launcher_present
+
+The ELF is checked so every symbol is either defined in it or an ABI import.
+When `launcher.c` was a `main/` source it was simply in the ELF; as a
+component it is not, unless it is named in `elf/CMakeLists.txt`'s
+`ELF_COMPONENTS` -- the list of components whose code is baked into the ELF
+rather than imported. `feckless_keyboard` is there for the same reason.
+
+`feckless_launcher` is added to `ELF_COMPONENTS`. Its esp_ota/esp_partition
+calls then resolve to `absent.c`'s faked table (u-defeatist-0025) inside the
+ELF, as `launcher.c`'s did; only `esp_restart()` is left to the ABI, which a
+box answers, so `boxcheck` still passes. This is the piece 0059's note
+assumed ("its esp_* calls hit absent.c's fakes") but did not wire.
+
+*Checked:* `feckless_launcher`'s only non-ABI calls are esp_ota/esp_partition
+(absent.c defines them) and esp_restart (an ABI import). *Not checked:* the
+ELF build here; a board.

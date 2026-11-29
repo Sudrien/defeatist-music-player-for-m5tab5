@@ -93,6 +93,13 @@ set(ELF_COMPONENTS feckless_image_handler)
 # u-defeatist-0048: the on-screen keyboard. Plain code; its gfx calls are
 # the ABI's, so the code itself goes into the ELF.
 list(APPEND ELF_COMPONENTS feckless_keyboard)
+# u-defeatist-0061: feckless_launcher (u-feckless-0089), which ui.c calls
+# for the Exit button. It goes INTO the ELF, not the ABI: its esp_ota /
+# esp_partition calls resolve to absent.c's faked partition table
+# (u-defeatist-0025), exactly as launcher.c did when it was a main/ source;
+# only esp_restart is left to the ABI, which a box answers. Without this the
+# ABI check stops on feckless_launcher_present / feckless_launcher_exit.
+list(APPEND ELF_COMPONENTS feckless_launcher)
 idf_build_get_property(_comps BUILD_COMPONENTS)
 foreach(_c IN LISTS _comps)
     if(_c MATCHES "(^|__)(c?json|esp_jpeg)$")

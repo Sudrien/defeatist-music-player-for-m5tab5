@@ -1164,3 +1164,35 @@ runs each.
 *Checked:* `podrsstest`'s new case passes, and the old header fails it
 under UBSan; four more minutes of fuzzing on this header, clean; the whole
 texttest suite passes. *Not checked:* an IDF build; a board.
+
+### 8144 -- remotecheck.py asks to be allowed, and checks the gate and the podcast endpoints
+
+`remotecheck.py` had not followed the remote since 8002: every request
+past the page is refused to a browser the listener has not allowed on the
+player, so against any build since then the script got a 403 or a closed
+WebSocket on its first check. It now does what the page does. With no
+cookie it checks the gate first: the page and `/pair` served; `/stations`,
+`/wifi`, `/art`, `/podindex`, `/pod`, `/station` and `/pod/ctl` 403; a
+made-up `dmp_ok` 403; the WebSocket's handshake closed; and a page from
+another site (an `Origin` that is not the player) 403 even for `/`. Then it
+POSTs `/pair`, prints the four-digit code to tap Allow for on the player,
+checks that asking again with the ticket is the same request, and polls
+`GET /pair` until the answer sets `dmp_ok` and clears `dmp_ask`. The
+cookie is kept, mode 0600, in `--cookie-file` (`~/.remotecheck-<address>`),
+so a later run is not asked again until the player forgets it.
+
+Every request and the WebSocket's handshake carry the cookie. New checks:
+`GET /pair` with it is approved; `GET /podindex` is `{state, key, http,
+said}` with a state from `pi_reply()`'s names; `GET /pod?l=d` is the
+download and the volumes and no list (it never fetches). Out of
+`--read-only`, the forms the player refuses and nothing else: `/pod/ctl`
+with an unknown or no `do`, `/pod/search` with no words, `/pod/add` with an
+address that is not http(s) or a volume that is not there, `/pod/dl` with
+no body, all `said` invalid or novol with the `dl` that every answer
+carries; and `/podindex` POSTed empty, said invalid. Nothing is fetched,
+added or downloaded. Headers are kept as a list now, since two
+`Set-Cookie`s in one answer would have been one in a dict.
+
+*Checked:* it compiles; the gate and the pairing ran against a stand-in
+HTTPS server that answers as `h_gate()` and `h_pair_*()` do, cookie kept
+and reused. *Not checked:* a run against a player.

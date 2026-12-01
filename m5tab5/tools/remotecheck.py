@@ -8,9 +8,22 @@ WHY THIS EXISTS
 mpdcheck.py does this for port 6600. The remote on 443 is the page in
 main/remote.html talking to main/remote.c: one WebSocket at /ws carrying
 the verbs in remoteproto.h, plus a few plain HTTPS GETs and POSTs
-(/art, /stations, /station, /wifi). This speaks the same things the page
-speaks, checks each answer against remoteproto.h and remote.c, and says
-pass or fail per check.
+(/art, /stations, /station, /wifi, /pair, /podindex, /pod*). This speaks
+the same things the page speaks, checks each answer against remoteproto.h
+and remote.c, and says pass or fail per check.
+
+ALLOWED ON THE PLAYER (8002)
+
+The remote serves only a browser the listener has allowed on the player.
+So does this: first it checks that, with no cookie, everything but the
+page and /pair is refused, and that a request from another site's page
+(an Origin that is not the player) is refused too. Then it asks to be
+allowed, as the page does -- POST /pair -- and prints the four-digit
+code. Tap Allow on the player, where the same code shows. The cookie it
+is given is kept in a file (--cookie-file, by default
+~/.remotecheck-<address>), so the next run is not asked again; Forget
+on the player, or deleting the file, asks again. Deny on the player, or
+no answer in three minutes, ends the run.
 
 WHAT IT CHANGES, AND PUTS BACK
 
@@ -40,9 +53,14 @@ By default:
   - `qclear` is never sent. It is the one queue verb that cannot be put
     back from here.
 
+  - podcasts: only forms the player refuses (/pod/add, /pod/search,
+    /pod/ctl, /podindex), so nothing is fetched, added or downloaded.
+
 `--read-only` runs only what changes nothing: hello, the state, the
-listing, the refusals, /art, /stations' GET, /wifi's GET, the port-80
-redirect. Wi-Fi scan and join are never sent.
+listing, the refusals, /art, /stations' GET, /wifi's GET, /podindex's
+and /pod?l=d's GETs, the port-80 redirect. Wi-Fi scan and join are never
+sent. Asking to be allowed is not a change to the player's settings
+until someone taps Allow.
 
 TLS: the player's certificate is its own (feckless_https), so it is not
 verified. This checks the player, not the certificate.
@@ -52,6 +70,7 @@ USAGE
     ./tools/remotecheck.py 192.168.1.50
     ./tools/remotecheck.py 192.168.1.50 --read-only
     ./tools/remotecheck.py 192.168.1.50 --destructive -v
+    ./tools/remotecheck.py 192.168.4.1                  # on the player's hotspot
 
 The remote must be on (the NET tab, or settings "remote"). It serves
 four sockets (REMOTE_SOCKETS); this uses one WebSocket and one short
@@ -79,6 +98,11 @@ CMD_MAX = 8 + 512           # REMOTEPROTO_CMD_MAX
 XFADE_MAX = 12              # REMOTEPROTO_XFADE_MAX
 SLEEP_STEPS = 8             # REMOTEPROTO_SLEEP_STEPS
 AUDIO_EXT = (".mp3", ".flac", ".ogg", ".opus", ".m4a", ".mp4", ".aac", ".wav")
+OK_COOKIE = "dmp_ok"        # APPROVE_COOKIE
+ASK_COOKIE = "dmp_ask"      # APPROVE_TICKET_COOKIE
+PAIR_WAIT = 180             # the ticket's Max-Age: how long a request is answerable
+PI_STATES = ("none", "checking", "working", "refused", "clock", "unreachable", "reply", "failed")
+DL_STATES = ("idle", "running", "done", "failed", "paused")
 
 
 def tls_context():
@@ -95,7 +119,7 @@ class WsClosed(Exception):
 
 
 class Ws:
-    def __init__(self, host, port, timeout, verbose):
+    def __init__(self, host, port, timeout, verbose, cookie=None, origin=None):
         self.verbose = verbose
         raw = socket.create_connection((host, port), timeout=timeout)
         self.s = tls_context().wrap_socket(raw, server_hostname=host)
@@ -104,7 +128,10 @@ class Ws:
         key = base64.b64encode(os.urandom(16)).decode()
         req = (f"GET /ws HTTP/1.1\r\nHost: {host}\r\nUpgrade: websocket\r\n"
                f"Connection: Upgrade\r\nSec-WebSocket-Key: {key}\r\n"
-               f"Sec-WebSocket-Version: 13\r\n\r\n")
+               f"Sec-WebSocket-Version: 13\r\n"
+               + (f"Cookie: {OK_COOKIE}={cookie}\r\n" if cookie else "")
+               + (f"Origin: {origin}\r\n" if origin else "")
+               + "\r\n")
         self.s.sendall(req.encode())
         head = b""
         while b"\r\n\r\n" not in head:
@@ -193,6 +220,7 @@ class Checker:
         self.state = None
         self.queue = None           # (version, cur, [(id, name), ...])
         self.pending = []           # messages read while waiting for another kind
+        self.cookie = None          # dmp_ok's value, once allowed
 
     # -- reporting --
     def ok(self, name, cond, detail=""):
@@ -214,7 +242,7 @@ class Checker:
 
     # -- the socket --
     def connect(self):
-        self.ws = Ws(self.a.ip, self.a.port, self.a.timeout, self.a.verbose)
+        self.ws = Ws(self.a.ip, self.a.port, self.a.timeout, self.a.verbose, self.cookie)
 
     def take(self, m):
         if not isinstance(m, dict):
@@ -288,15 +316,138 @@ class Checker:
             return f"total {total}, {len(rows)} rows"
         return rows
 
-    def https(self, method, path, body=None, headers=None):
+    def https(self, method, path, body=None, headers=None, cookie=True):
+        """One request. The allowed cookie goes with it unless cookie is
+        False; a string is sent as the whole Cookie header instead."""
+        h = dict(headers or {})
+        if isinstance(cookie, str):
+            h["Cookie"] = cookie
+        elif cookie and self.cookie:
+            h["Cookie"] = f"{OK_COOKIE}={self.cookie}"
         c = http.client.HTTPSConnection(self.a.ip, self.a.port, timeout=self.a.timeout,
                                         context=tls_context())
         try:
-            c.request(method, path, body=body, headers=headers or {})
+            c.request(method, path, body=body, headers=h)
             r = c.getresponse()
-            return r.status, dict(r.getheaders()), r.read()
+            # getheaders() keeps each Set-Cookie; a dict would keep one.
+            return r.status, r.getheaders(), r.read()
         finally:
             c.close()
+
+    @staticmethod
+    def hdr(headers, name):
+        return next((v for k, v in headers if k.lower() == name.lower()), "")
+
+    @staticmethod
+    def set_cookies(headers):
+        """{name: value} from every Set-Cookie."""
+        out = {}
+        for k, v in headers:
+            if k.lower() == "set-cookie" and "=" in v:
+                n, rest = v.split("=", 1)
+                out[n.strip()] = rest.split(";", 1)[0]
+        return out
+
+    def post_form(self, path, body, cookie=True):
+        hdr = {"Content-Type": "application/x-www-form-urlencoded"}
+        st, h, raw = self.https("POST", path, body.encode(), hdr, cookie)
+        try:
+            return st, json.loads(raw)
+        except ValueError:
+            return st, {"_raw": raw[:100]}
+
+    # -- 8002: allowed on the player --
+    def check_gate(self):
+        """With no cookie: the page and /pair are served, the rest is
+        refused. A page from another site is refused even the page."""
+        self.section("the gate, with no cookie (8002)")
+        st, _, _ = self.https("GET", "/", cookie=False)
+        self.ok("GET / is served to anyone on the network", st == 200, st)
+        st, _, raw = self.https("GET", "/pair", cookie=False)
+        try:
+            j = json.loads(raw)
+        except ValueError:
+            j = {}
+        self.ok("GET /pair with no ticket is state none", st == 200 and j.get("state") == "none",
+                f"{st} {raw[:80]!r}")
+        for m, path in (("GET", "/stations"), ("GET", "/wifi"), ("GET", "/art?k=00000000"),
+                        ("GET", "/podindex"), ("GET", "/pod?l=d"), ("POST", "/station"),
+                        ("POST", "/pod/ctl")):
+            st, _, _ = self.https(m, path, b"" if m == "POST" else None, cookie=False)
+            self.ok(f"{m} {path} is 403 without the cookie", st == 403, st)
+        st, _, _ = self.https("GET", "/stations", cookie=f"{OK_COOKIE}={'0' * 64}")
+        self.ok("a made-up cookie is 403", st == 403, st)
+        try:
+            w = Ws(self.a.ip, self.a.port, self.a.timeout, 0)
+            w.close()
+            self.ok("the WebSocket refuses a browser not allowed", False, "101")
+        except (OSError, WsClosed) as e:
+            self.ok("the WebSocket refuses a browser not allowed", True, e)
+        st, _, _ = self.https("GET", "/", headers={"Origin": "https://example.com"}, cookie=False)
+        self.ok("a page from another site is 403 (Origin)", st == 403, st)
+
+    def load_cookie(self):
+        try:
+            with open(self.a.cookie_file) as f:
+                v = f.read().strip()
+            return v or None
+        except OSError:
+            return None
+
+    def save_cookie(self):
+        try:
+            fd = os.open(self.a.cookie_file, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+            with os.fdopen(fd, "w") as f:
+                f.write(self.cookie + "\n")
+        except OSError as e:
+            print(f"  note  could not keep the cookie in {self.a.cookie_file}: {e}")
+
+    def pair(self):
+        """Be allowed, as the page is. True when the cookie is held."""
+        self.section("allowed on the player (8002)")
+        kept = self.load_cookie()
+        if kept:
+            st, _, raw = self.https("GET", "/pair", cookie=f"{OK_COOKIE}={kept}")
+            if st == 200 and b'"approved"' in raw:
+                self.cookie = kept
+                self.ok("the kept cookie is still allowed", True)
+                return True
+            print(f"  note  the cookie in {self.a.cookie_file} is not allowed any more; asking again")
+        st, h, raw = self.https("POST", "/pair", b"", cookie=False)
+        try:
+            j = json.loads(raw)
+        except ValueError:
+            j = {}
+        if j.get("state") == "busy":
+            print("  the player is already asking about another browser; answer that first")
+            return self.ok("POST /pair asks", False, "busy")
+        ticket = self.set_cookies(h).get(ASK_COOKIE, "")
+        if not self.ok("POST /pair is waiting, with a four-digit code and a ticket",
+                       j.get("state") == "waiting" and str(j.get("code", "")).isdigit()
+                       and len(j["code"]) == 4 and len(ticket) > 0, f"{raw[:80]!r} ticket {ticket!r}"):
+            return False
+        print(f"\n  >>> On the player, tap Allow for code {j['code']} "
+              f"(within {PAIR_WAIT // 60} minutes)\n")
+        st, _, raw = self.https("POST", "/pair", b"", cookie=f"{ASK_COOKIE}={ticket}")
+        self.ok("asking again with the ticket is the same request",
+                b'"waiting"' in raw and j["code"].encode() in raw, raw[:80])
+        end = time.time() + PAIR_WAIT
+        while time.time() < end:
+            st, h, raw = self.https("GET", "/pair", cookie=f"{ASK_COOKIE}={ticket}")
+            if b'"approved"' in raw:
+                c = self.set_cookies(h)
+                self.cookie = c.get(OK_COOKIE)
+                self.ok("allowed: the answer sets the cookie, and clears the ticket",
+                        bool(self.cookie) and c.get(ASK_COOKIE, "x") == "", c.keys())
+                if self.cookie:
+                    self.save_cookie()
+                return bool(self.cookie)
+            if b'"denied"' in raw:
+                return self.ok("allowed on the player", False, "denied there")
+            if b'"none"' in raw:
+                return self.ok("allowed on the player", False, "the request expired")
+            time.sleep(1.5)
+        return self.ok("allowed on the player", False, "no answer in time")
 
     # -- sections --
     def check_hello(self):
@@ -348,7 +499,7 @@ class Checker:
         # An oversized frame drops the socket (remote.c h_ws) -- on a
         # connection of its own, so this one carries on.
         try:
-            w = Ws(self.a.ip, self.a.port, self.a.timeout, 0)
+            w = Ws(self.a.ip, self.a.port, self.a.timeout, 0, self.cookie)
             w.send("ls /sd/" + "a" * (CMD_MAX + 8))
             dropped = False
             try:
@@ -404,7 +555,7 @@ class Checker:
         self.section("the other endpoints")
         st, h, body = self.https("GET", "/")
         # 6127: the page is served gzipped; http.client does not inflate.
-        enc = {k.lower(): v for k, v in h.items()}.get("content-encoding", "")
+        enc = self.hdr(h, "content-encoding")
         if enc == "gzip":
             try:
                 body = gzip.decompress(body)
@@ -417,7 +568,7 @@ class Checker:
         key = (self.state or {}).get("art")
         if key:
             st, h, body = self.https("GET", f"/art?k={key}")
-            ct = {k.lower(): v for k, v in h.items()}.get("content-type", "")
+            ct = self.hdr(h, "content-type")
             self.ok("/art with the state's key is the cover", st == 200 and ct.startswith("image/")
                     and (body[:3] == b"\xff\xd8\xff" or body[:8] == b"\x89PNG\r\n\x1a\n"),
                     f"{st} {ct} {len(body)} bytes")
@@ -438,6 +589,27 @@ class Checker:
         except ValueError:
             good, j = False, body[:80]
         self.ok("/wifi is its status object", good, j if not good else "")
+        st, _, body = self.https("GET", "/pair")
+        self.ok("GET /pair with the cookie is approved", st == 200 and b'"approved"' in body, body[:80])
+        st, _, body = self.https("GET", "/podindex")
+        try:
+            j = json.loads(body)
+            good = st == 200 and j.get("state") in PI_STATES and isinstance(j.get("key"), str) \
+                and isinstance(j.get("http"), int) and j.get("said") == ""
+        except ValueError:
+            good, j = False, body[:80]
+        self.ok("/podindex is {state, key, http, said}", good, j if not good else "")
+        self.podindex = j.get("state") if good else None
+        st, _, body = self.https("GET", "/pod?l=d")
+        try:
+            j = json.loads(body)
+            dl = j.get("dl", {})
+            good = st == 200 and dl.get("st") in DL_STATES and isinstance(dl.get("got"), int) \
+                and isinstance(j.get("vols"), list) and "list" not in j
+        except (ValueError, AttributeError):
+            good, j = False, body[:80]
+        self.ok("/pod?l=d is the download and the volumes, no list", good, j if not good else "")
+        self.vols = [v.get("v") for v in j.get("vols", [])] if good else []
         try:
             c = http.client.HTTPConnection(self.a.ip, 80, timeout=self.a.timeout)
             c.request("GET", "/x?y=1")
@@ -467,6 +639,28 @@ class Checker:
             except ValueError:
                 j = {}
             self.ok(f"station {label} is refused", j.get("ok") is False and j.get("msg"), raw[:100])
+
+    def check_pod_refusals(self):
+        self.section("podcasts: refused forms (nothing fetched)")
+        for path, body, want in (("/pod/ctl", "do=nonsense", ("invalid",)),
+                                 ("/pod/ctl", "", ("invalid",)),
+                                 ("/pod/search", "q=", ("invalid",)),
+                                 ("/pod/add", "url=ftp%3A%2F%2Fa.b%2Fc&vol=0", ("invalid",)),
+                                 ("/pod/add", "url=https%3A%2F%2Fa.b%2Ffeed&vol=9", ("novol",)),
+                                 ("/pod/dl", "", ("invalid",))):
+            try:
+                st, j = self.post_form(path, body)
+            except (OSError, http.client.HTTPException) as e:
+                self.ok(f"{path} {body or '(empty)'} is answered", False, e)
+                continue
+            self.ok(f"{path} {body or '(empty)'} is said {'/'.join(want)}",
+                    st == 200 and j.get("said") in want and "dl" in j, j)
+        try:
+            st, _, raw = self.https("POST", "/podindex", b"")
+            j = json.loads(raw)
+        except (OSError, http.client.HTTPException, ValueError) as e:
+            st, j = None, {"error": str(e)}
+        self.ok("/podindex with no body is said invalid", st == 200 and j.get("said") == "invalid", j)
 
     def set_and_see(self, verb, value, key, want, secs=4.0):
         self.ws.send(f"{verb} {value}")
@@ -617,10 +811,14 @@ class Checker:
 
     def run(self):
         try:
+            self.check_gate()
+            if not self.pair():
+                print(f"\n{self.passed} passed, {self.failed} failed, {self.skipped} skipped")
+                return max(self.failed, 1)
             self.connect()
-        except (OSError, WsClosed) as e:
+        except (OSError, WsClosed, http.client.HTTPException) as e:
             print(f"cannot reach the remote at {self.a.ip}:{self.a.port}: {e}")
-            return 1
+            return max(self.failed, 1)
         try:
             if not self.check_hello():
                 return self.failed
@@ -629,6 +827,7 @@ class Checker:
             self.check_http()
             if not self.a.read_only:
                 self.check_station_refusals()
+                self.check_pod_refusals()
                 self.check_settings()
                 if found:
                     self.check_queue(found)
@@ -652,9 +851,13 @@ def main():
                    help="also playback, star, and cycling the settings (see the top of the file)")
     p.add_argument("--volume", choices=("auto", "sd", "usb"), default="auto",
                    help="which volume the test files come from (auto: usb if present)")
+    p.add_argument("--cookie-file", default=None,
+                   help="where the allowed cookie is kept (default ~/.remotecheck-<ip>)")
     p.add_argument("-v", "--verbose", action="count", default=0,
                    help="-v every check and command, -vv every message too")
     a = p.parse_args()
+    if a.cookie_file is None:
+        a.cookie_file = os.path.expanduser(f"~/.remotecheck-{a.ip}")
     if a.read_only and a.destructive:
         p.error("--read-only and --destructive together")
     sys.exit(min(Checker(a).run(), 100))

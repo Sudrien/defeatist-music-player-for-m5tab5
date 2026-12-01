@@ -48,7 +48,8 @@ FECKLESS_STORAGE ?= ../managed_components/feckless_storage_handler
 FECKLESS_DRIVERS ?= ../managed_components/feckless_drivers
 FECKLESS_GRAPHICS ?= ../managed_components/feckless_graphics_handler
 FECKLESS_IMAGE   ?= ../managed_components/feckless_image_handler
-FECKLESS_KEYBOARD ?= ../managed_components/feckless_keyboard       # u-defeatist-0048
+# u-defeatist-0048
+FECKLESS_KEYBOARD ?= ../managed_components/feckless_keyboard
 FECKLESS_INC     := -I$(FECKLESS_NET)/include -I$(FECKLESS_STORAGE)/include \
                     -I$(FECKLESS_DRIVERS)/include \
                     -I$(FECKLESS_GRAPHICS)/include -I$(FECKLESS_IMAGE)/include \

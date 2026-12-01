@@ -18,6 +18,18 @@ It checks MPD's behaviour, and where this player deliberately differs
 there is one output that cannot be turned off, one partition, crossfade
 only at 0, stored-playlist positions as `listplaylist` counts them.
 
+ALLOWED ON THE PLAYER (8004)
+
+The player greets only an address the listener has allowed: a computer
+it does not know is accepted and held, with no greeting, while the
+player asks "Allow ...?" on its screen. So the first connection waits
+for that -- up to --allow-wait seconds, 130 by default, which covers
+the two minutes the player asks for -- and says so once the usual
+timeout has passed. Tap Allow on the player; the address is remembered,
+and every later connection, this run's or the next, is greeted at once.
+Deny, or the player asking about another client, closes the connection,
+and the run ends there.
+
 WHAT IT CHANGES, AND PUTS BACK (5226)
 
 By default it works on things it made itself:
@@ -84,7 +96,7 @@ PL_R = "__mpdcheck_r"      # 5251: relative positions
 # a station, or the track still playing after a clear.
 WINDOW_ID = 0x40000000
 
-# Every verb the server answers as of 5224 -- `commands` must list each.
+# Every verb the server answers as of 5257 -- `commands` must list each.
 EXPECTED_COMMANDS = """
 ping close commands notcommands tagtypes urlhandlers decoders status stats
 currentsong clearerror play playid pause stop next previous seek seekid
@@ -100,7 +112,13 @@ playlistclear playlistmove rename
 listfiles subscribe unsubscribe readmessages sendmessage prio prioid rangeid
 addtagid cleartagid readcomments mixrampdb mixrampdelay kill config sticker
 albumart readpicture binarylimit
+searchcount protocol stickernames stickertypes stickernamestypes
+searchplaylist playlistlength
 """.split()
+
+# Verbs the server parses and refuses, which `notcommands` must list
+# (mpd.c answered()) and `commands` must not.
+EXPECTED_NOTCOMMANDS = "newpartition mount unmount".split()
 
 # 5241: the version this script's checks are written against.
 EXPECTED_VERSION = "0.24.0"
@@ -116,11 +134,33 @@ class Conn:
     """One MPD connection. `cmd()` returns the answer's lines, OK not
     included, or raises Ack."""
 
-    def __init__(self, host, port, timeout, verbose):
+    def __init__(self, host, port, timeout, verbose, allow_wait=0):
         self.verbose = verbose
         self.s = socket.create_connection((host, port), timeout=timeout)
         self.f = self.s.makefile("rb")
-        self.greeting = self._line()
+        if allow_wait > timeout:
+            # 8004: an address not yet allowed is held without a greeting
+            # while the player asks; wait for the tap, saying so once.
+            self.s.settimeout(timeout)
+            try:
+                self.greeting = self._line()
+            except (socket.timeout, TimeoutError):
+                print(f"\n  >>> No greeting yet: tap Allow for this computer on the player "
+                      f"(waiting up to {int(allow_wait - timeout)} s more)\n")
+                self.f = self.s.makefile("rb")
+                self.s.settimeout(allow_wait - timeout)
+                try:
+                    self.greeting = self._line()
+                except (socket.timeout, TimeoutError):
+                    raise ConnectionError("not allowed on the player in time")
+                except ConnectionError:
+                    raise ConnectionError("closed: refused on the player, or it is asking about another client")
+            except ConnectionError:
+                raise ConnectionError("closed before the greeting: refused on the player lately, "
+                                      "or it is asking about another client")
+            self.s.settimeout(timeout)
+        else:
+            self.greeting = self._line()
 
     def _line(self):
         raw = self.f.readline()
@@ -347,8 +387,11 @@ class Checker:
         missing = [v for v in EXPECTED_COMMANDS if v not in listed]
         self.ok("commands lists every answered verb", not missing, " ".join(missing))
         nr = self.expect_ok("notcommands", "notcommands") or []
-        both = listed & {v for k, v in pairs(nr) if k == "command"}
+        notlisted = {v for k, v in pairs(nr) if k == "command"}
+        both = listed & notlisted
         self.ok("commands and notcommands do not overlap", not both, " ".join(sorted(both)))
+        missing = [v for v in EXPECTED_NOTCOMMANDS if v not in notlisted]
+        self.ok("notcommands lists the refused verbs", not missing, " ".join(missing))
 
         r = self.expect_ok("tagtypes", "tagtypes") or []
         tags = {v for k, v in pairs(r) if k == "tagtype"}
@@ -1441,7 +1484,10 @@ class Checker:
         print(f"mpdcheck: {self.a.ip}:{self.a.port}" + ("  (read-only)" if self.a.read_only else "")
               + ("  (destructive)" if self.a.destructive else ""))
         try:
-            self.c = self.connect()
+            self.c = Conn(self.a.ip, self.a.port, self.a.timeout, self.a.verbose, self.a.allow_wait)
+        except ConnectionError as e:
+            print(f"cannot connect: {e}")
+            return 1
         except OSError as e:
             print(f"cannot connect: {e}\nIs MPD switched on in the player's settings?")
             return 1
@@ -1519,6 +1565,8 @@ def main():
     p.add_argument("ip", help="the player's IP address")
     p.add_argument("--port", type=int, default=6600)
     p.add_argument("--timeout", type=float, default=15.0, help="seconds per answer (default 15)")
+    p.add_argument("--allow-wait", type=float, default=130.0,
+                   help="seconds the first connection waits to be allowed on the player (default 130)")
     p.add_argument("--read-only", action="store_true", help="only checks that change nothing")
     p.add_argument("--reindex", action="store_true", help="also send update and rescan")
     p.add_argument("--volume", choices=("auto", "sd", "usb"), default="auto",

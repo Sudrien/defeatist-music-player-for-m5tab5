@@ -1196,3 +1196,26 @@ added or downloaded. Headers are kept as a list now, since two
 *Checked:* it compiles; the gate and the pairing ran against a stand-in
 HTTPS server that answers as `h_gate()` and `h_pair_*()` do, cookie kept
 and reused. *Not checked:* a run against a player.
+
+### 8145 -- mpdcheck.py waits to be allowed, and knows 5257's verbs
+
+Since 8004 the server holds a connection from an address the listener has
+not allowed: accepted, not greeted, while the player asks. `mpdcheck.py`
+read the greeting with its 15 s answer timeout and stopped with a timeout
+that said nothing of the prompt on the screen. The first connection now
+waits up to `--allow-wait` seconds (130, past approvelist.h's two minutes),
+says once the usual timeout has gone by that it is waiting for Allow on
+the player, and on a close before the greeting says it was refused there
+or the player is asking about another client. Later connections, this
+run's and the next, are greeted at once, as the address is remembered.
+
+`EXPECTED_COMMANDS` was "as of 5224" and lacked the seven 0.24 verbs 5257
+answers (`searchcount`, `protocol`, the three sticker-name verbs,
+`searchplaylist`, `playlistlength`), so `commands` listing them was never
+checked; it is now. And `notcommands` must list the three the parser knows
+and refuses (`newpartition`, `mount`, `unmount`), which `answered()` leaves
+out.
+
+*Checked:* it compiles; the wait against a stand-in server that holds and
+then greets, holds and then closes, and closes at once. *Not checked:* a
+run against a player.

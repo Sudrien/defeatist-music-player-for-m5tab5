@@ -73,7 +73,6 @@ Claude, do not touch this README unless explicitly asked to. Use your own file.
 - brightness control
 - Network Time Protocol (if wifi has been setup)
 - The battery-backed clock keeps the time across a power-off, so recordings are named right without Wi-Fi; NTP corrects it when it can
-- captive portal wifi config (multiple routers)
 - wifi network portal manual Internet Radio station entry 
 - Starred Favorites
 - Ethernet to usb dongles: CDC-ECM (Realtek RTL8152 tested; RTL8153 same path, untested) and [ASIX AX88772](https://github.com/Sudrien/esp_usbh_asix) port, both confirmed on the board
@@ -104,37 +103,31 @@ Claude, do not touch this README unless explicitly asked to. Use your own file.
   - wow filter
 - playback speed (for files)
   - These are turntable numbers, you'll figure it out.
-
-## v0.8.0 Goals
 - https://podcastindex.org/ integration
-  - is it me that's slow, or their server
-- tried adding korean font, had to put significant work into compression / font optimization. 
+  - you will need an email and have to create an account for an API key to use it
+- APE files, at least some variations.
+- DSD files
+- The Userspace Box port
+- Hotspot style controls for when you don't have a proper wifi network available
+- Tab5 screen approval for connecting remote controls
+- 
 
 ## What could happen
 - more crash and burn handling, hey, you can always hook it up to `idf.py monitor` and see what you get.
-- Podcast over wifi downloader? Conceivable. Would want chapter support
-  - there's so much. So so much.
 
 ## What could not happen with current published code
-- Anthing other than charging with the USB Type C port - it's not wired for it
-- classic Bluetooth dongle support
+- Anything other than charging with the USB Type C port - it's not wired for it
+- classic Bluetooth dongle support (UAC is table, generic Bluetooth needs an unsuppoterd stack)
 - per file resume
 - usb hubs
   - Can it tell you have plugged one in? yes.
-  - Can it use things plugged into them? Probably not.
-  - Will one save you if your device requires enough power to brownout the Tab5? Uh. Define save.
-  - Multiple device speeds is what isn't supported by the libraries, and I can't tell you what any given device's speed is.
+  - Can it use devices of multiple speeds? NO. Not with current Espressif libraries. 
 - DRM'd files are no-go.
-- APE files from before Monkey's Audio 3.99 (2003), 8- and 32-bit APE, and APE with more than two channels. All five levels (Fast to Insane) play, on the P4's vector unit; a seek in an Insane file can take several seconds, because the format only lets decoding start at a frame, and an Insane frame is 26 s long. A far seek in a DSD file takes as long as reading the skipped bytes from the card, which is tens of seconds for the end of a long DSD64 file and more at DSD128 and DSD256.
-- DST-compressed DFF: a different codec nobody here has written.
-- DSD passthrough (DoP) to a USB DAC: the PCM rings are 16-bit
 
 ## Potential issues
 
-- Saved Wi-Fi networks and the remote's certificate live in the board's NVS, namespace `defeatist`. Under an SD-card launcher every firmware shares that partition: another app can read them (NVS is not encrypted here), and one that erases NVS takes them with it. Settings come back from the card; networks and the certificate do not.
-
+- Fexkless now manages wifi and ethernet outside userspace. Might cause issues if both are coneected.
 - Charging from underpowered usb C + inserted battery + display on can lead to what seems like a speaker whine, but is not. Get a better usb cord, a better hub, a direct connection to the charger. You are under-ampere-aged.
-- file selection is a little slower than I'd like because selecting the first song under your thumb is not what you want
 - Aux cables are not necessarily shielded enough against everything you might have around them. Electromanetics "move your phone further away" applies.
 
 ## Licensing

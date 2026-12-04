@@ -1302,3 +1302,30 @@ line with a name in it, and the .bin's size in `idf.py size` still under
 figure, measured here only as the tables' size, not as a build.
 
 *Not checked:* a build.
+
+## v0.8.0, and the 9000 series
+
+v0.8.0 was tagged at 8151. The 9000s lead to v0.9.0 (CLAUDE.md).
+
+### 9000 -- the licences, as the build has them now
+
+README.md's Licensing, and the six translations' with it, caught up
+with what the build carries:
+
+- **The feckless components:** 22 of them, followed at feckless-libs'
+  `main`, not "four", and the exceptions named.
+- **The fonts are on the card** (8149): only `ark12_min` is in the
+  firmware. The six PSF2 files in `/.feckless/fonts` are downloaded with
+  their licence files beside them.
+- **Galmuri11** (OFL-1.1, the Hangul in `galmuri11-full.psfu`) and **J40**
+  (public domain, the JPEG XL decoder) were missing and are listed.
+- stb_image moved to feckless_image_handler in the translations too.
+  The translations had it at `m5tab5/components/stbjpeg`.
+
+CLAUDE.md's numbering paragraph moves to the 9000 series, as the first
+patch after a tag does.
+
+*Checked:* the font files, their licences and the download path against
+feckless-libs' `fonts/psf/README.md`, `gfx_fontfiles.h` and
+`main/fonts.c`. The component count is from `main/idf_component.yml`.
+J40's licence is from the header of the pinned `j40.h`.

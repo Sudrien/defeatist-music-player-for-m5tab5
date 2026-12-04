@@ -182,12 +182,12 @@ subject. Two numbers on one patch means the filenames stop sorting with
 the series after ten of them, and nobody can say which patch `0003` is
 without opening it.
 
-**Where the numbering is now: the 8000 series once v0.7.0 is tagged.**
-A series is named for the release it leads to: the 5000s were the work
-toward v0.5.0, the 8000s are toward v0.8.0. Patches written before the
-v0.7.0 tag carry on the 6000s (6110 is the one this was written in). A
-point release (v0.7.1) does not start a series: the 8000s run on
-through it to v0.8.0.
+**Where the numbering is now: the 9000 series, toward v0.9.0.** v0.8.0
+was tagged at 8151, and 9000 is the first patch after it. A series is
+named for the release it leads to: the 5000s were the work toward
+v0.5.0, the 8000s toward v0.8.0, the 9000s toward v0.9.0. A point
+release (v0.8.1) does not start a series: the 9000s run on through it
+to v0.9.0.
 
 **There is no 7000 series, on purpose.** v0.6.0 was tagged at 6052 and
 this paragraph still said "the 6000 series once v0.5.0 is tagged", so

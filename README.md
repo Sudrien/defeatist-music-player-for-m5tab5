@@ -139,8 +139,10 @@ Claude, do not touch this README unless explicitly asked to. Use your own file.
 
 ## Licensing
 
-- This code is MIT, as are the four feckless-*-for-m5tab5 components it
-  pulls in by git -- except the fonts, below.
+- This code is MIT, as are the feckless-libs-for-m5tab5 components it
+  pulls in by git (22 of them, followed at feckless-libs' `main`;
+  `dependencies.lock` records the commit) -- except `usb_host_msc`,
+  `usb_host_uac`, the IDF side of `fatfs`, and the fonts, below.
 - minimp3 is CC0-1.0 (public domain dedication). No attribution
   obligation. Not committed: `m5tab5/cmake/vendored.cmake` fetches it at a
   pinned commit and checks a SHA256, so the source is still auditable.
@@ -148,15 +150,17 @@ Claude, do not touch this README unless explicitly asked to. Use your own file.
   licence. Free, but the grant is limited to Espressif silicon. Fine
   here; worth knowing before this code gets copied somewhere it is not.
 - pngle (kikuchan) and miniz (Rich Geldreich et al.) are MIT, fetched
-  the same way as minimp3, by feckless_image_handler (8069) now. MIT's one condition is that the copyright and
-  permission notice go with "all copies or substantial portions", and a
-  firmware image is a copy: a binary redistribution carries their
-  notices (the headers of the fetched `pngle.c` and `miniz.c`) alongside
-  this project's `LICENSE`.
-- stb_image (the last-resort JPEG decoder, in feckless_image_handler since 8069) is
-  Sean Barrett's, offered under your choice of MIT or the Unlicense
-  (public domain). This project takes it under the Unlicense, so it adds
-  no notice to carry. The wrapper around it is MIT.
+  the same way as minimp3, by feckless_image_handler. MIT's one
+  condition is that the copyright and permission notice go with "all
+  copies or substantial portions", and a firmware image is a copy: a
+  binary redistribution carries their notices (the headers of the
+  fetched `pngle.c` and `miniz.c`) alongside this project's `LICENSE`.
+- stb_image (JPEG and GIF, the last-resort JPEG decoder, in
+  feckless_image_handler) is Sean Barrett's, offered under your choice of
+  MIT or the Unlicense (public domain). This project takes it under the
+  Unlicense, so it adds no notice to carry. The wrapper around it is MIT.
+- J40 (Kang Seonghoon), the JPEG XL decoder in feckless_image_handler, is
+  public domain, fetched the same way. No notice to carry.
 - **`feckless-libs-for-m5tab5/components/usb_host_msc` and `feckless-libs-for-m5tab5/components/usb_host_uac` are
   Espressif's, Apache-2.0, not MIT.** They are vendored, patched copies
   of the esp-usb class drivers; each keeps its own licence file, and the
@@ -174,26 +178,39 @@ Claude, do not touch this README unless explicitly asked to. Use your own file.
   the hardware JPEG decoder cannot allocate for: the P4's decoder has no
   scaler, so a 3000 px cover wants 17 MB of PSRAM in one block and does
   not get it.
-- **Ark Pixel Font is SIL OFL-1.1, and the `ark12` tables in
-  feckless-libs-for-m5tab5/components/feckless_graphics_handler (`fonts/ark12`) are therefore
-  OFL-1.1 too, not MIT.** Converting the glyph PNGs into C arrays makes
-  those files a Modified Version under OFL section 5, and section 5
-  requires Modified Versions to stay under the OFL. This is not a problem
-  -- the OFL explicitly allows bundling with software under any licence,
-  and only the font files are bound -- but `fonts/ark12/LICENSE-OFL`
-  has to ship with any redistribution, including a firmware image, and
-  the tables must not be sold on their own. Ark declares no Reserved Font
-  Name, so the derivative did not have to be renamed; it is called
-  `ark12` anyway, because it is not the Original Version.
+- **The fonts are not MIT, and most of them are not in the firmware.**
+  The firmware carries only `ark12_min`, a small Latin table cut from Ark
+  Pixel. Everything else -- the rest of Ark Pixel, Galmuri11's Hangul,
+  Arabixel Basic, and an IPA supplement drawn from Ark's strokes -- is
+  six PSF2 files on the card in `/.feckless/fonts`, downloaded on request
+  from the feckless-libs release this build pins. Each licence file is
+  downloaded beside the fonts it covers, so the card copy carries its own.
+- **Ark Pixel Font is SIL OFL-1.1, and so is everything made from it**:
+  `ark12_min` in the firmware, the `ark12` tables in
+  feckless-libs-for-m5tab5/components/feckless_graphics_handler
+  (`fonts/ark12`), and `ark12-half.psfu`, `ark12-full.psfu` and the two
+  `supplement-*.psfu` files. Converting the glyph PNGs makes those files
+  a Modified Version under OFL section 5, which must stay under the OFL.
+  This is not a problem -- the OFL explicitly allows bundling with
+  software under any licence, and only the font files are bound -- but
+  `fonts/ark12/LICENSE-OFL` has to ship with any redistribution,
+  including a firmware image, and the fonts must not be sold on their
+  own. Ark declares no Reserved Font Name, so the derivative did not
+  have to be renamed; it is called `ark12` anyway, because it is not the
+  Original Version.
+- **Galmuri11 is SIL OFL-1.1** (Lee Minseo,
+  https://github.com/quiple/galmuri). Its Hangul is `galmuri11-full.psfu`,
+  and its licence, `LICENSE-OFL-galmuri`, goes with it on the same terms
+  as Ark's.
 - **Arabixel Basic is CC BY 4.0** (ArabianDev,
   https://arabiandev.itch.io/arabixel-basic-font), and so are
-  the font file and generated table in feckless-libs-for-m5tab5/components/feckless_graphics_handler's
-  `fonts/arabixel`; its shaping
-  code is MIT. CC BY (https://creativecommons.org/licenses/by/4.0/)
-  asks for credit, a link to the licence and a note
-  of the changes -- the component's README and the table's header carry
-  them, and a redistribution, a firmware image included, keeps
-  `fonts/arabixel/LICENSE.txt` with it.
+  `arabixel.psfu` and the font file and generated table in
+  feckless-libs-for-m5tab5/components/feckless_graphics_handler's
+  `fonts/arabixel`; its shaping code is MIT. CC BY
+  (https://creativecommons.org/licenses/by/4.0/) asks for credit, a link
+  to the licence and a note of the changes -- the component's README and
+  the table's header carry them, and a redistribution keeps
+  `fonts/arabixel/LICENSE.txt` with it (`LICENSE-CC-BY` on the card).
 - MurmurHash2 is public domain.
 
 ## Contributing

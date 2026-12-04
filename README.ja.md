@@ -132,16 +132,19 @@
 
 ## ライセンス
 
-- このコードは MIT。git で取り込む 4 つの feckless-*-for-m5tab5 コンポーネントも、フォント（下記）を除き MIT。
-- minimp3 は CC0-1.0（パブリックドメイン献呈）。表示義務はない。リポジトリには含めず、`m5tab5/cmake/vendored.cmake` が固定コミットで取得し SHA256 を検証するので、ソースは監査可能なまま。
-- esp_audio_codec は **プリコンパイル済みアーカイブ** として、ESPRESSIF MIT ライセンスで提供される。無料だが、許諾は Espressif シリコンに限定される。ここでは問題ないが、このコードが別の場所にコピーされる前に知っておく価値はある。
-- pngle（kikuchan）と miniz（Rich Geldreich ほか）は MIT。minimp3 と同じ方法で取得する。MIT の唯一の条件は、著作権表示と許諾表示を「すべての複製または重要な部分」に含めることで、ファームウェアイメージも複製にあたる。バイナリの再配布には、本プロジェクトの `LICENSE` とともにそれらの表示（取得した `pngle.c` と `miniz.c` のヘッダー）を付随させる。
-- stb_image（`m5tab5/components/stbjpeg` の最終手段の JPEG デコーダ）は Sean Barrett のもので、MIT か Unlicense（パブリックドメイン）を選べる。本プロジェクトは Unlicense で受けるため、付随させる表示は増えない。ラッパーは MIT。
-- **`feckless-libs-for-m5tab5/components/usb_host_msc` と `feckless-libs-for-m5tab5/components/usb_host_uac` は Espressif のもので、MIT ではなく Apache-2.0。** esp-usb のクラスドライバを同梱・パッチしたコピーで、それぞれ自身のライセンスファイルを保持し、変更したファイルは Espressif の SPDX ヘッダーを保持し、その下に「Modified by」の行を加えている（Apache-2.0 第 4 条 (b)）。同梱したマニフェストには `license: "Apache-2.0"` を記す。再配布にはそのライセンスファイルを付ける。
-- `feckless-libs-for-m5tab5/components/fatfs` が構成時に同梱する exFAT 対応 fatfs は、IDF のコンポーネント（Apache-2.0）と ChaN の FatFs（FatFs ライセンス：保持が必要な 1 条項の BSD 風表示）。
-- **TJpgDec は ChaN のもので、独自ライセンス**、`espressif/esp_jpeg` コンポーネントとして入る。寛容なライセンス——個人・商用とも無料、ソース再配布も可——だが著作権表示は保持する必要があり、フォントの OFL と同じように再配布に付いて回る。ハードウェア JPEG デコーダがメモリを確保できないカバー用のフォールバックとしてのみ使用：P4 のデコーダにはスケーラがなく、3000 px のカバーは 17 MB の PSRAM を一塊で必要とするが、確保できない。
-- **Ark Pixel フォントは SIL OFL-1.1、したがって feckless-libs-for-m5tab5/components/feckless_graphics_handler の `ark12` テーブル（`fonts/ark12`）も MIT ではなく OFL-1.1。** 字形 PNG を C 配列に変換したことで、それらのファイルは OFL 第 5 条の「改変版」となり、第 5 条は改変版を OFL のままに保つことを要求する。これは問題にならない——OFL は任意ライセンスのソフトとの同梱を明示的に許可し、束縛されるのはフォントファイルのみ——が、`fonts/ark12/LICENSE-OFL` は再配布（ファームウェアイメージを含む）に必ず付随させる必要があり、テーブル単体での販売はできない。Ark は予約フォント名（Reserved Font Name）を宣言していないため、派生版の改名は不要だった。それでも `ark12` と呼ぶのは、原版ではないから。
-- **Arabixel Basic は CC BY 4.0**（ArabianDev、<https://arabiandev.itch.io/arabixel-basic-font>）、したがって feckless-libs-for-m5tab5/components/feckless_graphics_handler の `fonts/arabixel` のフォントファイルと生成テーブルも同様。整形（shaping）コードは MIT。CC BY（<https://creativecommons.org/licenses/by/4.0/>）はクレジット、ライセンスへのリンク、変更点の記載を求める——コンポーネントの README とテーブルのヘッダーがそれらを担い、再配布（ファームウェアイメージを含む）は `fonts/arabixel/LICENSE.txt` を付随させる。
+- このコードは MIT。git で取り込む feckless-libs-for-m5tab5 のコンポーネント（22 個、feckless-libs の `main` に追従。コミットは `dependencies.lock` に記録）も MIT。ただし `usb_host_msc`、`usb_host_uac`、`fatfs` の IDF 部分、フォント（下記）を除く。
+- minimp3 は CC0-1.0（パブリックドメイン献呈）。帰属表示の義務なし。リポジトリには含まれない：`m5tab5/cmake/vendored.cmake` が固定コミットで取得し SHA256 を検証するので、ソースは監査可能なまま。
+- esp_audio_codec は ESPRESSIF MIT ライセンスの**プリコンパイル済みアーカイブ**で配布される。無償だが、許諾は Espressif のシリコンに限られる。ここでは問題ないが、このコードを他所へ流用する前に知っておく価値はある。
+- pngle（kikuchan）と miniz（Rich Geldreich ほか）は MIT で、minimp3 と同じ方法で feckless_image_handler が取得する。MIT の唯一の条件は、著作権表示と許諾表示を「すべての複製または重要な部分」に付けることで、ファームウェアイメージは複製にあたる：バイナリ再配布では、本プロジェクトの `LICENSE` と一緒にそれらの表示（取得した `pngle.c` と `miniz.c` のヘッダ）を同梱する。
+- stb_image（JPEG と GIF。最後の手段の JPEG デコーダ、feckless_image_handler 内）は Sean Barrett 作で、MIT と Unlicense（パブリックドメイン）の選択制。本プロジェクトは Unlicense で採用するので、追加で同梱する表示はない。ラッパーは MIT。
+- J40（Kang Seonghoon）は feckless_image_handler の JPEG XL デコーダで、パブリックドメイン。同じ方法で取得する。同梱する表示はない。
+- **`feckless-libs-for-m5tab5/components/usb_host_msc` と `feckless-libs-for-m5tab5/components/usb_host_uac` は Espressif のもので、MIT ではなく Apache-2.0。** esp-usb のクラスドライバを取り込みパッチを当てたコピーで、それぞれ独自のライセンスファイルを保持し、変更したファイルは Espressif の SPDX ヘッダの下に「Modified by」行を加えて残している（Apache-2.0 第 4 条 (b)）。取り込んだマニフェストは `license: "Apache-2.0"`。再配布ではそれらのライセンスファイルを同梱する。
+- `feckless-libs-for-m5tab5/components/fatfs` が構成時に取り込む exFAT 対応 fatfs は、IDF のコンポーネント（Apache-2.0）で ChaN の FatFs（FatFs ライセンス、保持が必要な 1 条項の BSD 風表示）を包んだもの。
+- **TJpgDec は ChaN 作で独自ライセンス**、`espressif/esp_jpeg` コンポーネントとして入ってくる。寛容なライセンス（個人・商用とも無償、ソース再配布可）だが、著作権表示は保持が必要なので、フォントの OFL と同様に再配布に同梱する。ハードウェア JPEG デコーダがメモリを確保できないカバーアートのためのフォールバックとしてのみ使う：P4 のデコーダにはスケーラがないので、3000 px のカバーは 1 ブロックで 17 MB の PSRAM を要求し、確保できない。
+- **フォントは MIT ではなく、その大半はファームウェアに入っていない。** ファームウェアが持つのは Ark Pixel から切り出した小さなラテン文字表 `ark12_min` だけ。それ以外——Ark Pixel の残り、Galmuri11 のハングル、Arabixel Basic、Ark の字画から描いた IPA 補助——は、カードの `/.feckless/fonts` にある 6 つの PSF2 ファイルで、求めに応じてこのビルドが固定している feckless-libs のリリースからダウンロードされる。各ライセンスファイルは対象フォントの隣にダウンロードされるので、カード上のコピーは自分のライセンスを伴う。
+- **Ark Pixel Font は SIL OFL-1.1 で、そこから作られたものもすべて同じ**：ファームウェアの `ark12_min`、feckless-libs-for-m5tab5/components/feckless_graphics_handler の `ark12` テーブル（`fonts/ark12`）、そして `ark12-half.psfu`、`ark12-full.psfu`、2 つの `supplement-*.psfu`。グリフ PNG を変換するとそれらは OFL 第 5 条の改変版（Modified Version）となり、OFL のままでなければならない。これは問題ではない——OFL は任意のライセンスのソフトウェアとの同梱を明示的に認めており、縛られるのはフォントファイルだけだ——が、`fonts/ark12/LICENSE-OFL` はファームウェアイメージを含むあらゆる再配布に同梱しなければならず、フォント単体で販売してはならない。Ark は予約フォント名（Reserved Font Name）を宣言していないので派生物の改名は不要だったが、オリジナル版ではないので、それでも `ark12` と呼んでいる。
+- **Galmuri11 は SIL OFL-1.1**（Lee Minseo、<https://github.com/quiple/galmuri>）。そのハングルが `galmuri11-full.psfu` で、ライセンス `LICENSE-OFL-galmuri` は Ark と同じ条件で一緒に付く。
+- **Arabixel Basic は CC BY 4.0**（ArabianDev、<https://arabiandev.itch.io/arabixel-basic-font>）で、`arabixel.psfu` と、feckless-libs-for-m5tab5/components/feckless_graphics_handler の `fonts/arabixel` にあるフォントファイルと生成テーブルも同様。シェーピングのコードは MIT。CC BY（<https://creativecommons.org/licenses/by/4.0/>）はクレジット、ライセンスへのリンク、変更点の注記を求める——コンポーネントの README とテーブルのヘッダにそれがあり、再配布では `fonts/arabixel/LICENSE.txt`（カード上では `LICENSE-CC-BY`）を同梱する。
 - MurmurHash2 はパブリックドメイン。
 
 ## 貢献

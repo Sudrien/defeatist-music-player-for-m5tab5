@@ -132,17 +132,20 @@
 
 ## 许可
 
-- 本项目代码为 MIT；通过 git 引入的四个 feckless-*-for-m5tab5 组件同样为 MIT，字体除外（见下）。
-- minimp3 为 CC0-1.0（公有领域贡献）。无署名义务。不提交进仓库：`m5tab5/cmake/vendored.cmake` 按固定提交拉取并校验 SHA256，源码仍可审计。
-- esp_audio_codec 以 **预编译归档** 形式提供，采用 ESPRESSIF MIT 许可。免费，但授权仅限 Espressif 芯片使用。在此无妨；但若此代码被搬到别处则需留意。
-- pngle（kikuchan）与 miniz（Rich Geldreich 等）为 MIT，拉取方式与 minimp3 相同。MIT 唯一的条件是版权与许可声明须随“所有副本或主要部分”一起提供，而固件镜像也是副本：二进制再分发须连同本项目的 `LICENSE` 附上它们的声明（所拉取的 `pngle.c` 与 `miniz.c` 的文件头）。
-- stb_image（`m5tab5/components/stbjpeg` 中最后兜底的 JPEG 解码器）属 Sean Barrett，可任选 MIT 或 Unlicense（公有领域）。本项目按 Unlicense 采用，因此不增加需随附的声明。封装代码为 MIT。
-- **`feckless-libs-for-m5tab5/components/usb_host_msc` 与 `feckless-libs-for-m5tab5/components/usb_host_uac` 属 Espressif，为 Apache-2.0，而非 MIT。** 它们是 esp-usb 类驱动的就地引入并打过补丁的副本；各自保留许可文件，改动过的文件保留 Espressif 的 SPDX 头，并在其下加了一行“Modified by”（Apache-2.0 第 4(b) 条）；引入的清单文件写明 `license: "Apache-2.0"`。再分发须附带这些许可文件。
-- `feckless-libs-for-m5tab5/components/fatfs` 在配置时引入的支持 exFAT 的 fatfs，是 IDF 的组件（Apache-2.0）加 ChaN 的 FatFs（FatFs 许可：须保留的单条款 BSD 式声明）。
-- **TJpgDec 属 ChaN，采用其自有许可**，以 `espressif/esp_jpeg` 组件形式引入。宽松许可——个人和商业使用均免费，允许源码再分发——但必须保留版权声明，因此它会像字体的 OFL 一样随再分发一起附带。仅用作后备，用于硬件 JPEG 解码器无法分配内存的封面：P4 的解码器没有缩放器，一张 3000 px 的封面需要一整块 17 MB 的 PSRAM，而它拿不到。
-- **Ark Pixel 字体为 SIL OFL-1.1，因此 feckless-libs-for-m5tab5/components/feckless_graphics_handler 中的 `ark12` 表格（`fonts/ark12`）同样是 OFL-1.1，而非 MIT。** 把字形 PNG 转成 C 数组，使这些文件成为 OFL 第 5 节下的“修改版本”，而第 5 节要求修改版本仍以 OFL 授权。这不成问题——OFL 明确允许与任意许可的软件打包，且仅字体文件受此约束——但 `fonts/ark12/LICENSE-OFL` 必须随任何再分发（含固件镜像）一起附带，且这些表格不得单独出售。Ark 未声明保留字体名（Reserved Font Name），因此衍生版本无需改名；它仍叫 `ark12`，只因它不是原始版本。
-- **Arabixel Basic 为 CC BY 4.0**（ArabianDev，<https://arabiandev.itch.io/arabixel-basic-font>），因此 feckless-libs-for-m5tab5/components/feckless_graphics_handler 中 `fonts/arabixel` 的字体文件与生成的表格亦然；其整形（shaping）代码为 MIT。CC BY（<https://creativecommons.org/licenses/by/4.0/>）要求署名、附许可链接并注明改动——该组件的 README 与表格头部已载明这些信息，再分发（含固件镜像）须随附 `fonts/arabixel/LICENSE.txt`。
-- MurmurHash2 为公有领域。
+- 本项目代码为 MIT；通过 git 引入的 feckless-libs-for-m5tab5 组件（共 22 个，跟随 feckless-libs 的 `main` 分支，`dependencies.lock` 记录具体提交）同样为 MIT，但 `usb_host_msc`、`usb_host_uac`、`fatfs` 中 IDF 的部分以及字体除外（见下）。
+- minimp3 为 CC0-1.0（公有领域贡献），无署名义务。未提交进仓库：`m5tab5/cmake/vendored.cmake` 在固定提交处拉取并校验 SHA256，所以源码依旧可审计。
+- esp_audio_codec 以 ESPRESSIF MIT 许可的**预编译归档**形式提供。免费，但授权仅限于乐鑫芯片。在这里没问题；把这份代码拷到别处之前值得知道。
+- pngle（kikuchan）与 miniz（Rich Geldreich 等）为 MIT，与 minimp3 一样拉取，由 feckless_image_handler 负责。MIT 的唯一条件是版权与许可声明要随"所有副本或重要部分"一起提供，而固件镜像就是一份副本：二进制再分发时，要把它们的声明（拉取下来的 `pngle.c` 和 `miniz.c` 的文件头）与本项目的 `LICENSE` 一起附上。
+- stb_image（JPEG 与 GIF；最后兜底的 JPEG 解码器，在 feckless_image_handler 中）出自 Sean Barrett，可任选 MIT 或 Unlicense（公有领域）。本项目按 Unlicense 采用，因此不需要额外附带声明。外层封装为 MIT。
+- J40（Kang Seonghoon）是 feckless_image_handler 中的 JPEG XL 解码器，属公有领域，拉取方式相同。无需附带声明。
+- **`feckless-libs-for-m5tab5/components/usb_host_msc` 与 `feckless-libs-for-m5tab5/components/usb_host_uac` 属于乐鑫，为 Apache-2.0，不是 MIT。** 它们是 esp-usb 类驱动的内置并打过补丁的副本；各自保留许可文件，改动过的文件保留乐鑫的 SPDX 文件头，并在其下加一行 "Modified by"（Apache-2.0 第 4(b) 条）；内置的清单写明 `license: "Apache-2.0"`。再分发时要附上这些许可文件。
+- `feckless-libs-for-m5tab5/components/fatfs` 在配置时引入的支持 exFAT 的 fatfs，是 IDF 的组件（Apache-2.0）包着 ChaN 的 FatFs（FatFs 许可，一条必须保留的单条款 BSD 式声明）。
+- **TJpgDec 出自 ChaN，使用其自有许可**，以 `espressif/esp_jpeg` 组件的形式引入。宽松许可——个人与商业使用均免费，允许再分发源码——但必须保留版权声明，所以它和字体的 OFL 一样随再分发一起附带。仅作为后备，用于硬件 JPEG 解码器分配不到内存的封面：P4 的解码器没有缩放器，3000 px 的封面需要一整块 17 MB 的 PSRAM，拿不到。
+- **字体不是 MIT，而且大多数不在固件里。** 固件只带 `ark12_min`，一张从 Ark Pixel 截取的小型拉丁字表。其余的——Ark Pixel 的其他部分、Galmuri11 的韩文、Arabixel Basic，以及用 Ark 笔画绘制的 IPA 补充——是卡上 `/.feckless/fonts` 中的六个 PSF2 文件，按需从本次构建固定的 feckless-libs 版本下载。每个许可文件都下载到它所覆盖的字体旁边，所以卡上的副本自带许可。
+- **Ark Pixel Font 为 SIL OFL-1.1，由它制作的一切也是如此**：固件中的 `ark12_min`、feckless-libs-for-m5tab5/components/feckless_graphics_handler 里的 `ark12` 字表（`fonts/ark12`），以及 `ark12-half.psfu`、`ark12-full.psfu` 和两个 `supplement-*.psfu` 文件。把字形 PNG 转换后，这些文件构成 OFL 第 5 条所说的修改版（Modified Version），必须继续采用 OFL。这不成问题——OFL 明确允许与任何许可的软件捆绑，受约束的只有字体文件——但任何再分发（包括固件镜像）都必须附带 `fonts/ark12/LICENSE-OFL`，且字体不得单独出售。Ark 未声明保留字体名称（Reserved Font Name），所以派生版本无需改名；但它仍叫 `ark12`，因为它不是原始版本。
+- **Galmuri11 为 SIL OFL-1.1**（Lee Minseo，<https://github.com/quiple/galmuri>）。它的韩文是 `galmuri11-full.psfu`，其许可 `LICENSE-OFL-galmuri` 按与 Ark 相同的条件随附。
+- **Arabixel Basic 为 CC BY 4.0**（ArabianDev，<https://arabiandev.itch.io/arabixel-basic-font>），`arabixel.psfu` 以及 feckless-libs-for-m5tab5/components/feckless_graphics_handler 中 `fonts/arabixel` 的字体文件和生成的字表也是如此；其字形整形代码为 MIT。CC BY（<https://creativecommons.org/licenses/by/4.0/>）要求署名、附许可链接并注明改动——组件的 README 和字表的文件头都写了，再分发时附带 `fonts/arabixel/LICENSE.txt`（卡上为 `LICENSE-CC-BY`）。
+- MurmurHash2 属公有领域。
 
 ## 参与贡献
 

@@ -125,6 +125,7 @@ idf_component_register(
          "mpdqueue.c" "mpdproto.c" "mpdfilter.c" "casefold_tab.c" "mpduri.c" "mpdmode.c" "mpdidle.c" "mpd.c" "uireq.c" "m3uline.c" "urlclean.c" "remote.c" "approve.c" "podindex.c" "poddl.c" "remoteproto.c" "wifijoin.c"
          "netform.c" "wifiadd.c"   # u-defeatist-0048: adding a network on the screen
          "hotspot.c"               # u-defeatist-0049: Wi-Fi off / on / hotspot
+         "fonts.c"                 # 8149: the fonts from the card
          "elf_main.c" "absent.c"     # u-defeatist-0028: the box's entry; what a box does not answer
     INCLUDE_DIRS "."
     EMBED_FILES "remote_i18n.html.gz"    # 6028: generated from remote.html; 6127: gzipped

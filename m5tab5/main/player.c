@@ -72,6 +72,7 @@
 #include "covertag.h"
 #include "cuedir.h"
 #include "poddl.h"             /* 8053: poddl_live() */
+#include "fonts.h"             /* 8149 */
 #include "heapcheck.h"
 #include "mediacache.h"
 #include "folderart.h"             /* 6042 */
@@ -8553,6 +8554,12 @@ static void ui_task(void *arg)
          * address it was waiting for.
          */
         hotspot_poll();                 /* u-defeatist-0049: before the servers, which look for its address */
+        {
+            /* 8149: the card's fonts -- loaded when it goes in -- and how
+             * a download of them went. */
+            const char *fh, *fb;
+            if (fonts_poll(&fh, &fb)) notice_post(fh, fb);
+        }
         remote_poll(settings_remote_enabled());
         /*
          * 8002: a browser asking to be allowed lights the screen, once

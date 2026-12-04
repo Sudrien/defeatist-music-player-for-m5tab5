@@ -1219,3 +1219,49 @@ out.
 *Checked:* it compiles; the wait against a stand-in server that holds and
 then greets, holds and then closes, and closes at once. *Not checked:* a
 run against a player.
+
+### 8149 -- the fonts from the card, and a prompt to fetch them
+
+With feckless-libs 9026's `CONFIG_FECKLESS_GFX_FONT_FILES`, now on in
+`sdkconfig.defaults`, the launcher carries only `ark12_min` (Latin through
+Extended-A, the punctuation and fractions the player draws, U+E000), and
+about 380 KB of font tables leave the 3 MB slot. The rest -- Cyrillic,
+Greek, kana, CJK, Hangul, Arabic, the IPA -- is six PSF2 files that
+`main/fonts.c` keeps in `/sd/.feckless/fonts`, a folder any feckless app
+can share.
+
+- **On the card going in** (`fonts_poll()`, from `ui_task`, once a second):
+  each file there is checked against `gfx_fontfiles.h`'s size and sha256
+  for the feckless tag this build pins; one that is not this build's is
+  removed; then `gfx_font_load()`. On the card coming out, the set is
+  dropped.
+- **The prompt** is a fourth kind of the confirm modal, `CONFIRM_FONTS`,
+  up when `fonts_should_ask()`: a character no loaded font has was drawn
+  (`gfx_font_wanted()`), a file is missing, the card is in, the internet
+  is up (`net_online()`), nothing is downloading, and the listener has not
+  said Not now this boot. A browser's approval request takes the modal
+  from it. Its text is English, `same()`, on purpose: the reason it is up
+  may be that the UI language's own glyphs are what is missing.
+- **Download** fetches each missing file from the release,
+  `GFX_FONT_URL_BASE GFX_FONT_TAG "/" name`, through `feckless_fetch`, one
+  after another on a task of its own (id -8149, which no episode has),
+  https only; VERIFY hashes the part file and refuses one that is not
+  this build's. Then the three licences, then a load, then a card saying
+  how it went. With a podcast episode downloading it says so and waits
+  to be asked again; a failure stops asking until the next boot.
+
+**Needs** feckless-libs 9025-9027 on `v0.13.x` and a tag after them
+(`v0.13.1`): `GFX_FONT_TAG` is the tag the bump workflow writes into the
+manifests, and its release is where the files are. `dependencies.lock`
+holds feckless at 7e35ac0, which has none of this; it has to move to the
+commit with 9026 before this builds (`fonts.c` stops with an #error
+otherwise, rather than fetching from a release with no fonts).
+
+**`sdkconfig.defaults` changed: `rm sdkconfig` before the next build.**
+The line that proves it took is `tab5_fonts: N of 6 font files loaded`;
+with the option off it is `the launcher has the fonts built in`.
+
+*Checked:* `fonts.c` compiles on the host against feckless's test
+stand-ins (`-Wall -Wextra`, clean); feckless's `fonttest` covers what
+`gfx_font_load()` does with the files. *Not checked:* an ESP-IDF build,
+the .bin's size, a download on a board.

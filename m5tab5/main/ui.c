@@ -26,6 +26,7 @@
 #include "varispeed.h"       /* 6076 */
 #include "fx.h"              /* 6097 */
 #include "approve.h"         /* 8002 */
+#include "fonts.h"           /* 8149 */
 
 static const char *TAG = "tab5_ui";
 
@@ -368,7 +369,8 @@ static int  s_notice_x, s_notice_y, s_notice_w, s_notice_h;
  * and the two button boxes are set when it is drawn. See draw_power()/
  * draw_rocket()/draw_confirm() and ui_touch(). */
 enum { CONFIRM_NONE = 0, CONFIRM_EXIT, CONFIRM_POWER,
-       CONFIRM_APPROVE };       /* 8002: a browser asking to be allowed */
+       CONFIRM_APPROVE,         /* 8002: a browser asking to be allowed */
+       CONFIRM_FONTS };         /* 8149: fetch the fonts the card lacks? */
 static int  s_confirm;
 static int  s_ex_ok_x, s_ex_ok_y, s_ex_ok_w, s_ex_ok_h;
 static int  s_ex_cancel_x, s_ex_cancel_y, s_ex_cancel_w, s_ex_cancel_h;
@@ -2236,6 +2238,13 @@ static void draw_confirm(void)
             if (ak == APPROVE_FOR_BROWSER) snprintf(sub2, sizeof(sub2), _("code %s"), code);
         }
     }
+    /* 8149: in English, same() and not _(), on purpose: what made the
+     * prompt come up may be that the UI language's own glyphs are among
+     * the missing, and the built-in font draws English whatever happens. */
+    if (s_confirm == CONFIRM_FONTS) {
+        snprintf(sub, sizeof(sub), "%s", same("Some text needs fonts"));
+        snprintf(sub2, sizeof(sub2), "%s", same("from the internet."));
+    }
     const int line_h = gap + GFX_GLYPH_H(NOTICE_BODY_SC);
     const int sub_h = (sub[0] ? line_h : 0) + (sub2[0] ? line_h : 0);
     const int h = pad + GFX_GLYPH_H(NOTICE_BODY_SC) + sub_h + gap + bh + pad;
@@ -2244,7 +2253,8 @@ static void draw_confirm(void)
     gfx_fill_rect(x, y, w, h, C_NOTICE_EDGE);
     gfx_fill_rect(x + 2, y + 2, w - 4, h - 4, C_NOTICE_BG);
 
-    const char *head = (s_confirm == CONFIRM_POWER)   ? _("Power off?")
+    const char *head = (s_confirm == CONFIRM_FONTS)   ? same("Download fonts?")   /* 8149 */
+                     : (s_confirm == CONFIRM_POWER)   ? _("Power off?")
                      : (s_confirm == CONFIRM_APPROVE)
                        ? (ak == APPROVE_FOR_MPD ? _("Allow this MPD app?")      /* 8004 */
                           : ak == APPROVE_FOR_HOTSPOT ? _("Allow this phone on the hotspot?")  /* u-defeatist-0050 */
@@ -2273,8 +2283,10 @@ static void draw_confirm(void)
 
     gfx_fill_rect(s_ex_cancel_x, by, bw, bh, C_NOTICE_EDGE);
     gfx_fill_rect(s_ex_ok_x,     by, bw, bh, C_FILL);
-    const char *cancel = (s_confirm == CONFIRM_APPROVE) ? _("Deny") : _("Cancel");
-    const char *go = (s_confirm == CONFIRM_POWER)   ? _("Power off")
+    const char *cancel = (s_confirm == CONFIRM_APPROVE) ? _("Deny")
+                       : (s_confirm == CONFIRM_FONTS)   ? same("Not now") : _("Cancel");
+    const char *go = (s_confirm == CONFIRM_FONTS)   ? same("Download")       /* 8149 */
+                   : (s_confirm == CONFIRM_POWER)   ? _("Power off")
                    : (s_confirm == CONFIRM_APPROVE) ? _("Allow") : _("Exit");
     gfx_draw_text(s_ex_cancel_x + (bw - gfx_text_w(cancel, NOTICE_BODY_SC)) / 2,
                   by + (bh - GFX_GLYPH_H(NOTICE_BODY_SC)) / 2, cancel,
@@ -2909,8 +2921,23 @@ void ui_draw(const ui_state_t *st)
     if (s_confirm == CONFIRM_APPROVE && !approve_prompt(NULL, NULL, 0, NULL, NULL)) {
         s_confirm = CONFIRM_NONE;
     }
-    if (s_confirm == CONFIRM_NONE && approve_prompt(NULL, NULL, 0, NULL, NULL)) {
+    if ((s_confirm == CONFIRM_NONE || s_confirm == CONFIRM_FONTS)      /* 8149: a person waits on it */
+        && approve_prompt(NULL, NULL, 0, NULL, NULL)) {
         s_confirm = CONFIRM_APPROVE;
+        s_spd_pop = false;
+        s_fx_pop = false;
+    }
+    /*
+     * 8149: the fonts' prompt, when a character no loaded font has was
+     * drawn, some font file is missing and the internet is up
+     * (fonts_should_ask()). Behind a browser's request, which is waiting
+     * on a person; it goes when its reason does.
+     */
+    if (s_confirm == CONFIRM_FONTS && !fonts_should_ask()) {
+        s_confirm = CONFIRM_NONE;
+    }
+    if (s_confirm == CONFIRM_NONE && fonts_should_ask()) {
+        s_confirm = CONFIRM_FONTS;
         s_spd_pop = false;
         s_fx_pop = false;
     }
@@ -2981,6 +3008,19 @@ ui_action_t ui_touch(const ui_state_t *st, bool down, int x, int y)
         if (tapped) {
             const bool ok = x >= s_ex_ok_x && x < s_ex_ok_x + s_ex_ok_w &&
                             y >= s_ex_ok_y && y < s_ex_ok_y + s_ex_ok_h;
+            /* 8149: Download or Not now, and nothing else, as the 8002
+             * request below: a tap that missed both leaves it up. */
+            if (s_confirm == CONFIRM_FONTS) {
+                const bool no = x >= s_ex_cancel_x && x < s_ex_cancel_x + s_ex_cancel_w &&
+                                y >= s_ex_cancel_y && y < s_ex_cancel_y + s_ex_cancel_h;
+                if (ok || no) {
+                    if (ok) fonts_download();
+                    else fonts_not_now();
+                    s_confirm = CONFIRM_NONE;
+                    ui_draw(st);
+                }
+                return act;
+            }
             /*
              * 8002: Allow or Deny, and nothing else. A deny also refuses
              * that address for ten minutes (approvelist.h), which is not

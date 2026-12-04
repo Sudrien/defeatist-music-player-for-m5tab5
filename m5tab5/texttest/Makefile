@@ -79,8 +79,11 @@ CFLAGS  := -std=c11 -g -O1 -Wall -Wextra -Wno-unused-parameter \
            -I. -Ifake -I../main $(FECKLESS_INC)
 LDFLAGS := -fsanitize=address,undefined -lm
 
-# 6055: gfx.c and the two font tables, for i18ntest.
-GFX_SRCS := $(FECKLESS_GRAPHICS)/src/gfx.c $(FECKLESS_GRAPHICS)/fonts/ark12/ark12.c \
+# 6055: gfx.c and the two font tables, for i18ntest. 9006: and fontfiles.c,
+# which gfx.c calls since feckless-libs 9026 (its stubs, without
+# CONFIG_FECKLESS_GFX_FONT_FILES).
+GFX_SRCS := $(FECKLESS_GRAPHICS)/src/gfx.c $(FECKLESS_GRAPHICS)/src/fontfiles.c \
+            $(FECKLESS_GRAPHICS)/fonts/ark12/ark12.c \
             $(FECKLESS_GRAPHICS)/fonts/arabixel/arabixel_tab.c \
             $(FECKLESS_GRAPHICS)/fonts/arabixel/arabixel_shape.c
 

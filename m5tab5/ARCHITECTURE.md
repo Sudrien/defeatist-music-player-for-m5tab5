@@ -1423,3 +1423,24 @@ all`), except i18ntest's fetched miniz.c as before. So the warnings in
 
 *Checked:* run-folderart passes (444, 0) on GCC 13.3 and 14.2. *Not
 checked:* GCC 15 itself, the compiler that reported it.
+
+### 9006 -- i18ntest links feckless-libs' fontfiles.c
+
+i18ntest would not link:
+
+    gfx.c:1100: undefined reference to `fontfiles_glyph'
+    gfx.c:1104: undefined reference to `fontfiles_missed'
+
+feckless-libs 9026 split the card's fonts out of gfx.c into
+`src/fontfiles.c`. Without CONFIG_FECKLESS_GFX_FONT_FILES, which this
+host build does not define, that file is two stubs, so gfx.c has
+nothing to call. texttest's GFX_SRCS now lists it, as feckless-libs'
+own test Makefile does.
+
+The miniz.c that 9004 and 9005 called missing was only missing from this
+session's hand-copied components. The configure step fetches it, and
+the owner's build had it.
+
+*Checked:* run-i18n passes on GCC 13.3 and 14.2 against feckless-libs'
+main (aac2260): `i18ntest (main/i18n_tab.c): ok, 491 strings, 12
+plurals`, and the bad-blob and fixture runs.

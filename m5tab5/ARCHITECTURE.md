@@ -1329,3 +1329,29 @@ patch after a tag does.
 feckless-libs' `fonts/psf/README.md`, `gfx_fontfiles.h` and
 `main/fonts.c`. The component count is from `main/idf_component.yml`.
 J40's licence is from the header of the pinned `j40.h`.
+
+### 9002 -- the READMEs against the owner's rewrite; 9001 does not apply
+
+9001 was built before the owner's own README.md edit (cf78643, merged in
+fa6d316). That edit removed the captive portal and the v0.8.0 goals,
+moved podcasts, APE, DSD, the box, the hotspot and screen approval into
+the feature list, and rewrote the hubs, Bluetooth and potential-issues
+lines. 9001's README.md hunks no longer apply, so it is not pushed, and
+this replaces it against the tree as it is.
+
+- **README.md**, kept as the owner wrote it, plus:
+  - Avoidant beside bmorcelli/Launcher
+  - Wi-Fi added on the screen
+  - Korean with Galmuri11, and the fonts on the card
+  - USB headset remotes and keyboard media keys, in place of the empty
+    bullet
+  - typos: bluetooth, "a week", "up to", read, Electromagnetics,
+    unsupported, Feckless, connected, and "UAC is table" read as
+    "stable"
+- **The six translations** follow it:
+  - the feature list's new tail
+  - the shorter "could happen" and "could not happen" sections
+  - the new potential issues
+  - DSD in the formats line
+  - the Aurora items struck
+  - Their licensing sections stay as 9000 left them.

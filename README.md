@@ -14,7 +14,7 @@ Claude, do not touch this README unless explicitly asked to. Use your own file.
 ## The M5Stack Tab5 is not an ideal music player.
 
 - You think it has bluetooth.
-  - It has low energy bluetooth which means older devices with blutooth classic will never see it.
+  - It has low energy bluetooth which means older devices with bluetooth classic will never see it.
   - LE Audio / Auracast requires different wiring and profiles. Which might work if you reflash the C6, but that requires [special equipment](https://docs.m5stack.com/en/guide/restore_factory/m5tab5_c6_wifi).
 - It has a headset port
   - Which is great for a headset. Or an AUX cable. Or theoretically, recording.
@@ -37,7 +37,7 @@ Claude, do not touch this README unless explicitly asked to. Use your own file.
   - The MicroSD card is preferred. It will use less power.
   - It will auto-mount USB if available, though, if the USB indicator is green. If it isn't, turn USB power back on in settings. 
 - exFAT support
-  - SDHC & SDXC cards have been tested (even if the latter died after week, not the software's fault). SDUC has not. Will Blu-ray size audio files play? Hell if I know.
+  - SDHC & SDXC cards have been tested (even if the latter died after a week, not the software's fault). SDUC has not. Will Blu-ray size audio files play? Hell if I know.
 - Auto switching from headset to built in speaker on unplug and vice versa
   - The icon by the volume slider shows which one is actually playing - a speaker, headphones, or `UAC` when a USB audio device has the output. Tapping mutes and unmutes. 
 - Support for all (as far as I can tell) mp3 format variants. This thing has fallback library after fallback library. Flac, ogg, wav, the standards are in here. And WAV, G.711 WAV, IMA ADPCM, AIFF/AIFC, MP2, and Opus and MP3 inside MP4... and DSD: DSF and DFF at DSD64, DSD128 and DSD256, filtered down to 44.1 kHz PCM, 3x realtime or better even at DSD256 (DST-compressed DFF is refused, by name).
@@ -67,7 +67,7 @@ Claude, do not touch this README unless explicitly asked to. Use your own file.
 - Internet Radio via https://www.radio-browser.info API, or manual list entry. This is "power tether" territory.
   - MP3, AAC and Ogg streams, and HLS (`.m3u8`) with AAC or MP3 in plain or MPEG-TS segments. Not yet: encrypted or fMP4 HLS, and `.pls`/`.m3u` links a station serves.
 - Arabic titles and station names, joined and laid out right to left, against the right margin
-- Sleep timer (up t 2 hours, 15 minute intervals)
+- Sleep timer (up to 2 hours, 15 minute intervals)
 - Power off after 15 min to 2 h with nothing playing, recording or touched -- separate from the sleep timer. `IDLE` on the status line is green while it counts down and yellow while something holds it off; the side button turns it back on
 - Low-battery guard: below 6.3 V for 30 s on the battery, it finishes any recording and turns itself off, before the pack is run flat enough to damage it. Not yet tested through a real discharge
 - brightness control
@@ -89,6 +89,7 @@ Claude, do not touch this README unless explicitly asked to. Use your own file.
 - [bmorcelli/Launcher](https://github.com/bmorcelli/Launcher) support
   - exit back to launcher
   - wifi credential import
+- [Avoidant](https://github.com/Sudrien/avoidant-launcher-for-m5tab5) support: run the `.elf` straight from the card
 - Broke out libraries for https://github.com/Sudrien/lothesome-audio-analyzer-for-m5tab5 ... a mistake? maybe
 - A few filters
   - bass adjustment
@@ -110,14 +111,16 @@ Claude, do not touch this README unless explicitly asked to. Use your own file.
 - The Userspace Box port
 - Hotspot style controls for when you don't have a proper wifi network available
 - Tab5 screen approval for connecting remote controls
-- 
+- Wi-Fi networks added on the Tab5's own screen, with the on-screen keyboard
+- Korean, with Galmuri11. Only Latin is built in; the other scripts' fonts go on the card, in `/.feckless/fonts`, and it offers to download them the first time one is needed
+- USB headset inline remotes and keyboard media keys
 
 ## What could happen
 - more crash and burn handling, hey, you can always hook it up to `idf.py monitor` and see what you get.
 
 ## What could not happen with current published code
 - Anything other than charging with the USB Type C port - it's not wired for it
-- classic Bluetooth dongle support (UAC is table, generic Bluetooth needs an unsuppoterd stack)
+- classic Bluetooth dongle support (UAC is stable, generic Bluetooth needs an unsupported stack)
 - per file resume
 - usb hubs
   - Can it tell you have plugged one in? yes.
@@ -126,9 +129,9 @@ Claude, do not touch this README unless explicitly asked to. Use your own file.
 
 ## Potential issues
 
-- Fexkless now manages wifi and ethernet outside userspace. Might cause issues if both are coneected.
+- Feckless now manages wifi and ethernet outside userspace. Might cause issues if both are connected.
 - Charging from underpowered usb C + inserted battery + display on can lead to what seems like a speaker whine, but is not. Get a better usb cord, a better hub, a direct connection to the charger. You are under-ampere-aged.
-- Aux cables are not necessarily shielded enough against everything you might have around them. Electromanetics "move your phone further away" applies.
+- Aux cables are not necessarily shielded enough against everything you might have around them. Electromagnetics "move your phone further away" applies.
 
 ## Licensing
 
@@ -210,7 +213,7 @@ Claude, do not touch this README unless explicitly asked to. Use your own file.
 
 Please create a github issue if you wish to comment on translations or features, at https://github.com/Sudrien/defeatist-music-player-for-m5tab5 
 
-If you wish to contribute code, please reas CONTRIBUTING.md and CLAUDE.md for formatting standards.
+If you wish to contribute code, please read CONTRIBUTING.md and CLAUDE.md for formatting standards.
 
 ## "Aurora Player — BT Mode"
 

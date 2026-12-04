@@ -39,7 +39,7 @@ El objetivo de este proyecto es exprimir al máximo el potencial de este hardwar
   - Se han probado tarjetas SDHC y SDXC (aunque esta última murió tras una semana; no es culpa del software). SDUC no se ha probado. ¿Reproducirá archivos de audio del tamaño de un Blu-ray? Ni idea.
 - Conmutación automática entre headset y altavoz interno al desconectar y viceversa
   - El icono junto al control de volumen muestra qué salida está sonando realmente — un altavoz, auriculares, o `UAC` cuando un dispositivo de audio USB tiene la salida. Al tocarlo se silencia y se reactiva.
-- Compatibilidad con (hasta donde sé) todas las variantes del formato MP3. Esta cosa tiene biblioteca de reserva tras biblioteca de reserva. Flac, ogg, wav, los estándares están aquí. Y WAV, WAV G.711, IMA ADPCM, AIFF/AIFC, MP2, y Opus y MP3 dentro de MP4...
+- Compatibilidad con (hasta donde sé) todas las variantes del formato MP3. Esta cosa tiene biblioteca de reserva tras biblioteca de reserva. Flac, ogg, wav, los estándares están aquí. Y WAV, WAV G.711, IMA ADPCM, AIFF/AIFC, MP2, y Opus y MP3 dentro de MP4... y DSD: DSF y DFF en DSD64, DSD128 y DSD256, filtrados a PCM de 44,1 kHz, a 3 veces tiempo real o más incluso en DSD256 (los DFF comprimidos con DST se rechazan, por su nombre).
 - Visualización de carátula: ya sea la imagen incrustada en el archivo, o el cover.jpg / folder.jpg / front.jpg del álbum junto a él.
 - Estado de la batería, en palabras al final de la línea de estado: `BATT 73%`, `CHRG 73%`, `CHARGED`, `NO BATT`.
 - Wi-Fi en la línea de estado: verde conectado, amarillo conectando, gris apagado.
@@ -72,7 +72,6 @@ El objetivo de este proyecto es exprimir al máximo el potencial de este hardwar
 - Control de brillo.
 - Protocolo de Tiempo de Red (NTP) (si el Wi-Fi está configurado).
 - El reloj con respaldo de batería mantiene la hora tras un apagado, así las grabaciones se nombran bien sin Wi-Fi; NTP la corrige cuando puede.
-- Configuración de Wi-Fi por portal cautivo (varios routers).
 - Alta manual de emisoras de radio por Internet desde el portal web de Wi-Fi.
 - Favoritos (Starred Favorites).
 - Adaptadores Ethernet por USB: CDC-ECM (Realtek RTL8152 probado; RTL8153 misma ruta, sin probar) y la adaptación de [ASIX AX88772](https://github.com/Sudrien/esp_usbh_asix), ambos confirmados en la placa.
@@ -89,6 +88,7 @@ El objetivo de este proyecto es exprimir al máximo el potencial de este hardwar
 - Compatibilidad con [bmorcelli/Launcher](https://github.com/bmorcelli/Launcher)
   - salir de vuelta al launcher
   - importación de credenciales Wi-Fi
+- Compatibilidad con [Avoidant](https://github.com/Sudrien/avoidant-launcher-for-m5tab5): ejecuta el `.elf` directamente desde la tarjeta
 - Separé las bibliotecas para https://github.com/Sudrien/lothesome-audio-analyzer-for-m5tab5 ... ¿un error? quizá
 - Algunos filtros
   - ajuste de graves
@@ -103,31 +103,35 @@ El objetivo de este proyecto es exprimir al máximo el potencial de este hardwar
   - filtro de wow
 - velocidad de reproducción (para archivos)
   - Son números de tocadiscos, ya lo entenderás.
+- Integración con https://podcastindex.org/
+  - necesitarás un correo y crear una cuenta para obtener una clave de API
+- Archivos APE, al menos algunas variantes.
+- Archivos DSD
+- La adaptación a la caja en espacio de usuario (Userspace Box)
+- Controles tipo punto de acceso para cuando no tienes una red Wi-Fi como es debido
+- Aprobación en la pantalla del Tab5 para conectar controles remotos
+- Redes Wi-Fi añadidas en la propia pantalla del Tab5, con el teclado en pantalla
+- Coreano, con Galmuri11. Solo el latín va incorporado; las fuentes de los demás alfabetos van en la tarjeta, en `/.feckless/fonts`, y ofrece descargarlas la primera vez que hace falta una
+- Controles en línea de headsets USB y teclas multimedia de teclados
 
 ## Lo que podría pasar
 
 - Más manejo de fallos y catástrofes; oye, siempre puedes conectar `idf.py monitor` y ver qué sale.
-- ¿Un descargador de pódcast por Wi-Fi? Concebible. Querría soporte de capítulos.
-  - hay tantísimo. Tantísimo.
 
 ## Lo que no puede pasar con el código publicado actual
 
-- Soporte de adaptadores Bluetooth clásico.
+- Nada que no sea cargar por el puerto USB Type-C — no está cableado para ello.
+- Soporte de adaptadores Bluetooth clásico (UAC es estable; el Bluetooth genérico necesita una pila no soportada).
 - Reanudación por archivo.
 - Hubs USB.
   - ¿Puede saber que has enchufado uno? Sí.
-  - ¿Puede usar lo que enchufes en ellos? Probablemente no.
-  - ¿Te salvará uno si tu dispositivo consume lo suficiente como para provocar una caída de tensión en el Tab5? Eh. Define "salvar".
-  - Las bibliotecas no admiten varias velocidades de dispositivo, y no puedo decirte la velocidad de un dispositivo cualquiera.
+  - ¿Puede usar dispositivos de varias velocidades? NO. No con las bibliotecas actuales de Espressif.
 - Los archivos con DRM no son viables.
-- DSD y APE requieren demasiado procesamiento.
 
 ## Problemas potenciales
 
-- Las redes Wi-Fi guardadas y el certificado del control remoto viven en la NVS de la placa, espacio de nombres `defeatist`. Bajo un launcher de tarjeta SD, cada firmware de la placa comparte esa partición: otra app puede leerlos (aquí la NVS no está cifrada), y una que borre la NVS se los lleva con ella. Los ajustes vuelven desde la tarjeta; las redes y el certificado no.
-
+- Feckless gestiona ahora el Wi-Fi y el Ethernet fuera del espacio de usuario. Puede dar problemas si ambos están conectados.
 - Cargar desde un USB-C con poca potencia + batería puesta + pantalla encendida puede producir lo que parece un zumbido del altavoz, pero no lo es. Consigue un mejor cable USB, un mejor hub, una conexión directa al cargador. Vas escaso de amperios.
-- La selección de archivos es algo más lenta de lo que me gustaría, porque seleccionar la primera canción bajo tu pulgar no es lo que quieres.
 - Los cables AUX no están necesariamente lo bastante apantallados contra todo lo que puedas tener alrededor. Aplica el "aleja más el móvil" del electromagnetismo.
 
 ## Licencias
@@ -159,8 +163,8 @@ Si quieres contribuir código, lee CONTRIBUTING.md y CLAUDE.md para las normas d
 - Sí, instalar un módulo ESP32-PICO-D4 te da acceso al Bluetooth clásico
 - Escribo pensando en que la mayoría de la gente no quiere modificar su hardware de forma permanente
 - Sigo sin poder recomendarlos hasta que
-  - tengan un repositorio público de código fuente de verdad (no tiene que ser git)
-  - publiquen la información de licencias (porque las bibliotecas que usan lo exigen)
+  - ~~tengan un repositorio público de código fuente de verdad (no tiene que ser git)~~ https://github.com/UNIZERSION/aurora-player
+  - ~~publiquen la información de licencias (porque las bibliotecas que usan lo exigen)~~
   - tengan una URL mejor que https://frolicking-bonbon-c32cfa.netlify.app/
   - 'feedback welcome' ENLACE DE VERDAD A ALGÚN SITIO DONDE DAR TU OPINIÓN
   - tengan notas de versión que sean de verdad notas de versión

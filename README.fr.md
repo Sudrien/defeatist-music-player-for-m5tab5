@@ -34,101 +34,105 @@ Le but de ce projet est de tirer tout le potentiel de ce matériel sans le modif
 
 - Branchement à chaud de la carte microSD et de la clé USB
   - La microSD est préférable. Elle consomme moins.
-  - Il monte quand même l'USB automatiquement s'il est disponible, si l'indicateur USB est vert. S'il ne l'est pas, rallumez l'alimentation USB dans les réglages.
+  - Il monte quand même l'USB automatiquement s'il est là, tant que l'indicateur USB est vert. S'il ne l'est pas, rallumez l'alimentation USB dans les réglages.
 - Prise en charge d'exFAT
-  - Des cartes SDHC et SDXC ont été testées (même si la seconde est morte au bout d'une semaine, ce n'est pas la faute du logiciel). Pas les SDUC. Des fichiers audio de la taille d'un Blu-ray passeront-ils ? Aucune idée.
-- Bascule automatique du casque au haut-parleur intégré quand on débranche, et inversement
-  - L'icône à côté du curseur de volume montre ce qui joue vraiment — un haut-parleur, des écouteurs, ou `UAC` quand un appareil audio USB a la sortie. La toucher coupe et rétablit le son.
-- Prise en charge de toutes les variantes du format MP3 (pour autant que je sache). Ce truc a bibliothèque de secours sur bibliothèque de secours. FLAC, Ogg, WAV, les classiques sont là. Et WAV, WAV G.711, IMA ADPCM, AIFF/AIFC, MP2, et Opus et MP3 dans du MP4...
-- Affichage de la pochette : que l'image soit dans le fichier, ou le cover.jpg / folder.jpg / front.jpg de l'album à côté.
+  - Des cartes SDHC et SDXC ont été testées (même si la seconde est morte au bout d'une semaine — pas la faute du logiciel). SDUC, non. Des fichiers audio de la taille d'un Blu-ray passeront-ils ? Aucune idée.
+- Bascule automatique du casque vers le haut-parleur intégré au débranchement, et inversement
+  - L'icône à côté du curseur de volume montre ce qui joue vraiment — un haut-parleur, un casque, ou `UAC` quand un périphérique audio USB a la sortie. Un appui coupe et rétablit le son.
+- Prise en charge de toutes (à ma connaissance) les variantes de MP3. Ce truc a bibliothèque de secours sur bibliothèque de secours. Flac, ogg, wav, les classiques sont là. Et WAV, WAV G.711, IMA ADPCM, AIFF/AIFC, MP2, et Opus et MP3 dans du MP4... et le DSD : DSF et DFF en DSD64, DSD128 et DSD256, filtrés en PCM 44,1 kHz, à 3 fois le temps réel ou mieux même en DSD256 (le DFF compressé en DST est refusé, en le nommant).
+- Affichage de la pochette : l'image dans le fichier, ou le cover.jpg / folder.jpg / front.jpg de l'album à côté.
 - État de la batterie, en toutes lettres au bout de la ligne d'état : `BATT 73%`, `CHRG 73%`, `CHARGED`, `NO BATT`.
-- Le Wi-Fi sur la ligne d'état : vert connecté, jaune en connexion, gris coupé.
+- Wi-Fi sur la ligne d'état : vert connecté, jaune en connexion, gris éteint.
 - Réglage du volume
 - Lecture/pause
-- Début de piste / piste précédente (double toucher, et continuez à toucher)
-- Piste suivante
+- Début du morceau / morceau précédent (double appui, et continuez d'appuyer)
+- Morceau suivant
 - Mise en veille de l'écran
-- Glisser pour se déplacer dans la piste. Dans tous les formats de la liste ci-dessus.
-- Le bouton d'ordre de lecture passe par ONE / ALL / RPT / EAT / RND / RPT1 — ce que fait chacun, et toutes les autres étiquettes courtes de l'écran, sont dans [ABBREVIATIONS.fr.md](ABBREVIATIONS.fr.md).
-- La forme d'onde du volume sur la barre de lecture. Je trouvais ça chouette.
-- Prise en charge de l'USB Audio Class — l'adaptateur « mettre un casque Bluetooth sur ma PS5 » marche ici aussi. Port USB-A uniquement.
+- Glisser pour se déplacer dans le morceau. Dans tous les formats de la liste ci-dessus.
+- Le bouton d'ordre de lecture fait défiler ONE / ALL / RPT / EAT / RND / RPT1 — ce que fait chacun, et toutes les autres étiquettes courtes de l'écran, est dans [ABBREVIATIONS.fr.md](ABBREVIATIONS.fr.md).
+- Forme d'onde du volume sur la barre de progression. Je trouvais ça cool.
+- Prise en charge de l'USB Audio Class (UAC) — ce dongle « ajouter un casque Bluetooth à ma PS5 » marche ici aussi. Port USB-A uniquement.
 - La pause coupe l'alimentation de l'ampli.
 - Cache en SDRAM. Si des choses bizarres arrivent 20 secondes avant un changement de morceau, ouvrez une issue.
-- Prise en charge de ReplayGain. La première fois que vous écoutez un morceau en entier, Defeatist l'écoute avec vous — aux écoutes suivantes, il monte les morceaux plus doux et baisse les plus forts, dans les limites du raisonnable. Raisonnable au sens de [BS.1770](https://www.itu.int/rec/R-REC-BS.1770/en).
-  - La forme d'onde de la barre de lecture vient de cette même écoute. Tant qu'un morceau n'a pas été entendu en entier une fois, sa barre reste grise unie.
+- Prise en charge de ReplayGain. La première fois que vous écoutez un morceau en entier, Defeatist l'écoute avec vous — ensuite il monte les morceaux plus faibles et baisse les plus forts, dans la limite du raisonnable. Raisonnable au sens de [BS.1770](https://www.itu.int/rec/R-REC-BS.1770/en).
+  - La forme d'onde de la barre de progression vient de la même écoute. Tant qu'un morceau n'a pas été entendu en entier une fois, sa barre est grise.
   - Sauter ou se déplacer pendant cette première écoute l'annule — il réessaiera la prochaine fois.
-  - Ces métadonnées sont dans un fichier caché `.songname.rgcache`. On ne peut pas désactiver le calcul ; on peut désactiver l'ajustement du volume dans les réglages.
+  - Ces métadonnées sont dans un `.songname.rgcache` caché. On ne peut pas désactiver le calcul, mais on peut désactiver les ajustements de volume dans les réglages.
 - ARK 12 couvre une bonne partie d'Unicode, mais pas tout.
-- Rouvre le dernier morceau joué au démarrage. Sans lecture automatique.
-- Fondu de 3 secondes quand on retire le support.
+- Rouvre le dernier morceau joué au démarrage. Sans le lancer.
+- Fondu de 3 secondes au retrait du support.
 - Fondu enchaîné réglable.
 - Respecte vraiment les données de lecture sans blanc (gapless).
-- Radio sur Internet via l'API de <https://www.radio-browser.info>, ou par liste manuelle. On entre là en territoire « reste branché sur secteur ».
-  - Flux MP3, AAC et Ogg, et HLS (`.m3u8`) avec de l'AAC ou du MP3 en segments bruts ou MPEG-TS. Pas encore : HLS chiffré ou fMP4, ni les liens `.pls`/`.m3u` servis par une station.
-- Titres et noms de station en arabe, liés et mis en page de droite à gauche, contre la marge droite.
-- Minuterie de mise en veille (jusqu'à 2 heures, par pas de 15 minutes).
+- Radio internet via l'API de <https://www.radio-browser.info>, ou une liste saisie à la main. C'est le territoire « branché sur secteur ».
+  - Flux MP3, AAC et Ogg, et HLS (`.m3u8`) avec de l'AAC ou du MP3 en segments bruts ou MPEG-TS. Pas encore : le HLS chiffré ou fMP4, ni les liens `.pls`/`.m3u` que sert une station.
+- Titres et noms de station en arabe, liés et disposés de droite à gauche, contre la marge droite.
+- Minuterie de sommeil (jusqu'à 2 heures, par pas de 15 minutes).
 - Extinction après 15 min à 2 h sans lecture, enregistrement ni toucher — distincte de la minuterie. `IDLE` sur la ligne d'état est vert pendant le compte à rebours et jaune quand quelque chose le retient ; le bouton latéral le rallume.
-- Protection batterie faible : sous 6,3 V pendant 30 s sur batterie, il termine tout enregistrement et s'éteint de lui-même, avant que la batterie ne soit assez vidée pour s'abîmer. Pas encore testé sur une vraie décharge.
+- Garde batterie faible : sous 6,3 V pendant 30 s sur batterie, il termine tout enregistrement et s'éteint, avant de vider la batterie au point de l'abîmer. Pas encore testé lors d'une vraie décharge.
 - Réglage de la luminosité.
-- Network Time Protocol (NTP), si le Wi-Fi est configuré.
-- L'horloge sauvegardée par pile garde l'heure à travers une extinction, donc les enregistrements sont bien nommés sans Wi-Fi ; NTP la corrige quand il peut.
-- Configuration du Wi-Fi par portail captif (plusieurs routeurs).
+- Network Time Protocol (si le Wi-Fi est configuré).
+- L'horloge sauvegardée par pile garde l'heure après extinction, donc les enregistrements sont bien nommés sans Wi-Fi ; NTP la corrige quand il peut.
 - Ajout manuel de radios Internet depuis le portail web Wi-Fi.
 - Favoris étoilés.
 - Adaptateurs Ethernet USB : CDC-ECM (Realtek RTL8152 testé ; RTL8153 même chemin, non testé) et un portage de l'[ASIX AX88772](https://github.com/Sudrien/esp_usbh_asix), tous deux confirmés sur la carte.
 - Fichiers cue.
   - Même mis en cache.
 - m3u/m3u8 — au moins via MPD.
-- Ah oui, la prise en charge de [Music Player Daemon](https://mpd.readthedocs.io/en/stable/user.html) — oui, ça devrait aussi vouloir dire contrôle par Home Assistant.
+- Ah oui, prise en charge de [Music Player Daemon](https://mpd.readthedocs.io/en/stable/user.html) — oui, ça devrait vouloir dire contrôle par Home Assistant aussi.
 - Interface web en HTTPS (le certificat est auto-signé, il faudra l'accepter).
 - Enregistrement audio, puisque le matériel est là, en FLAC.
   - avec un vumètre pendant l'enregistrement.
-- Une ligne d'état sous le volume : alimentation USB, MPD, HTTPS, et les minutes restantes de la minuterie. Vert, c'est allumé.
-- Seigneur, j'ai regardé la liste des apps de M5Launcher, corrigeons l'ordre du titre tout de suite.
-- Langues de l'interface (English, 简体中文, 日本語, Español, Português, Français, Italiano), à choisir dans l'engrenage des réglages >> onglet BUILD.
+- une ligne d'état sous le volume : alimentation USB, MPD, HTTPS et les minutes restantes de la minuterie. Vert, c'est allumé.
+- Mon Dieu, j'ai regardé la liste d'apps de M5Launcher, corrigeons cet ordre du titre tout de suite.
+- Langues de l'interface (English, 简体中文, 日本語, Español, Português, Français, Italiano), à choisir dans l'engrenage Réglages >> onglet BUILD.
 - Prise en charge de [bmorcelli/Launcher](https://github.com/bmorcelli/Launcher)
   - retour au launcher
   - import des identifiants Wi-Fi
-- Bibliothèques séparées pour https://github.com/Sudrien/lothesome-audio-analyzer-for-m5tab5 ... une erreur ? peut-être
+- Prise en charge d'[Avoidant](https://github.com/Sudrien/avoidant-launcher-for-m5tab5) : lancez le `.elf` directement depuis la carte
+- J'ai séparé des bibliothèques pour https://github.com/Sudrien/lothesome-audio-analyzer-for-m5tab5 ... une erreur ? peut-être
 - Quelques filtres
-  - réglage des graves
+  - réglage des basses
   - réglage des aigus
-  - suppression de la voix par la stéréo
+  - suppression de voix basée sur la stéréo
   - écho réglable
   - passe-haut
   - passe-bas
   - réglage de la largeur
-  - craquements (crépitement du vinyle)
-  - filtre de scintillement (flutter)
-  - filtre de pleurage (wow)
+  - poussière (craquements de vinyle)
+  - filtre de flutter
+  - filtre de wow
 - vitesse de lecture (pour les fichiers)
   - Ce sont des chiffres de platine, vous comprendrez.
+- Intégration de https://podcastindex.org/
+  - il vous faudra une adresse e-mail et créer un compte pour obtenir une clé d'API
+- Fichiers APE, au moins certaines variantes.
+- Fichiers DSD
+- Le portage dans la boîte en espace utilisateur (Userspace Box)
+- Des commandes façon point d'accès pour quand vous n'avez pas de vrai réseau Wi-Fi
+- Approbation sur l'écran du Tab5 pour connecter des télécommandes
+- Réseaux Wi-Fi ajoutés sur l'écran même du Tab5, avec le clavier à l'écran
+- Le coréen, avec Galmuri11. Seul le latin est intégré ; les polices des autres écritures vont sur la carte, dans `/.feckless/fonts`, et il propose de les télécharger la première fois qu'il en faut une
+- Télécommandes filaires de casques USB et touches multimédia de claviers
 
 ## Ce qui pourrait arriver
 
-- Plus de gestion des plantages ; cela dit, vous pouvez toujours le brancher sur `idf.py monitor` et voir ce qui sort.
-- Un téléchargeur de podcasts par Wi-Fi ? Envisageable. Il faudrait gérer les chapitres.
-  - il y a tant à faire. Tant et tant.
+- Plus de gestion des plantages et des catastrophes ; hé, vous pouvez toujours brancher `idf.py monitor` et voir ce qui sort.
 
 ## Ce qui ne peut pas arriver avec le code publié actuel
 
-- Les adaptateurs Bluetooth classique.
+- Autre chose que la charge par le port USB Type-C — il n'est pas câblé pour ça.
+- Les dongles Bluetooth classique (l'UAC est stable ; le Bluetooth générique demande une pile non prise en charge).
 - La reprise par fichier.
 - Les hubs USB.
-  - Peut-il savoir que vous en avez branché un ? Oui.
-  - Peut-il utiliser ce qu'on branche dessus ? Probablement pas.
-  - Un hub vous sauvera-t-il si votre appareil tire assez de courant pour faire décrocher le Tab5 ? Euh. Définissez « sauver ».
-  - Ce sont les vitesses multiples d'appareils que les bibliothèques ne gèrent pas, et je ne peux pas vous dire la vitesse d'un appareil donné.
+  - Peut-il voir que vous en avez branché un ? Oui.
+  - Peut-il utiliser des périphériques de vitesses différentes ? NON. Pas avec les bibliothèques actuelles d'Espressif.
 - Les fichiers avec DRM, c'est non.
-- DSD et APE demandent trop de calcul.
 
 ## Problèmes possibles
 
-- Les réseaux Wi-Fi enregistrés et le certificat de la télécommande vivent dans la NVS de la carte, espace de noms `defeatist`. Sous un launcher sur carte SD, tous les firmwares partagent cette partition : une autre app peut les lire (la NVS n'est pas chiffrée ici), et une app qui efface la NVS les emporte avec elle. Les réglages reviennent depuis la carte ; les réseaux et le certificat, non.
-
-- Charger sur un USB-C trop faible + batterie en place + écran allumé peut donner ce qui ressemble à un sifflement du haut-parleur, mais n'en est pas un. Prenez un meilleur câble USB, un meilleur hub, un branchement direct sur le chargeur. Vous manquez d'ampères.
-- La sélection de fichier est un peu plus lente que je ne voudrais, parce que sélectionner le premier morceau sous votre pouce n'est pas ce que vous voulez.
-- Les câbles AUX ne sont pas forcément assez blindés contre tout ce qu'il peut y avoir autour. La règle électromagnétique « éloignez votre téléphone » s'applique.
+- Feckless gère désormais le Wi-Fi et l'Ethernet hors de l'espace utilisateur. Cela peut poser problème si les deux sont connectés.
+- Charger depuis un USB-C trop faible + batterie en place + écran allumé peut donner ce qui ressemble à un sifflement du haut-parleur, mais n'en est pas un. Prenez un meilleur câble USB, un meilleur hub, une connexion directe au chargeur. Vous manquez d'ampères.
+- Les câbles AUX ne sont pas forcément assez blindés contre tout ce que vous pouvez avoir autour. Le « éloignez votre téléphone » de l'électromagnétisme s'applique.
 
 ## Licences
 
@@ -159,8 +163,8 @@ Pour contribuer du code, lisez CONTRIBUTING.md et CLAUDE.md pour les règles de 
 - Oui, installer un module ESP32-PICO-D4 donne accès au Bluetooth classique
 - J'écris en partant du principe que la plupart des gens ne veulent pas modifier leur matériel de façon permanente
 - Je ne peux toujours pas les recommander tant qu'ils
-  - n'ont pas un vrai dépôt public du code source (pas forcément git)
-  - ne publient pas les informations de licence (les bibliothèques qu'ils utilisent l'exigent)
+  - ~~n'ont pas un vrai dépôt public du code source (pas forcément git)~~ https://github.com/UNIZERSION/aurora-player
+  - ~~ne publient pas les informations de licence (les bibliothèques qu'ils utilisent l'exigent)~~
   - n'ont pas une meilleure URL que https://frolicking-bonbon-c32cfa.netlify.app/
   - 'feedback welcome' NE MÈNE PAS VRAIMENT QUELQUE PART OÙ DONNER SON AVIS
   - n'ont pas des notes de version qui soient vraiment des notes de version

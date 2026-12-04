@@ -283,7 +283,11 @@ CONFIG_COMPILER_OPTIMIZATION_PERF=y
 # ESP_RETURN_ON_* checks keep their text (CHECKS_SILENT=n below). A failed
 # assert reports an address again, as under 8095. Put it back to ENABLE
 # if a slot ever has room again.
-CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_SILENT=y
+#
+# 8151: it has. 8149 took about 380 KB of font tables out of the launcher
+# (feckless-libs' CONFIG_FECKLESS_GFX_FONT_FILES), so asserts name their
+# file and line again.
+CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_ENABLE=y
 CONFIG_COMPILER_OPTIMIZATION_CHECKS_SILENT=n
 CONFIG_FREERTOS_HZ=1000
 
@@ -840,7 +844,10 @@ CONFIG_BOOTLOADER_REGION_PROTECTION_ENABLE=n
 # ESP_ERR_... by number (0x103 and so on), which esp_err.h and
 # components/*/include/*_err.h translate. Put it back to y if a slot ever
 # has room again.
-CONFIG_ESP_ERR_TO_NAME_LOOKUP=n
+#
+# 8151: back, with the room 8149's fonts left: esp_err_to_name() names
+# the error again, in the launcher's log and, through the ABI, the box's.
+CONFIG_ESP_ERR_TO_NAME_LOOKUP=y
 
 # 8149: the fonts from the SD card, not the firmware (feckless-libs 9026).
 # The launcher then carries only ark12_min, Latin and the player's own

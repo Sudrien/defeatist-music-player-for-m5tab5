@@ -1283,3 +1283,22 @@ release has no fonts.
 
 *Checked:* 22 pins changed, nothing else in the manifest. *Not checked:*
 the re-resolve, a build.
+
+### 8151 -- asserts and error names back, with the fonts' room
+
+c817199 made asserts silent and 051da76 dropped the `esp_err_t` name
+table, each to get the .bin under the 3 MB slot (0x3d0 and 0xe0 bytes
+over). 8149 took about 380 KB of font tables out of the launcher, so both
+come back: `CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_ENABLE=y` (a failed
+assert names its file and line, not just an address) and
+`CONFIG_ESP_ERR_TO_NAME_LOOKUP=y` (`ESP_ERR_NO_MEM`, not `UNKNOWN ERROR` and
+0x101; the box's `esp_err_to_name()` is the launcher's, so its log too).
+Together tens of KB, well inside what the fonts freed.
+
+**`sdkconfig.defaults` changed: `rm sdkconfig` before the next build.**
+Proof it took: an `ESP_ERROR_CHECK` or `ESP_LOGx(..., esp_err_to_name(e))`
+line with a name in it, and the .bin's size in `idf.py size` still under
+0x300000 -- which is the number to check before trusting the 380 KB
+figure, measured here only as the tables' size, not as a build.
+
+*Not checked:* a build.

@@ -825,3 +825,12 @@ CONFIG_LIBC_PICOLIBC=y
 # is granted alone. feckless_umode stops the configure if this is on.
 # rm sdkconfig.
 CONFIG_BOOTLOADER_REGION_PROTECTION_ENABLE=n
+
+# The esp_err_t name table goes, for the 3 MB app slot. After the
+# feckless-libs v0.11.0 move the .bin came out 0xe0 bytes over 0x300000;
+# this table is several KB of strings in the host image. esp_err_to_name()
+# still links, and now returns "UNKNOWN ERROR" -- so a log line reads
+# ESP_ERR_... by number (0x103 and so on), which esp_err.h and
+# components/*/include/*_err.h translate. Put it back to y if a slot ever
+# has room again.
+CONFIG_ESP_ERR_TO_NAME_LOOKUP=n

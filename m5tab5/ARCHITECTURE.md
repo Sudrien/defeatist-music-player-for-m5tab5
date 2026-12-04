@@ -1355,3 +1355,23 @@ this replaces it against the tree as it is.
   - DSD in the formats line
   - the Aurora items struck
   - Their licensing sections stay as 9000 left them.
+
+### 9003 -- mediasearchtest: the parsed lines start zeroed
+
+A newer GCC than this session's 13.3, with `-Werror`, stopped the build:
+
+    mediasearchtest.c:260:9: ... 'p.cat_off' may be used uninitialized [-Werror=maybe-uninitialized]
+    ../main/mediasearch.h:252:8: error: 'p.body_len' may be used uninitialized
+
+It was right. `CHECK` reports and carries on, and `mediasearch_parse()`
+returns false before it writes anything. So when a parse failed, the
+next check read an uninitialised `mediasearch_line_t`. All five in the
+test (`p` four times, `pe` once) now start as `{0}`. A failed parse then
+reads as a zero offset and empty fields, and the checks after it fail
+cleanly. Only the test changed; `mediasearch.h` did not.
+
+*Checked:* `make run-mediasearch` gives 501 checks and 0 failures,
+against feckless-libs' main. The test also compiles with `-Werror` at
+-O1, -O2 and -O3 on GCC 13.3. The original warning did not appear on
+13.3, so the fix has not been seen against the compiler that reported
+it.

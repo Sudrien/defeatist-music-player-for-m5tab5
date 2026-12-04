@@ -233,7 +233,7 @@ int main(void)
                                     "radiohead/kid a/01 everything.flac\n") == 0,
               "5264 extras: got \"%s\"", line);
         {
-            mediasearch_line_t pe;
+            mediasearch_line_t pe = {0};
             char nd[64];
             mediasearch_fold("Rock", nd, sizeof(nd));
             CHECK(mediasearch_parse(line, strlen(line), &pe) &&
@@ -255,7 +255,7 @@ int main(void)
     /* ---- parsing ---------------------------------------------------- */
     {
         const char *l = "0004a1f7\tthe title\tthe artist\tthe album\tg\td\taa\tt\tdi\tthe/path.flac\n";
-        mediasearch_line_t p;
+        mediasearch_line_t p = {0};
         CHECK(mediasearch_parse(l, strlen(l), &p), "a good line was refused");
         CHECK(p.cat_off == 0x4a1f7, "offset read as %u", p.cat_off);
         CHECK(p.len[0] == 9 && memcmp(p.f[0], "the title", 9) == 0, "title");
@@ -305,7 +305,7 @@ int main(void)
                                "Radiohead", "Kid A");
         mediasearch_encode(&r, 7, line, sizeof(line));
 
-        mediasearch_line_t p;
+        mediasearch_line_t p = {0};
         CHECK(mediasearch_parse(line, strlen(line), &p), "parse of own line");
 
         /* Substring, and case-insensitive by virtue of both sides being
@@ -381,7 +381,7 @@ int main(void)
         while (q < file + used) {
             const char *nl = strchr(q, '\n');
             const size_t len = nl ? (size_t)(nl - q + 1) : strlen(q);
-            mediasearch_line_t p;
+            mediasearch_line_t p = {0};
             if (mediasearch_parse(q, len, &p) &&
                 mediasearch_match(&p, MEDIASEARCH_TITLE, fold)) {
                 if (hits < 4) hit_off[hits] = p.cat_off;
@@ -402,7 +402,7 @@ int main(void)
         while (q < file + used) {
             const char *nl = strchr(q, '\n');
             const size_t len = nl ? (size_t)(nl - q + 1) : strlen(q);
-            mediasearch_line_t p;
+            mediasearch_line_t p = {0};
             if (mediasearch_parse(q, len, &p) &&
                 mediasearch_match(&p, MEDIASEARCH_ALBUM, fold)) hits++;
             q += len;

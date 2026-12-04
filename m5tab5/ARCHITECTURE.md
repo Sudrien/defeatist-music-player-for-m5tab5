@@ -1402,3 +1402,24 @@ everything except i18ntest, which needs
 `feckless_image_handler/vendor/miniz.c`. The ESP-IDF configure fetches
 that file and a plain copy of the component does not have it, so it is
 not this change.
+
+### 9005 -- folderart_own_path() measures, then copies
+
+On the owner's compiler (newer than GCC 14; GCC 15 by elimination),
+folderarttest stopped at -O2 -Werror:
+
+    ../main/folderart.h:107:50: error: '%s' directive output truncated writing 10 bytes into a region of size 7 [-Werror=format-truncation=]
+
+The test's "own: too long refuses" case passes a 12-byte buffer on
+purpose. The function refused it correctly: snprintf, then a length
+check. But with constant inputs inlined, the compiler sees a truncating
+snprintf. `folderart_own_path()` now adds up the four lengths, refuses
+before writing anything, and builds the path with memcpy. The result is
+the same and there is no format call to warn about.
+
+9004's report: on GCC 14.2 the whole suite builds and passes (`make -k
+all`), except i18ntest's fetched miniz.c as before. So the warnings in
+9003 and here are GCC 15's.
+
+*Checked:* run-folderart passes (444, 0) on GCC 13.3 and 14.2. *Not
+checked:* GCC 15 itself, the compiler that reported it.

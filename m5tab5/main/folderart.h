@@ -104,8 +104,18 @@ static inline bool folderart_own_path(const char *file, const char *ext, char *o
     if (!file || !ext) return false;
     const char *slash = strrchr(file, '/');
     if (!slash) return false;
-    const int n = snprintf(out, out_size, "%.*s/.%s.%s", (int)(slash - file), file, slash + 1, ext);
-    if (n <= 0 || (size_t)n >= out_size) { out[0] = '\0'; return false; }
+    /* 9005: measured, then copied, not snprintf'd and checked after: the
+     * test's deliberately short buffer has GCC 15 call that a truncation
+     * (-Wformat-truncation), though nothing is ever cut. */
+    const size_t dl = (size_t)(slash - file), nl = strlen(slash + 1), el = strlen(ext);
+    if (dl + 2 + nl + 1 + el >= out_size) return false;      /* "/." and "." */
+    char *o = out;
+    memcpy(o, file, dl);      o += dl;
+    *o++ = '/'; *o++ = '.';
+    memcpy(o, slash + 1, nl); o += nl;
+    *o++ = '.';
+    memcpy(o, ext, el);       o += el;
+    *o = '\0';
     return true;
 }
 

@@ -1265,3 +1265,21 @@ with the option off it is `the launcher has the fonts built in`.
 stand-ins (`-Wall -Wextra`, clean); feckless's `fonttest` covers what
 `gfx_font_load()` does with the files. *Not checked:* an ESP-IDF build,
 the .bin's size, a download on a board.
+
+### 8150 -- feckless-libs followed at main
+
+feckless-libs has one branch now, main (its 9029), so the 22 feckless
+pins in `main/idf_component.yml` go from `version: "v0.13.x"` to
+`version: "main"`. This repository's `umode` branch is deleted too;
+`CLAUDE.md` says both, and that no branches are made.
+
+**A manifest change: the next build re-resolves `dependencies.lock`.**
+It should move every feckless component from 7e35ac0 to main's head
+(with 9025-9029, which 8149 needs); read the rest of its diff before
+committing it, since an unpinned dependency can move with it. 8149's
+"Needs" now reads: feckless main with 9025-9029, tagged `v0.13.2` --
+`GFX_FONT_TAG` is still the tag the bump workflow writes, and v0.13.1's
+release has no fonts.
+
+*Checked:* 22 pins changed, nothing else in the manifest. *Not checked:*
+the re-resolve, a build.

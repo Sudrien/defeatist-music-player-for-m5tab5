@@ -220,10 +220,16 @@ move into the series of the release it goes into.
 (u-defeatist-0028). `idf.py build` in `m5tab5/` makes the player as an
 ELF for a box, `build/defeatist_player.app.elf`, and the .bin beside it,
 whose `standalone.c` is the whole of a launcher: it brings the board up
-and runs that ELF in a box. `main/idf_component.yml` pins feckless-libs'
-own `umode` branch (`u-feckless-NNNN`), not a tag, and the lock records
-its commit; Avoidant's `umode` branch (`u-avoidant-NNNN`) is the launcher
-that runs the same ELF. No trusted build of the player on this branch.
+and runs that ELF in a box. `main/idf_component.yml` follows
+feckless-libs' `main` -- its only branch since its 9029 -- for every
+feckless component (8150), and the lock records the commit; moving the
+lock is how a feckless patch arrives. Avoidant's `umode` branch
+(`u-avoidant-NNNN`) is the launcher that runs the same ELF. No trusted
+build of the player on this branch.
+
+**This repository has one branch too: `main`** (8150). The `umode` branch
+has merged and is deleted; patches go to main, numbered in the 8000
+series, and no branches are made.
 
 **`ABBREVIATIONS.md` lists every short label and setting the screen
 shows.** A patch that adds, renames or removes one changes that file in

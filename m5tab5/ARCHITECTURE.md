@@ -1375,3 +1375,30 @@ against feckless-libs' main. The test also compiles with `-Werror` at
 -O1, -O2 and -O3 on GCC 13.3. The original warning did not appear on
 13.3, so the fix has not been seen against the compiler that reported
 it.
+
+### 9004 -- texttest finds the feckless components, or says what to run
+
+texttest's Makefile took feckless-libs' headers from
+`../managed_components/` only. Before an ESP-IDF configure that
+directory does not exist, and the first sign was a compiler error deep
+in a test (`mediacat.h:66: fatal error: storage.h: No such file or
+directory`). Each FECKLESS_* path is now found in `../components/<name>`
+first, as the ESP-IDF build lets a local copy win, then in
+`../managed_components/<name>`. If any is in neither, make stops before
+compiling anything:
+
+    Makefile:64: *** feckless components not found: ../managed_components/feckless_network_handler ...
+    -- run `idf.py reconfigure` in m5tab5/ first, which fetches them into managed_components/,
+    or point FECKLESS_<NAME>= at a feckless-libs-for-m5tab5 clone's components.  Stop.
+
+`make clean` skips the check. A FECKLESS_*= on the command line still
+overrides.
+
+*Checked:* with neither directory, the message above. With the six
+components in managed_components/, `run-mediasearch` passes (501, 0).
+With feckless_keyboard moved to components/, the compile line takes
+`../components/feckless_keyboard/include`. `make -k all` passes
+everything except i18ntest, which needs
+`feckless_image_handler/vendor/miniz.c`. The ESP-IDF configure fetches
+that file and a plain copy of the component does not have it, so it is
+not this change.

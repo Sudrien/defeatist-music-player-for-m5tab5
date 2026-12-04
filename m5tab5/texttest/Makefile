@@ -35,7 +35,7 @@ CC      ?= cc
 # feckless libraries, and files here still include them. The component
 # manager puts a git dependency in managed_components/ under its bare
 # name, so these are right after the first idf.py build or reconfigure;
-# before one, point them at clones:
+# before one, the build says so (9004), or point them at clones:
 #   make FECKLESS_NET=../../../feckless-libs-for-m5tab5/components/feckless_network_handler \
 #        FECKLESS_STORAGE=../../../feckless-libs-for-m5tab5/components/feckless_storage_handler
 # Their own tests (wifistoretest, netlinktest) moved with them.
@@ -43,13 +43,27 @@ CC      ?= cc
 # moved with micpcm.h. 6055: and feckless-graphics-handler
 # (FECKLESS_GRAPHICS), which took the gfx text test and bidilinetest,
 # logcuttest and brightnesstest with it.
-FECKLESS_NET     ?= ../managed_components/feckless_network_handler
-FECKLESS_STORAGE ?= ../managed_components/feckless_storage_handler
-FECKLESS_DRIVERS ?= ../managed_components/feckless_drivers
-FECKLESS_GRAPHICS ?= ../managed_components/feckless_graphics_handler
-FECKLESS_IMAGE   ?= ../managed_components/feckless_image_handler
+# 9004: each is found in ../components/ (a local copy, which wins, as it
+# does in the ESP-IDF build) or else ../managed_components/. If it is in
+# neither, the build stops and says what to run. A path given on the
+# command line still overrides.
+feckless_dir = $(firstword $(wildcard ../components/$(1)) $(wildcard ../managed_components/$(1)) ../managed_components/$(1))
+FECKLESS_NET      ?= $(call feckless_dir,feckless_network_handler)
+FECKLESS_STORAGE  ?= $(call feckless_dir,feckless_storage_handler)
+FECKLESS_DRIVERS  ?= $(call feckless_dir,feckless_drivers)
+FECKLESS_GRAPHICS ?= $(call feckless_dir,feckless_graphics_handler)
+FECKLESS_IMAGE    ?= $(call feckless_dir,feckless_image_handler)
 # u-defeatist-0048
-FECKLESS_KEYBOARD ?= ../managed_components/feckless_keyboard
+FECKLESS_KEYBOARD ?= $(call feckless_dir,feckless_keyboard)
+
+ifeq ($(filter clean,$(MAKECMDGOALS)),)
+FECKLESS_MISSING := $(strip $(foreach d,$(FECKLESS_NET) $(FECKLESS_STORAGE) $(FECKLESS_DRIVERS) \
+                      $(FECKLESS_GRAPHICS) $(FECKLESS_IMAGE) $(FECKLESS_KEYBOARD),\
+                      $(if $(wildcard $(d)/include),,$(d))))
+ifneq ($(FECKLESS_MISSING),)
+$(error feckless components not found: $(FECKLESS_MISSING) -- run `idf.py reconfigure` in m5tab5/ first, which fetches them into managed_components/, or point FECKLESS_<NAME>= at a feckless-libs-for-m5tab5 clone's components)
+endif
+endif
 FECKLESS_INC     := -I$(FECKLESS_NET)/include -I$(FECKLESS_STORAGE)/include \
                     -I$(FECKLESS_DRIVERS)/include \
                     -I$(FECKLESS_GRAPHICS)/include -I$(FECKLESS_IMAGE)/include \

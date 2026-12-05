@@ -853,6 +853,6 @@ CONFIG_ESP_ERR_TO_NAME_LOOKUP=y
 # The launcher then carries only ark12_min, Latin and the player's own
 # symbols, and about 380 KB leaves the 3 MB slot; main/fonts.c loads the
 # rest from /sd/.feckless/fonts and offers to download it. Proof it took:
-# "tab5_fonts: N of 6 font files loaded" in the boot log, where without it
+# "tab5_fonts: N of 5 font files loaded" (9008: 5 with Fusion Pixel) in the boot log, where without it
 # the line is "the launcher has the fonts built in".
 CONFIG_FECKLESS_GFX_FONT_FILES=y

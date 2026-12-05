@@ -178,16 +178,15 @@ Claude, do not touch this README unless explicitly asked to. Use your own file.
   The firmware carries only `ark12_min`, a small Latin table cut from Ark
   Pixel, and `main/uifont_tab.c`, the few hundred glyphs the interface
   languages' own text uses, cut from the same files below and under
-  their licences. Everything else -- the rest of Ark Pixel, Galmuri11's Hangul,
-  Arabixel Basic, and an IPA supplement drawn from Ark's strokes -- is
-  six PSF2 files on the card in `/.feckless/fonts`, downloaded on request
+  their licences. Everything else -- Fusion Pixel 12px (Ark Pixel, with Cubic 11 and
+  Galmuri11 where Ark has no glyph), Arabixel Basic, and an IPA
+  supplement drawn from Ark's strokes -- is five PSF2 files on the card in `/.feckless/fonts`, downloaded on request
   from the feckless-libs release this build pins. Each licence file is
   downloaded beside the fonts it covers, so the card copy carries its own.
 - **Ark Pixel Font is SIL OFL-1.1, and so is everything made from it**:
   `ark12_min` in the firmware, the `ark12` tables in
   feckless-libs-for-m5tab5/components/feckless_graphics_handler
-  (`fonts/ark12`), and `ark12-half.psfu`, `ark12-full.psfu` and the two
-  `supplement-*.psfu` files. Converting the glyph PNGs makes those files
+  (`fonts/ark12`), and the two `supplement-*.psfu` files. Converting the glyph PNGs makes those files
   a Modified Version under OFL section 5, which must stay under the OFL.
   This is not a problem -- the OFL explicitly allows bundling with
   software under any licence, and only the font files are bound -- but
@@ -196,9 +195,15 @@ Claude, do not touch this README unless explicitly asked to. Use your own file.
   own. Ark declares no Reserved Font Name, so the derivative did not
   have to be renamed; it is called `ark12` anyway, because it is not the
   Original Version.
+- **Fusion Pixel Font is SIL OFL-1.1** (TakWolf,
+  https://github.com/TakWolf/fusion-pixel-font), and so are the parts it
+  is made from: Ark Pixel, Cubic 11 and Galmuri11. It is
+  `fusion12-half.psfu` and `fusion12-full.psfu` on the card, and some of
+  `main/uifont_tab.c`; `LICENSE-OFL-fusion`, `LICENSE-OFL-ark`,
+  `LICENSE-OFL-cubic11` and `LICENSE-OFL-galmuri` travel with them.
 - **Galmuri11 is SIL OFL-1.1** (Lee Minseo,
-  https://github.com/quiple/galmuri). Its Hangul is `galmuri11-full.psfu`,
-  and its licence, `LICENSE-OFL-galmuri`, goes with it on the same terms
+  https://github.com/quiple/galmuri). Its Hangul is in
+  `fusion12-full.psfu`, and its licence, `LICENSE-OFL-galmuri`, goes with it on the same terms
   as Ark's.
 - **Arabixel Basic is CC BY 4.0** (ArabianDev,
   https://arabiandev.itch.io/arabixel-basic-font), and so are

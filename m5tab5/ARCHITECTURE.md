@@ -1474,3 +1474,21 @@ uifont_tab.c build at -O2 -Wall -Wextra -Werror (host GCC); a host link
 with `--wrap=fontfiles_glyph` answers あ (U+3042) from the table, and
 passes other codepoints to the real function. *Not checked:* an ESP-IDF
 build or the board.
+
+### 9008 -- the card's fonts are Fusion Pixel
+
+feckless-libs 9032 replaces the card's ark12-half, ark12-full and
+galmuri11-full with Fusion Pixel 12px Monospaced, whole: Ark Pixel
+first, then Cubic 11 and Galmuri, 36,253 glyphs in two files, so the
+card has five files, not six. Nothing here names a file, so `fonts.c`
+takes the new list from `gfx_fontfiles.h` as it is. `main/uifont_tab.c`
+is regenerated from the new files: 662 glyphs, and the six kanji 9007
+could not find (処 変 挿 換 碌 違) are in it now -- no character of the
+screen text is left out. Metrics are put off in feckless: every glyph
+keeps its monospaced cell, as before.
+
+Needs feckless-libs with 9032 on `main` (the manifest follows `main`).
+
+*Checked:* `gen_uifont.py check` against feckless with 9032; uifont.c
+and uifont_tab.c at -O2 -Wall -Wextra -Werror on host GCC. *Not
+checked:* an ESP-IDF build, the board, the download of the new files.

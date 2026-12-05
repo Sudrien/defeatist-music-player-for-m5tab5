@@ -1241,7 +1241,8 @@ can share.
   is up (`net_online()`), nothing is downloading, and the listener has not
   said Not now this boot. A browser's approval request takes the modal
   from it. Its text is English, `same()`, on purpose: the reason it is up
-  may be that the UI language's own glyphs are what is missing.
+  may be that the UI language's own glyphs are what is missing. (9009
+  translates it, once 9007 builds those glyphs in.)
 - **Download** fetches each missing file from the release,
   `GFX_FONT_URL_BASE GFX_FONT_TAG "/" name`, through `feckless_fetch`, one
   after another on a task of its own (id -8149, which no episode has),
@@ -1492,3 +1493,42 @@ Needs feckless-libs with 9032 on `main` (the manifest follows `main`).
 *Checked:* `gen_uifont.py check` against feckless with 9032; uifont.c
 and uifont_tab.c at -O2 -Wall -Wextra -Werror on host GCC. *Not
 checked:* an ESP-IDF build, the board, the download of the new files.
+
+### 9009 -- the fonts prompt and its cards in the interface language
+
+8149 drew the fonts prompt and the cards a download leaves in English,
+`same()`, in case the language's own glyphs were what was missing. Since
+9007 the launcher image builds in every character of every translation,
+so that reason has gone: the prompt's heading, its line, Not now and
+Download are `_()` now, and the four result cards are `N_()` in fonts.c
+and translated where every notice is (player.c, 6017). What can be
+missing is a title's or a name's.
+
+The prompt's line was two keys, "Some text needs fonts" and "from the
+internet." -- half a sentence each, which CLAUDE.md asks never to do. It
+is one key now, "Some text needs fonts\nfrom the internet.", whose
+translations put their own break; draw_confirm() splits it at the '\n'
+into the two lines it already drew, and sub2 is 64 bytes, not 32, for a
+CJK half. "Download" already had a key, from the remote's page, never
+translated; it is now, so `main/remote_i18n.html` changes with it.
+
+`main/uifont_tab.c` regenerated: 666 glyphs, four more. Its header also
+catches up with the lock, which moved to feckless-libs 0.13.5 after 9008
+generated against 0.13.2; the glyphs of the five files did not change.
+
+Every character of every YAML value is in `ark12_min` or the table
+(`gen_uifont.py` lists none missing). Each translation of the prompt's
+lines is measured against the box at scale 3 -- 480 px of text, 232 px a
+button, 18 px a half-width cell and 36 a full one -- and the Japanese
+heading is the shorter フォントを取得しますか？ to fit. Each card body is
+under the 96 bytes player.c translates it into.
+
+The translations (zh-CN, ja, es, pt, fr, it) are Claude's and not yet
+read by a native speaker.
+
+*Checked:* `make -C texttest run-i18n` (500 strings) and
+`gen_uifont.py check` against feckless-libs 542b579 (the lock's);
+ui.c, fonts.c and i18n_tab.c compiled for the P4 at -O2, -Og and -Os,
+`-Wall -Werror`, against ESP-IDF 6.1.1, the registry components stubbed
+where these files do not include them; uifont_tab.c likewise. *Not
+checked:* a full build, the board.

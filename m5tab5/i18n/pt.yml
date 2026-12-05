@@ -64,6 +64,8 @@ pt:
     "A network name is 1 to 32 characters.": "Um nome de rede tem de 1 a 32 caracteres."
     # not in the source any more
     "A phone supplies the password.": "Um celular fornece a senha."
+    # fonts.c
+    "A podcast is\ndownloading; asked\nagain after it.": "Um podcast está\nbaixando; perguntará\ndepois."
     # panel.c
     "A sign-in page opens with the form.": "Abre uma página de login com o formulário."
     # sleeppage.c
@@ -230,8 +232,10 @@ pt:
     "Dim screen": "Escurecer tela"
     # netform.c
     "Done": ~
-    # remote.html
-    "Download": ~
+    # ui.c, remote.html
+    "Download": "Baixar"
+    # ui.c
+    "Download fonts?": "Baixar fontes?"
     # remote.html
     "Download to": ~
     # browser.c
@@ -272,6 +276,10 @@ pt:
     "Files": "Arquivos"
     # panel.c
     "Focused: those two aimed out of it.": "Focado: esses dois, virados para fora."
+    # fonts.c
+    "Fonts": "Fontes"
+    # fonts.c
+    "Fonts downloaded": "Fontes baixadas"
     # sleeppage.c
     "For backlight life and battery. This panel cannot burn in.": "Pela vida útil da luz de fundo e pela bateria. Esta tela não marca."
     # remote.html
@@ -298,6 +306,8 @@ pt:
     "IN USE": "EM USO"
     # panel.c
     "INDEXING": "INDEXANDO"
+    # fonts.c
+    "In use now, from\nthe SD card.": "Em uso, do\ncartão SD."
     # player.c, recorder.c
     "Insert a card or a USB drive to record to.": "Insira um cartão ou um\npendrive para gravar."
     # panel.c
@@ -378,6 +388,8 @@ pt:
     "No memory for the recording task.": "Sem memória para a\ntarefa de gravação."
     # bench.c
     "No memory to measure with.": "Sem memória para medir."
+    # fonts.c
+    "No memory to start\nthe download.": "Sem memória para\niniciar o download."
     # netform.c
     "No networks heard. Scan again, or type a hidden one's name.": ~
     # panel.c
@@ -392,8 +404,12 @@ pt:
     "None on the card yet.": "Nenhuma no cartão ainda."
     # panel.c
     "None yet. A browser or MPD app asks when it connects.": "Nenhum ainda. Um navegador ou app MPD pede ao se conectar."
+    # fonts.c
+    "Not all downloaded.\nThe log says why.": "Nem todas foram baixadas.\nO registro diz por quê."
     # recorder.c
     "Not enough memory to record.": "Memória insuficiente\npara gravar."
+    # ui.c
+    "Not now": "Agora não"
     # remote.html
     "Nothing here.": ~
     # recorder.c
@@ -594,6 +610,8 @@ pt:
     "Sleep timer   %ld:%02ld": "Timer   %ld:%02ld"
     # sleeppage.c
     "Sleep timer   off": "Timer   não"
+    # ui.c
+    "Some text needs fonts\nfrom the internet.": "Alguns textos precisam\nde fontes da internet."
     # panel.c
     "Source": "Código-fonte"
     # panel.c

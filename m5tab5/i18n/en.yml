@@ -64,6 +64,8 @@ en:
     "A network name is 1 to 32 characters.": ~
     # not in the source any more
     "A phone supplies the password.": ~
+    # fonts.c
+    "A podcast is\ndownloading; asked\nagain after it.": ~
     # panel.c
     "A sign-in page opens with the form.": ~
     # sleeppage.c
@@ -230,8 +232,10 @@ en:
     "Dim screen": ~
     # netform.c
     "Done": ~
-    # remote.html
+    # ui.c, remote.html
     "Download": ~
+    # ui.c
+    "Download fonts?": ~
     # remote.html
     "Download to": ~
     # browser.c
@@ -272,6 +276,10 @@ en:
     "Files": ~
     # panel.c
     "Focused: those two aimed out of it.": ~
+    # fonts.c
+    "Fonts": ~
+    # fonts.c
+    "Fonts downloaded": ~
     # sleeppage.c
     "For backlight life and battery. This panel cannot burn in.": ~
     # remote.html
@@ -298,6 +306,8 @@ en:
     "IN USE": ~
     # panel.c
     "INDEXING": ~
+    # fonts.c
+    "In use now, from\nthe SD card.": ~
     # player.c, recorder.c
     "Insert a card or a USB drive to record to.": "Insert a card or a USB\ndrive to record to."
     # panel.c
@@ -378,6 +388,8 @@ en:
     "No memory for the recording task.": "No memory for the\nrecording task."
     # bench.c
     "No memory to measure with.": ~
+    # fonts.c
+    "No memory to start\nthe download.": ~
     # netform.c
     "No networks heard. Scan again, or type a hidden one's name.": ~
     # panel.c
@@ -392,8 +404,12 @@ en:
     "None on the card yet.": ~
     # panel.c
     "None yet. A browser or MPD app asks when it connects.": ~
+    # fonts.c
+    "Not all downloaded.\nThe log says why.": ~
     # recorder.c
     "Not enough memory to record.": "Not enough memory\nto record."
+    # ui.c
+    "Not now": ~
     # remote.html
     "Nothing here.": ~
     # recorder.c
@@ -594,6 +610,8 @@ en:
     "Sleep timer   %ld:%02ld": ~
     # sleeppage.c
     "Sleep timer   off": ~
+    # ui.c
+    "Some text needs fonts\nfrom the internet.": ~
     # panel.c
     "Source": ~
     # panel.c

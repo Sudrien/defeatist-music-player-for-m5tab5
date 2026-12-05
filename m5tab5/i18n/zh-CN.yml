@@ -64,6 +64,8 @@ zh-CN:
     "A network name is 1 to 32 characters.": "网络名称为 1 到 32 个字符。"
     # not in the source any more
     "A phone supplies the password.": "由手机输入密码。"
+    # fonts.c
+    "A podcast is\ndownloading; asked\nagain after it.": "播客正在下载，\n完成后再询问。"
     # panel.c
     "A sign-in page opens with the form.": "会打开带表单的登录页。"
     # sleeppage.c
@@ -230,8 +232,10 @@ zh-CN:
     "Dim screen": "屏幕变暗"
     # netform.c
     "Done": ~
-    # remote.html
-    "Download": ~
+    # ui.c, remote.html
+    "Download": "下载"
+    # ui.c
+    "Download fonts?": "下载字体？"
     # remote.html
     "Download to": ~
     # browser.c
@@ -272,6 +276,10 @@ zh-CN:
     "Files": "文件"
     # panel.c
     "Focused: those two aimed out of it.": "定向：这两个麦克风朝屏幕外。"
+    # fonts.c
+    "Fonts": "字体"
+    # fonts.c
+    "Fonts downloaded": "字体已下载"
     # sleeppage.c
     "For backlight life and battery. This panel cannot burn in.": "为延长背光寿命并省电。此屏幕不会烧屏。"
     # remote.html
@@ -298,6 +306,8 @@ zh-CN:
     "IN USE": "使用中"
     # panel.c
     "INDEXING": "索引中"
+    # fonts.c
+    "In use now, from\nthe SD card.": "已在使用，\n来自存储卡。"
     # player.c, recorder.c
     "Insert a card or a USB drive to record to.": "请插入存储卡或 U 盘\n再录音。"
     # panel.c
@@ -378,6 +388,8 @@ zh-CN:
     "No memory for the recording task.": "录音任务内存不足。"
     # bench.c
     "No memory to measure with.": "内存不足，无法测量。"
+    # fonts.c
+    "No memory to start\nthe download.": "内存不足，\n无法开始下载。"
     # netform.c
     "No networks heard. Scan again, or type a hidden one's name.": ~
     # panel.c
@@ -392,8 +404,12 @@ zh-CN:
     "None on the card yet.": "卡上还没有。"
     # panel.c
     "None yet. A browser or MPD app asks when it connects.": "暂无。浏览器或 MPD 应用连接时会请求允许。"
+    # fonts.c
+    "Not all downloaded.\nThe log says why.": "未全部下载。\n详见日志。"
     # recorder.c
     "Not enough memory to record.": "内存不足，无法录音。"
+    # ui.c
+    "Not now": "以后再说"
     # remote.html
     "Nothing here.": ~
     # recorder.c
@@ -594,6 +610,8 @@ zh-CN:
     "Sleep timer   %ld:%02ld": "睡眠定时   %ld:%02ld"
     # sleeppage.c
     "Sleep timer   off": "睡眠定时   关"
+    # ui.c
+    "Some text needs fonts\nfrom the internet.": "部分文字需要\n从网络下载字体。"
     # panel.c
     "Source": "源代码"
     # panel.c

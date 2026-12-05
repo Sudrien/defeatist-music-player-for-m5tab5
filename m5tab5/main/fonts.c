@@ -33,6 +33,7 @@
 #include "feckless_fetch.h"
 #include "gfx.h"
 #include "gfx_fontfiles.h"
+#include "i18n.h"             /* 9009: N_() for the result cards */
 #include "storage.h"
 #include "storage_io.h"
 
@@ -217,9 +218,11 @@ static void check_and_load(void)
              good, GFX_FONT_FILES, dir, gfx_font_loaded());
 }
 
-/* A card for the listener, by fonts_poll(). English on purpose, like the
- * prompt: the reason for it may be that the UI language's own glyphs are
- * among what is missing. Lines of about 20 characters: the card's width. */
+/* A card for the listener, by fonts_poll(). Marked N_() and translated
+ * where the card is drawn, as every notice (player.c, 6017): 9009, where
+ * 8149 kept them English in case the language's glyphs were the missing
+ * ones -- 9007 builds every translation's characters in. Lines of about
+ * 20 characters in English: the card's width. */
 static void result(const char *head, const char *body)
 {
     s_res_head = head;
@@ -313,8 +316,8 @@ static void download_task(void *arg)
     ESP_LOGI(TAG, "download: %d fetched, %d failed; 0x%" PRIx32 " loaded", got, failed,
              gfx_font_loaded());
     if (!all) s_not_now = true;         /* asked once; ask again next boot */
-    result(all ? "Fonts downloaded" : "Fonts",
-           all ? "In use now, from\nthe SD card." : "Not all downloaded.\nThe log says why.");
+    result(all ? N_("Fonts downloaded") : N_("Fonts"),
+           all ? N_("In use now, from\nthe SD card.") : N_("Not all downloaded.\nThe log says why."));
     s_busy = false;
     vTaskDelete(NULL);
 }
@@ -366,12 +369,12 @@ void fonts_download(void)
     gfx_font_wanted_clear();
     if (s_busy) return;
     if (feckless_fetch_state(NULL, NULL, NULL, NULL, 0, NULL) == FECKLESS_FETCH_RUNNING) {
-        result("Fonts", "A podcast is\ndownloading; asked\nagain after it.");
+        result(N_("Fonts"), N_("A podcast is\ndownloading; asked\nagain after it."));
         return;
     }
     s_busy = true;
     if (xTaskCreate(download_task, "fonts", FONTS_STACK, NULL, 3, NULL) != pdPASS) {
         s_busy = false;
-        result("Fonts", "No memory to start\nthe download.");
+        result(N_("Fonts"), N_("No memory to start\nthe download."));
     }
 }

@@ -64,6 +64,8 @@ ja:
     "A network name is 1 to 32 characters.": "ネットワーク名は1～32文字です。"
     # not in the source any more
     "A phone supplies the password.": "パスワードはスマホから。"
+    # fonts.c
+    "A podcast is\ndownloading; asked\nagain after it.": "ポッドキャストを\nダウンロード中。\n終了後に再確認。"
     # panel.c
     "A sign-in page opens with the form.": "フォーム付きの画面が開く。"
     # sleeppage.c
@@ -230,8 +232,10 @@ ja:
     "Dim screen": "画面を暗く"
     # netform.c
     "Done": ~
-    # remote.html
-    "Download": ~
+    # ui.c, remote.html
+    "Download": "ダウンロード"
+    # ui.c
+    "Download fonts?": "フォントを取得しますか？"
     # remote.html
     "Download to": ~
     # browser.c
@@ -272,6 +276,10 @@ ja:
     "Files": "ファイル"
     # panel.c
     "Focused: those two aimed out of it.": "フォーカス：その2つを画面の外へ向ける。"
+    # fonts.c
+    "Fonts": "フォント"
+    # fonts.c
+    "Fonts downloaded": "フォントを取得しました"
     # sleeppage.c
     "For backlight life and battery. This panel cannot burn in.": "バックライト寿命と電池のため。この画面は焼き付かない。"
     # remote.html
@@ -298,6 +306,8 @@ ja:
     "IN USE": "使用中"
     # panel.c
     "INDEXING": "索引中"
+    # fonts.c
+    "In use now, from\nthe SD card.": "SDカードから\n使用中です。"
     # player.c, recorder.c
     "Insert a card or a USB drive to record to.": "カードかUSBドライブを\n入れて録音を。"
     # panel.c
@@ -378,6 +388,8 @@ ja:
     "No memory for the recording task.": "録音タスクのメモリ不足。"
     # bench.c
     "No memory to measure with.": "測定するメモリがない。"
+    # fonts.c
+    "No memory to start\nthe download.": "メモリ不足で\n開始できません。"
     # netform.c
     "No networks heard. Scan again, or type a hidden one's name.": ~
     # panel.c
@@ -392,8 +404,12 @@ ja:
     "None on the card yet.": "カードにはまだありません。"
     # panel.c
     "None yet. A browser or MPD app asks when it connects.": "まだない。ブラウザや MPD アプリは接続時に許可を求める。"
+    # fonts.c
+    "Not all downloaded.\nThe log says why.": "一部取得できません。\n理由はログに。"
     # recorder.c
     "Not enough memory to record.": "録音するメモリが足りない。"
+    # ui.c
+    "Not now": "後で"
     # remote.html
     "Nothing here.": ~
     # recorder.c
@@ -594,6 +610,8 @@ ja:
     "Sleep timer   %ld:%02ld": "スリープタイマー   %ld:%02ld"
     # sleeppage.c
     "Sleep timer   off": "スリープタイマー   オフ"
+    # ui.c
+    "Some text needs fonts\nfrom the internet.": "一部の文字に\nネットのフォントが必要。"
     # panel.c
     "Source": "ソース"
     # panel.c

@@ -64,6 +64,8 @@ es:
     "A network name is 1 to 32 characters.": "Un nombre de red tiene de 1 a 32 caracteres."
     # not in the source any more
     "A phone supplies the password.": "Un teléfono da la contraseña."
+    # fonts.c
+    "A podcast is\ndownloading; asked\nagain after it.": "Se está descargando\nun pódcast; se preguntará\nal terminar."
     # panel.c
     "A sign-in page opens with the form.": "Se abre una página con el formulario."
     # sleeppage.c
@@ -230,8 +232,10 @@ es:
     "Dim screen": "Atenuar pantalla"
     # netform.c
     "Done": ~
-    # remote.html
-    "Download": ~
+    # ui.c, remote.html
+    "Download": "Descargar"
+    # ui.c
+    "Download fonts?": "¿Descargar fuentes?"
     # remote.html
     "Download to": ~
     # browser.c
@@ -272,6 +276,10 @@ es:
     "Files": "Archivos"
     # panel.c
     "Focused: those two aimed out of it.": "Enfocado: esos dos, apuntando hacia fuera."
+    # fonts.c
+    "Fonts": "Fuentes"
+    # fonts.c
+    "Fonts downloaded": "Fuentes descargadas"
     # sleeppage.c
     "For backlight life and battery. This panel cannot burn in.": "Por la vida de la retroiluminación y la batería. Esta pantalla no se quema."
     # remote.html
@@ -298,6 +306,8 @@ es:
     "IN USE": "EN USO"
     # panel.c
     "INDEXING": "INDEXANDO"
+    # fonts.c
+    "In use now, from\nthe SD card.": "En uso, desde\nla tarjeta SD."
     # player.c, recorder.c
     "Insert a card or a USB drive to record to.": "Inserta una tarjeta o\nunidad USB para grabar."
     # panel.c
@@ -378,6 +388,8 @@ es:
     "No memory for the recording task.": "Sin memoria para la\ntarea de grabación."
     # bench.c
     "No memory to measure with.": "Sin memoria para medir."
+    # fonts.c
+    "No memory to start\nthe download.": "Sin memoria para\nempezar la descarga."
     # netform.c
     "No networks heard. Scan again, or type a hidden one's name.": ~
     # panel.c
@@ -392,8 +404,12 @@ es:
     "None on the card yet.": "Aún no hay ninguna en la tarjeta."
     # panel.c
     "None yet. A browser or MPD app asks when it connects.": "Ninguno aún. Un navegador o una app MPD pregunta al conectarse."
+    # fonts.c
+    "Not all downloaded.\nThe log says why.": "No se descargaron todas.\nEl registro dice por qué."
     # recorder.c
     "Not enough memory to record.": "No hay memoria\npara grabar."
+    # ui.c
+    "Not now": "Ahora no"
     # remote.html
     "Nothing here.": ~
     # recorder.c
@@ -594,6 +610,8 @@ es:
     "Sleep timer   %ld:%02ld": "Temporizador   %ld:%02ld"
     # sleeppage.c
     "Sleep timer   off": "Temporizador   desactivado"
+    # ui.c
+    "Some text needs fonts\nfrom the internet.": "Algunos textos necesitan\nfuentes de internet."
     # panel.c
     "Source": "Código fuente"
     # panel.c

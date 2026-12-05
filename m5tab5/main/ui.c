@@ -2228,7 +2228,9 @@ static void draw_confirm(void)
     /* 8010: who and the code on lines of their own. On one line, "%s,
      * code %s" ran past the box's width for an address of any length
      * and the code -- the part to check -- was what got cut off. */
-    char sub[64] = "", sub2[32] = "";
+    /* 9009: sub2 sized for a translated line too, CJK's three bytes a
+     * character. */
+    char sub[64] = "", sub2[64] = "";
     approve_kind_t ak = APPROVE_FOR_BROWSER;
     if (s_confirm == CONFIRM_APPROVE) {
         char who[48], code[5];
@@ -2238,12 +2240,21 @@ static void draw_confirm(void)
             if (ak == APPROVE_FOR_BROWSER) snprintf(sub2, sizeof(sub2), _("code %s"), code);
         }
     }
-    /* 8149: in English, same() and not _(), on purpose: what made the
-     * prompt come up may be that the UI language's own glyphs are among
-     * the missing, and the built-in font draws English whatever happens. */
+    /* 8149 kept this English, in case the language's own glyphs were
+     * among the missing. 9009: translated -- since 9007 the launcher image
+     * builds in every character of every translation, this prompt's among
+     * them, so what is missing is a title's or a name's. One sentence,
+     * one key: the translation puts its own '\n' where its line breaks,
+     * and the two halves are drawn as the two lines below, as before. */
     if (s_confirm == CONFIRM_FONTS) {
-        snprintf(sub, sizeof(sub), "%s", same("Some text needs fonts"));
-        snprintf(sub2, sizeof(sub2), "%s", same("from the internet."));
+        const char *t = _("Some text needs fonts\nfrom the internet.");
+        const char *nl = strchr(t, '\n');
+        if (nl) {
+            snprintf(sub, sizeof(sub), "%.*s", (int)(nl - t), t);
+            snprintf(sub2, sizeof(sub2), "%s", nl + 1);
+        } else {
+            snprintf(sub, sizeof(sub), "%s", t);
+        }
     }
     const int line_h = gap + GFX_GLYPH_H(NOTICE_BODY_SC);
     const int sub_h = (sub[0] ? line_h : 0) + (sub2[0] ? line_h : 0);
@@ -2253,7 +2264,7 @@ static void draw_confirm(void)
     gfx_fill_rect(x, y, w, h, C_NOTICE_EDGE);
     gfx_fill_rect(x + 2, y + 2, w - 4, h - 4, C_NOTICE_BG);
 
-    const char *head = (s_confirm == CONFIRM_FONTS)   ? same("Download fonts?")   /* 8149 */
+    const char *head = (s_confirm == CONFIRM_FONTS)   ? _("Download fonts?")   /* 8149, 9009 */
                      : (s_confirm == CONFIRM_POWER)   ? _("Power off?")
                      : (s_confirm == CONFIRM_APPROVE)
                        ? (ak == APPROVE_FOR_MPD ? _("Allow this MPD app?")      /* 8004 */
@@ -2284,8 +2295,8 @@ static void draw_confirm(void)
     gfx_fill_rect(s_ex_cancel_x, by, bw, bh, C_NOTICE_EDGE);
     gfx_fill_rect(s_ex_ok_x,     by, bw, bh, C_FILL);
     const char *cancel = (s_confirm == CONFIRM_APPROVE) ? _("Deny")
-                       : (s_confirm == CONFIRM_FONTS)   ? same("Not now") : _("Cancel");
-    const char *go = (s_confirm == CONFIRM_FONTS)   ? same("Download")       /* 8149 */
+                       : (s_confirm == CONFIRM_FONTS)   ? _("Not now") : _("Cancel");
+    const char *go = (s_confirm == CONFIRM_FONTS)   ? _("Download")       /* 8149, 9009 */
                    : (s_confirm == CONFIRM_POWER)   ? _("Power off")
                    : (s_confirm == CONFIRM_APPROVE) ? _("Allow") : _("Exit");
     gfx_draw_text(s_ex_cancel_x + (bw - gfx_text_w(cancel, NOTICE_BODY_SC)) / 2,

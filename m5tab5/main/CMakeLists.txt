@@ -24,6 +24,7 @@ idf_build_get_property(_dmp_elf DEFEATIST_ELF)
 if(NOT _dmp_elf)
     idf_component_register(
         SRCS "standalone.c" "nvsns.c"   # u-defeatist-0059: launcher.c + shim_import.c are feckless_launcher + feckless_shim_import now
+             "uifont.c" "uifont_tab.c"   # 9007: the screen text's glyphs, built in
         INCLUDE_DIRS "."
         PRIV_REQUIRES feckless_abi feckless_abi_storage feckless_abi_network
                       feckless_abi_nvs feckless_abi_image feckless_abi_crypto
@@ -35,6 +36,11 @@ if(NOT _dmp_elf)
                       feckless_graphics_handler               # u-defeatist-0028: the panel first
                       feckless_launcher feckless_shim_import   # u-defeatist-0059
     )
+    # 9007: gfx.c's call to the card's fonts lands in uifont.c
+    # first, so every language's screen text draws without the card
+    # (tools/gen_uifont.py). -u keeps the wrapper in from libmain.a.
+    target_link_libraries(${COMPONENT_LIB} INTERFACE
+        "-Wl,--wrap=fontfiles_glyph" "-Wl,-u,__wrap_fontfiles_glyph")
     if(NOT CMAKE_BUILD_EARLY_EXPANSION)
         include(ExternalProject)
         idf_build_get_property(_idf_path IDF_PATH)

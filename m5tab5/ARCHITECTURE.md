@@ -1444,3 +1444,33 @@ the owner's build had it.
 *Checked:* run-i18n passes on GCC 13.3 and 14.2 against feckless-libs'
 main (aac2260): `i18ntest (main/i18n_tab.c): ok, 491 strings, 12
 plurals`, and the bad-blob and fixture runs.
+
+### 9007 -- the screen text's glyphs, built in
+
+With 8149's fonts on the card, a listener who picked Japanese or
+Chinese with no card, or before the fetch, read a screen of boxes --
+the fonts prompt among them. `tools/gen_uifont.py` now collects every
+character the screen's own text uses (the i18n YAML entries a `.c`
+file draws, and `main/` string literals such as the language row),
+adds the Arabic presentation forms of any Arabic letter, drops what
+`ark12_min` has, and cuts the rest from feckless_graphics_handler's
+`fonts/psf`, in `gfx_fontfiles.h`'s order, into `main/uifont_tab.c`
+(656 glyphs, about 21 KB). `main/uifont.c` wraps `fontfiles_glyph()`
+(`-Wl,--wrap`, launcher image only), so gfx.c finds those glyphs after
+`ark12_min` and before the card's files, and never reports them to
+`gfx_font_wanted()`. A new language is a new YAML file and a rerun;
+`gen_uifont.py check` says when the table is stale.
+
+Six kanji the ja and zh-CN text uses -- 処 変 挿 換 碌 違 (U+51E6 U+5909
+U+633F U+63DB U+788C U+9055) -- are in no font, Ark Pixel's 12px
+included, so they draw as notdef with or without the card. The
+generator lists them; the fix is a different word or a supplement glyph.
+
+Under another launcher's box this changes nothing: that launcher's gfx
+draws.
+
+*Checked:* the table regenerates identically (`check`); uifont.c and
+uifont_tab.c build at -O2 -Wall -Wextra -Werror (host GCC); a host link
+with `--wrap=fontfiles_glyph` answers あ (U+3042) from the table, and
+passes other codepoints to the real function. *Not checked:* an ESP-IDF
+build or the board.

@@ -112,7 +112,7 @@ Claude, do not touch this README unless explicitly asked to. Use your own file.
 - Hotspot style controls for when you don't have a proper wifi network available
 - Tab5 screen approval for connecting remote controls
 - Wi-Fi networks added on the Tab5's own screen, with the on-screen keyboard
-- Korean, with Galmuri11. Only Latin is built in; the other scripts' fonts go on the card, in `/.feckless/fonts`, and it offers to download them the first time one is needed
+- Korean, with Galmuri11. The screen's own text is built in for every interface language; for titles and names in other scripts the fonts go on the card, in `/.feckless/fonts`, and it offers to download them the first time one is needed
 - USB headset inline remotes and keyboard media keys
 
 ## What could happen
@@ -176,7 +176,9 @@ Claude, do not touch this README unless explicitly asked to. Use your own file.
   not get it.
 - **The fonts are not MIT, and most of them are not in the firmware.**
   The firmware carries only `ark12_min`, a small Latin table cut from Ark
-  Pixel. Everything else -- the rest of Ark Pixel, Galmuri11's Hangul,
+  Pixel, and `main/uifont_tab.c`, the few hundred glyphs the interface
+  languages' own text uses, cut from the same files below and under
+  their licences. Everything else -- the rest of Ark Pixel, Galmuri11's Hangul,
   Arabixel Basic, and an IPA supplement drawn from Ark's strokes -- is
   six PSF2 files on the card in `/.feckless/fonts`, downloaded on request
   from the feckless-libs release this build pins. Each licence file is

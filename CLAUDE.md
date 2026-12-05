@@ -238,7 +238,7 @@ the same patch.
 **Screen text is marked for translation once its screen has been
 converted** (`main/i18n.h`, 6013). New text on such a screen is
 `_("...")`, the patch runs `./tools/i18n.py extract` and `compile`, and
-the YAML and `main/i18n_tab.c` changes ride in the same patch --
+the YAML, `main/i18n_tab.c` and `main/uifont_tab.c` (`./tools/gen_uifont.py`, 9007) changes ride in the same patch --
 `texttest`'s `run-i18n` fails otherwise. Text kept in English on
 purpose -- a tab name, the language row, a unit, a product name -- is
 `same("...")`, so it reads as a decision. A note under a control is

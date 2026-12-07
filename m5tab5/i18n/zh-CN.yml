@@ -15,15 +15,15 @@ zh-CN:
     # panel.c, remote.html
     "%d s": "%d 秒"
     # browser.c
-    "%s - Podcast Index did not answer; UP, then try again": ~
+    "%s - Podcast Index did not answer; UP, then try again": "%s - Podcast Index 无响应；按 上级 后重试"
     # netform.c, remote.c
     "%s did not answer.": "%s 没有响应。"
     # remote.html
     "%s left": "剩余 %s"
     # remote.html
-    "%s of %s": ~
+    "%s of %s": "%s / %s"
     # browser.c
-    "%s on Podcast Index": ~
+    "%s on Podcast Index": "Podcast Index 上的 %s"
     # netform.c, remote.c
     "%s refused the password.": "%s 拒绝了密码。"
     # netform.c, remote.c
@@ -59,7 +59,7 @@ zh-CN:
     # netform.c, portal.c, remote.c
     "A Wi-Fi password is 8 to 63 characters, or 64 hex digits.": "Wi-Fi 密码为 8 到 63 个字符，或 64 位十六进制数字。"
     # remote.html
-    "A key and a secret are letters, digits and punctuation, with no spaces.": ~
+    "A key and a secret are letters, digits and punctuation, with no spaces.": "密钥和密文由字母、数字和标点组成，不含空格。"
     # netform.c, portal.c, remote.c
     "A network name is 1 to 32 characters.": "网络名称为 1 到 32 个字符。"
     # fonts.c
@@ -69,15 +69,15 @@ zh-CN:
     # sleeppage.c
     "A tap anywhere brings it back, and does not press anything.": "轻点任意处就能恢复，不会误按。"
     # remote.html
-    "A working key is already saved.": ~
+    "A working key is already saved.": "已保存一个可用的密钥。"
     # panel.c
-    "ADD": ~
+    "ADD": "添加"
     # browser.c
     "ALL": "顺序"
     # remote.html
-    "API key": ~
+    "API key": "API 密钥"
     # remote.html
-    "API secret": ~
+    "API secret": "API 密文"
     # panel.c
     "AUTO": "自动"
     # panel.c
@@ -89,7 +89,7 @@ zh-CN:
     # radiobrowser.h
     "Add a station by phone…": "用手机添加电台…"
     # remote.html
-    "Add by feed address": ~
+    "Add by feed address": "按订阅地址添加"
     # portal.c, remote.html
     "Add station": "添加电台"
     # remote.html
@@ -109,7 +109,7 @@ zh-CN:
     # ui.c
     "Allow this browser?": "允许此浏览器？"
     # ui.c
-    "Allow this phone on the hotspot?": ~
+    "Allow this phone on the hotspot?": "允许这部手机连接共享网络？"
     # panel.c
     "Allowed devices": "已允许的设备"
     # remote.html
@@ -119,13 +119,13 @@ zh-CN:
     # recorder.c
     "Already recording.": "正在录音。"
     # remote.html
-    "Another download is running. Pause or cancel it first.": ~
+    "Another download is running. Pause or cancel it first.": "另一个下载正在进行。请先暂停或取消它。"
     # remote.html
-    "Ask again": ~
+    "Ask again": "重新询问"
     # remote.html
     "Ask the player": "询问播放器"
     # remote.html
-    "Asking Podcast Index…": ~
+    "Asking Podcast Index…": "正在询问 Podcast Index…"
     # panel.c
     "Auto: USB, jack, mono. Off: no record.": "自动：USB、插孔、单声道。关：不录音。"
     # ui.c
@@ -139,7 +139,7 @@ zh-CN:
     # panel.c
     "BUSY": "进行中"
     # netform.c, remote.html
-    "Back": ~
+    "Back": "返回"
     # portal.c
     "Back to the form": "返回表单"
     # player.c
@@ -165,15 +165,15 @@ zh-CN:
     # netform.c, ui.c
     "Cancel": "取消"
     # remote.html
-    "Cancel and delete": ~
+    "Cancel and delete": "取消并删除"
     # browser.c
-    "Cancel the download and delete it": ~
+    "Cancel the download and delete it": "取消下载并删除"
     # player.c
     "Cannot record": "无法录音"
     # panel.c
     "Cert %.29s…": "证书 %.29s…"
     # panel.c
-    "Choose one and type its password here.": ~
+    "Choose one and type its password here.": "选择一个，在此输入密码。"
     # portal.c
     "Choose the network this player should use, and enter its password. It is tried before it is saved.": "选择本机要使用的网络并输入密码。保存前会先尝试连接。"
     # remote.html
@@ -201,7 +201,7 @@ zh-CN:
     # remote.c
     "Could not scan. Is Wi-Fi on, on the player?": "无法扫描。播放器的 Wi-Fi 是否已打开？"
     # netform.c
-    "Could not scan. Is Wi-Fi on?": ~
+    "Could not scan. Is Wi-Fi on?": "无法扫描。Wi-Fi 已开启吗？"
     # recorder.c
     "Could not start the file.": "无法开始写文件。"
     # bench.c
@@ -229,19 +229,19 @@ zh-CN:
     # sleeppage.c
     "Dim screen": "屏幕变暗"
     # netform.c
-    "Done": ~
+    "Done": "完成"
     # ui.c, remote.html
     "Download": "下载"
     # ui.c
     "Download fonts?": "下载字体？"
     # remote.html
-    "Download to": ~
+    "Download to": "下载到"
     # browser.c
-    "Download to %s": ~
+    "Download to %s": "下载到 %s"
     # remote.html
-    "Downloaded %s.": ~
+    "Downloaded %s.": "已下载 %s。"
     # remote.html
-    "Downloading %s: %s": ~
+    "Downloading %s: %s": "正在下载 %s：%s"
     # browser.c
     "EAT": "播完删除"
     # browser.c
@@ -281,21 +281,21 @@ zh-CN:
     # sleeppage.c
     "For backlight life and battery. This panel cannot burn in.": "为延长背光寿命并省电。此屏幕不会烧屏。"
     # remote.html
-    "Go on": ~
+    "Go on": "继续"
     # browser.c
-    "Go on with the download": ~
+    "Go on with the download": "继续下载"
     # ui.c
     "HCUT": "高切"
     # panel.c
     "HEADSET": "耳麦"
     # panel.c
-    "HOTSPOT": ~
+    "HOTSPOT": "共享"
     # panel.c
     "Headset, UAC: the jack, a USB mic.": "耳麦、UAC：插孔、USB 麦克风。"
     # netform.c
-    "Hide": ~
+    "Hide": "隐藏"
     # panel.c
-    "Hotspot": ~
+    "Hotspot": "共享网络"
     # ui.c
     "IDLE": "空闲"
     # ui.c
@@ -375,7 +375,7 @@ zh-CN:
     # panel.c
     "No app connected.": "没有应用连接。"
     # remote.html
-    "No internet: the player is on its own hotspot, or on no network. Podcast lists and downloads need a network with internet.": ~
+    "No internet: the player is on its own hotspot, or on no network. Podcast lists and downloads need a network with internet.": "无互联网：播放器在自己的热点上，或未连接网络。播客列表和下载需要能上网的网络。"
     # recorder.c
     "No memory for the recording task.": "录音任务内存不足。"
     # bench.c
@@ -383,7 +383,7 @@ zh-CN:
     # fonts.c
     "No memory to start\nthe download.": "内存不足，\n无法开始下载。"
     # netform.c
-    "No networks heard. Scan again, or type a hidden one's name.": ~
+    "No networks heard. Scan again, or type a hidden one's name.": "未发现网络。请重新扫描，或输入隐藏网络的名称。"
     # panel.c
     "No password: each address is allowed on the player.": "无密码：每个地址都需在播放器上允许。"
     # panel.c
@@ -403,7 +403,7 @@ zh-CN:
     # ui.c
     "Not now": "以后再说"
     # remote.html
-    "Nothing here.": ~
+    "Nothing here.": "这里什么都没有。"
     # recorder.c
     "Nothing is plugged into the headset jack.": "耳麦插孔未插入设备。"
     # remote.html
@@ -435,13 +435,13 @@ zh-CN:
     # panel.c
     "Open %s": "打开 %s"
     # panel.c
-    "Open network: %.32s": ~
+    "Open network: %.32s": "开放网络：%.32s"
     # netform.c, portal.c, remote.c
     "Open networks are not supported yet.": "暂不支持开放网络。"
     # portal.c, remote.html
     "Or type a network name": "或输入网络名称"
     # netform.c
-    "Other network": ~
+    "Other network": "其他网络"
     # portal.c, remote.html
     "Other or hidden network (type it below)": "其他或隐藏网络（在下方输入）"
     # panel.c
@@ -449,17 +449,17 @@ zh-CN:
     # netform.c, portal.c, remote.html
     "Password": "密码"
     # remote.html
-    "Pause": ~
+    "Pause": "暂停"
     # browser.c
-    "Pause the download": ~
+    "Pause the download": "暂停下载"
     # remote.html
-    "Paused %s: %s": ~
+    "Paused %s: %s": "已暂停 %s：%s"
     # panel.c
-    "Phones allowed: %d -- new ones are asked here": ~
+    "Phones allowed: %d -- new ones are asked here": "已允许手机：%d -- 新手机在此确认"
     # remote.html
     "Play": "播放"
     # browser.c
-    "Play it while it downloads": ~
+    "Play it while it downloads": "边下边播"
     # remote.html
     "Play next": "下一首播放"
     # remote.html
@@ -469,21 +469,21 @@ zh-CN:
     # panel.c
     "Play, pause, skip, seek and volume from an MPD app such as MALP or mpc.": "用 MALP 或 mpc 等 MPD 应用播放、暂停、切歌、定位和调音量。"
     # remote.html
-    "Podcast Index answered with something the player did not expect.": ~
+    "Podcast Index answered with something the player did not expect.": "Podcast Index 返回了播放器意料之外的内容。"
     # remote.html
-    "Podcast Index did not answer.": ~
+    "Podcast Index did not answer.": "Podcast Index 没有响应。"
     # remote.html
-    "Podcast Index refused that key and secret.": ~
+    "Podcast Index refused that key and secret.": "Podcast Index 拒绝了该密钥和密文。"
     # remote.html
-    "Podcast Index refused that key and secret. The player's clock has not been set from the network yet, and a wrong clock is refused the same way.": ~
+    "Podcast Index refused that key and secret. The player's clock has not been set from the network yet, and a wrong clock is refused the same way.": "Podcast Index 拒绝了该密钥和密文。播放器的时钟尚未通过网络校准，时钟不对也会被同样拒绝。"
     # remote.html
-    "Podcast directory search needs your own free API key and secret from %s, which asks for an email address to register. The player tries them before saving them, and once they work this form is locked.": ~
+    "Podcast directory search needs your own free API key and secret from %s, which asks for an email address to register. The player tries them before saving them, and once they work this form is locked.": "搜索播客目录需要你自己在 %s 免费申请的 API 密钥和密文（注册需提供电子邮件地址）。播放器会先试用再保存，可用后此表单即锁定。"
     # remote.html
-    "Podcast lists need a working Podcast Index key, above.": ~
+    "Podcast lists need a working Podcast Index key, above.": "播客列表需要上方填入可用的 Podcast Index 密钥。"
     # remote.html
-    "Podcasts": ~
+    "Podcasts": "播客"
     # browser.c
-    "Podcasts are found through Podcast Index, which needs your own free API key and secret from api.podcastindex.org. Enter them on the remote's page, under Podcast Index:": ~
+    "Podcasts are found through Podcast Index, which needs your own free API key and secret from api.podcastindex.org. Enter them on the remote's page, under Podcast Index:": "播客通过 Podcast Index 查找，需要你自己在 api.podcastindex.org 免费申请的 API 密钥和密文。请在远程控制页面的 Podcast Index 下填写："
     # sleeppage.c, ui.c
     "Power off": "自动关机"
     # ui.c
@@ -543,7 +543,7 @@ zh-CN:
     # ui.c
     "ReplayGain is listening…": "ReplayGain 测量中…"
     # remote.html
-    "Results for %s": ~
+    "Results for %s": "%s 的结果"
     # sleeppage.c
     "Rotation": "屏幕方向"
     # ui.c
@@ -563,7 +563,7 @@ zh-CN:
     # remote.html
     "Scan": "扫描"
     # netform.c
-    "Scan again": ~
+    "Scan again": "重新扫描"
     # netform.c, remote.c
     "Scanning…": "正在扫描…"
     # sleeppage.c
@@ -571,9 +571,9 @@ zh-CN:
     # sleeppage.c
     "Screen off": "关闭屏幕"
     # remote.html
-    "Search": ~
+    "Search": "搜索"
     # remote.html
-    "Search Podcast Index": ~
+    "Search Podcast Index": "搜索 Podcast Index"
     # panel.c
     "Sets the clock, in UTC. Streams need it: a certificate is invalid at an unset clock.": "以 UTC 设置时钟。网络流需要它：时钟未设置时证书无效。"
     # remote.html
@@ -583,7 +583,7 @@ zh-CN:
     # panel.c
     "Setup could not start.": "设置无法启动。"
     # netform.c
-    "Show": ~
+    "Show": "显示"
     # sleeppage.c
     "Sleep": "睡眠"
     # remote.html
@@ -625,9 +625,9 @@ zh-CN:
     # ui.c
     "TREB": "高音"
     # netform.c
-    "Tap a network, then type its password.": ~
+    "Tap a network, then type its password.": "点选一个网络，再输入密码。"
     # remote.html
-    "That episode is already on the drive.": ~
+    "That episode is already on the drive.": "该单集已在存储中。"
     # remote.c
     "That folder could not be opened.": "无法打开该文件夹。"
     # portal.c, remote.c
@@ -635,11 +635,11 @@ zh-CN:
     # portal.c, remote.c
     "That form was too large to be a network name and a password.": "表单内容过大，不像是网络名称和密码。"
     # remote.html
-    "That is not a feed address the player can look up.": ~
+    "That is not a feed address the player can look up.": "这不是播放器能查询的订阅地址。"
     # portal.c, remote.c
     "That is not a usable stream address. It has to start with http:// or https:// and be one unbroken address.": "这不是可用的流地址。它必须以 http:// 或 https:// 开头，并且是一个连续的地址。"
     # remote.html
-    "That is not something the player can search for.": ~
+    "That is not something the player can search for.": "播放器无法搜索这个。"
     # portal.c, remote.c
     "That name cannot be used. Names are up to 63 characters and cannot start with a #.": "该名称不可用。名称最多 63 个字符，且不能以 # 开头。"
     # portal.c, remote.c
@@ -647,7 +647,7 @@ zh-CN:
     # portal.c
     "That network was not found. Check the name and try again.": "找不到该网络。请检查名称后重试。"
     # remote.html
-    "That podcast's folder name is too long for the drive.": ~
+    "That podcast's folder name is too long for the drive.": "该播客的文件夹名对存储来说太长。"
     # recorder.c
     "The USB microphone did not start.": "USB 麦克风未能启动。"
     # recorder.c
@@ -661,7 +661,7 @@ zh-CN:
     # sleeppage.c
     "The device turns off. The side button turns it back on.": "设备会关机。按侧边按钮可重新开机。"
     # remote.html
-    "The download of %s stopped: %s": ~
+    "The download of %s stopped: %s": "%s 的下载已停止：%s"
     # portal.c
     "The list is full at %d stations. Remove one from %s on the card to add another.": "列表已满（%d 个电台）。从卡上的 %s 中删除一个才能再添加。"
     # recorder.c
@@ -673,21 +673,21 @@ zh-CN:
     # netform.c, remote.c
     "The password has a character a Wi-Fi password cannot have -- often a phone's smart punctuation. Retype it with that turned off.": "密码中有 Wi-Fi 密码不能使用的字符——通常是手机的智能标点。请关闭后重新输入。"
     # remote.html
-    "The player could not add that podcast. Try again.": ~
+    "The player could not add that podcast. Try again.": "播放器无法添加该播客。请重试。"
     # remote.html
-    "The player could not reach Podcast Index.": ~
+    "The player could not reach Podcast Index.": "播放器无法连接 Podcast Index。"
     # remote.html
-    "The player could not read a podcast feed at that address.": ~
+    "The player could not read a podcast feed at that address.": "播放器无法读取该地址上的播客订阅。"
     # remote.html
-    "The player could not save that. Try again.": ~
+    "The player could not save that. Try again.": "播放器无法保存。请重试。"
     # netform.c, remote.c, remote.html
     "The player could not start that. Try again.": "播放器无法开始。请重试。"
     # remote.html
     "The player did not answer.": "播放器没有响应。"
     # remote.html
-    "The player did not understand that.": ~
+    "The player did not understand that.": "播放器没能理解。"
     # remote.html
-    "The player is already asking about something else. Answer it on the player; this page will ask again.": ~
+    "The player is already asking about something else. Answer it on the player; this page will ask again.": "播放器正在询问别的事。请在播放器上回答；此页面稍后会再次询问。"
     # remote.html
     "The player is on %s, and you are on its cable.": "播放器连接在 %s，你通过它的网线连接。"
     # remote.html
@@ -701,11 +701,11 @@ zh-CN:
     # remote.html
     "The player tests the network and password before saving them. The password is only ever sent over this encrypted connection.": "播放器会在保存前先测试网络和密码。密码只通过这个加密连接发送。"
     # remote.html
-    "The player's screen has asked for another list since. Ask again to see this one.": ~
+    "The player's screen has asked for another list since. Ask again to see this one.": "播放器屏幕此后请求了另一个列表。重新询问以查看这个。"
     # remote.html
-    "The player's screen has since asked for another podcast's episodes. Ask again, then download.": ~
+    "The player's screen has since asked for another podcast's episodes. Ask again, then download.": "播放器屏幕此后请求了另一个播客的单集。请重新询问，再下载。"
     # browser.c
-    "The remote is off. Turn on Remote control on the NET tab, and its address shows here.": ~
+    "The remote is off. Turn on Remote control on the NET tab, and its address shows here.": "远程控制已关闭。在 NET 标签页打开远程控制，地址会显示在这里。"
     # portal.c, remote.c
     "The station could not be saved. The card may be full, absent, or write-protected, or the list may already be full.": "无法保存电台。卡可能已满、未插入或写保护，或者列表已满。"
     # bench.c
@@ -721,13 +721,13 @@ zh-CN:
     # panel.c
     "Then it shows the address to use.": "之后会显示要使用的地址。"
     # panel.c
-    "Then open https://%s/ -- %d connected": ~
+    "Then open https://%s/ -- %d connected": "再打开 https://%s/ -- 已连 %d"
     # remote.html
-    "There is no card or drive in the player to add it to.": ~
+    "There is no card or drive in the player to add it to.": "播放器中没有可添加到的存储卡或驱动器。"
     # remote.html
-    "There is no card or drive in the player to download to.": ~
+    "There is no card or drive in the player to download to.": "播放器中没有可下载到的存储卡或驱动器。"
     # remote.html
-    "There is no download to do that to.": ~
+    "There is no download to do that to.": "没有可执行此操作的下载。"
     # remote.html
     "This browser has not been allowed on the player yet.": "此浏览器尚未在播放器上获得允许。"
     # bench.c
@@ -739,7 +739,7 @@ zh-CN:
     # panel.c
     "Track: back to matching when a new track starts. Repeat one is not a new track.": "每曲：新曲目开始时恢复原速。单曲重复不算新曲目。"
     # remote.html
-    "Try and save": ~
+    "Try and save": "试用并保存"
     # netform.c, panel.c
     "Trying %.32s…": "正在尝试 %.32s…"
     # portal.c
@@ -749,7 +749,7 @@ zh-CN:
     # player.c
     "Turning off to protect the battery. Charge it before use.": "正在关机以保护电池。\n使用前请充电。"
     # netform.c
-    "Type the network's name, then its password.": ~
+    "Type the network's name, then its password.": "输入网络名称，再输入密码。"
     # browser.c
     "UP": "上级"
     # browser.c
@@ -761,7 +761,7 @@ zh-CN:
     # browser.c
     "USB port on - waiting for a drive": "USB 端口已开 - 等待驱动器"
     # panel.c
-    "Up; waiting for its address.": ~
+    "Up; waiting for its address.": "已启动；等待地址。"
     # ui.c
     "VOX": "人声"
     # remote.html
@@ -783,7 +783,7 @@ zh-CN:
     # netform.c, remote.c
     "Wi-Fi is off on the player.": "播放器的 Wi-Fi 已关闭。"
     # remote.html
-    "Working. The key and secret are saved on the player.": ~
+    "Working. The key and secret are saved on the player.": "可用。密钥和密文已保存在播放器上。"
     # remote.html
     "You are reaching the player over Wi-Fi. Joining a different network drops this page; the player's NET tab shows which network it ended up on, and if the join fails it goes back to its saved networks within a minute.": "你正通过 Wi-Fi 连接播放器。连接其他网络会使此页面断开；播放器的 NET 标签页会显示它最终连接的网络，如果连接失败，它会在一分钟内回到已保存的网络。"
     # panel.c
@@ -791,9 +791,9 @@ zh-CN:
     # browser.c
     "all start with  %s": "全部以 %s 开头"
     # remote.html
-    "an episode": ~
+    "an episode": "一集"
     # browser.c
-    "another episode is downloading": ~
+    "another episode is downloading": "另一集正在下载"
     # panel.c
     "app": "应用"
     # panel.c
@@ -807,15 +807,15 @@ zh-CN:
     # panel.c
     "connected": "已连接"
     # browser.c
-    "downloaded - tap it again to play": ~
+    "downloaded - tap it again to play": "已下载 - 再点一次播放"
     # browser.c
-    "downloading - %s": ~
+    "downloading - %s": "下载中 - %s"
     # browser.c
-    "downloading - %s of %s": ~
+    "downloading - %s of %s": "下载中 - %s / %s"
     # panel.c
     "drive": "驱动器"
     # browser.c
-    "episodes - Podcast Index did not answer; UP, then try again": ~
+    "episodes - Podcast Index did not answer; UP, then try again": "单集 - Podcast Index 无响应；按 上级 后重试"
     # panel.c
     "failed; the log says why": "失败；原因见日志"
     # player.c
@@ -855,11 +855,11 @@ zh-CN:
     # browser.c, panel.c
     "no card in the slot": "卡槽中无卡"
     # browser.c
-    "no card or USB drive to download to": ~
+    "no card or USB drive to download to": "没有可下载到的存储卡或 U 盘"
     # player.c
     "no cover art": "无封面"
     # browser.c
-    "no episodes listed": ~
+    "no episodes listed": "没有列出单集"
     # player.c
     "no network - check Wi-Fi or the cable, then tap again": "无网络 - 请检查 Wi-Fi 或网线后再点"
     # player.c
@@ -873,7 +873,7 @@ zh-CN:
     # player.c
     "nothing starred yet - tap a star to keep one": "还没有收藏 - 点星标就能保存"
     # browser.c
-    "nothing trending in %s": ~
+    "nothing trending in %s": "%s 暂无排行"
     # panel.c, sleeppage.c, ui.c
     "off": "关"
     # panel.c
@@ -885,33 +885,33 @@ zh-CN:
     # portal.c, remote.html
     "only if not in the list": "仅当列表中没有时"
     # netform.c
-    "open": ~
+    "open": "开放"
     # portal.c, remote.html
     "optional": "可选"
     # browser.c
-    "paused - %s": ~
+    "paused - %s": "已暂停 - %s"
     # browser.c
-    "paused - %s of %s": ~
+    "paused - %s of %s": "已暂停 - %s / %s"
     # player.c
     "playback stopped": "播放已停止"
     # player.c
     "plug in to keep playing": "请接上电源继续播放"
     # browser.c
-    "podcasts - Podcast Index did not answer; tap PODCAST to try again": ~
+    "podcasts - Podcast Index did not answer; tap PODCAST to try again": "播客 - Podcast Index 无响应；点 PODCAST 重试"
     # browser.c
-    "podcasts - Podcast Index key saved": ~
+    "podcasts - Podcast Index key saved": "播客 - Podcast Index 密钥已保存"
     # browser.c
-    "podcasts - asking Podcast Index for %s": ~
+    "podcasts - asking Podcast Index for %s": "播客 - 正在向 Podcast Index 查询 %s"
     # browser.c
-    "podcasts - asking Podcast Index for its categories": ~
+    "podcasts - asking Podcast Index for its categories": "播客 - 正在向 Podcast Index 查询分类"
     # browser.c
-    "podcasts - asking Podcast Index for the episodes": ~
+    "podcasts - asking Podcast Index for the episodes": "播客 - 正在向 Podcast Index 查询单集"
     # browser.c
-    "podcasts - checking the Podcast Index key": ~
+    "podcasts - checking the Podcast Index key": "播客 - 正在检查 Podcast Index 密钥"
     # browser.c
-    "podcasts - waiting for a network": ~
+    "podcasts - waiting for a network": "播客 - 等待网络"
     # browser.c
-    "podcasts need a Podcast Index key": ~
+    "podcasts need a Podcast Index key": "播客需要 Podcast Index 密钥"
     # panel.c
     "port": "端口"
     # panel.c
@@ -923,13 +923,13 @@ zh-CN:
     # panel.c
     "route": "输出"
     # remote.html
-    "saved on the player": ~
+    "saved on the player": "已保存在播放器上"
     # panel.c
     "sector": "扇区"
     # player.c
     "slide or tap to cancel": "滑动或轻点以取消"
     # netform.c
-    "space": ~
+    "space": "空格"
     # panel.c
     "speaker": "扬声器"
     # panel.c
@@ -945,7 +945,7 @@ zh-CN:
     # remote.html
     "stop it on the player, or tap here": "在播放器上停止，或点这里"
     # browser.c
-    "stopped at %s - tap it to go on": ~
+    "stopped at %s - tap it to go on": "停在 %s - 点按继续"
     # panel.c
     "stopped: the volume went away": "已停止：卷已移除"
     # player.c
@@ -957,7 +957,7 @@ zh-CN:
     # player.c
     "the directory has nothing there": "目录中没有内容"
     # browser.c
-    "the download did not start": ~
+    "the download did not start": "下载未能开始"
     # panel.c
     "the setup network": "设置网络"
     # panel.c
@@ -967,7 +967,7 @@ zh-CN:
     # player.c
     "then http://%s/": "再打开 http://%s/"
     # browser.c
-    "this episode's download": ~
+    "this episode's download": "本集的下载"
     # panel.c
     "this player": "本机"
     # panel.c
@@ -992,13 +992,13 @@ zh-CN:
     "%d apps connected.":
       other: "已有 %d 个应用连接。"
     "%d episodes, newest first":
-      other: ~
+      other: "%d 集，最新在前"
     "%d hidden networks nearby. A hidden network's name has to be typed.":
       other: "附近有 %d 个隐藏网络。隐藏网络的名称需要手动输入。"
     "%d podcast categories":
-      other: ~
+      other: "%d 个播客分类"
     "%d podcasts in %s":
-      other: ~
+      other: "%d 个播客（%s）"
     "%d stations from %s":
       other: "%d 个电台，来自 %s"
     "%d tracks":

@@ -15,15 +15,15 @@ fr:
     # panel.c, remote.html
     "%d s": "%d s"
     # browser.c
-    "%s - Podcast Index did not answer; UP, then try again": ~
+    "%s - Podcast Index did not answer; UP, then try again": "%s - Podcast Index n'a pas répondu ; MONTER, puis réessayez"
     # netform.c, remote.c
     "%s did not answer.": "%s n'a pas répondu."
     # remote.html
     "%s left": "reste %s"
     # remote.html
-    "%s of %s": ~
+    "%s of %s": "%s sur %s"
     # browser.c
-    "%s on Podcast Index": ~
+    "%s on Podcast Index": "%s sur Podcast Index"
     # netform.c, remote.c
     "%s refused the password.": "%s a refusé le mot de passe."
     # netform.c, remote.c
@@ -59,7 +59,7 @@ fr:
     # netform.c, portal.c, remote.c
     "A Wi-Fi password is 8 to 63 characters, or 64 hex digits.": "Un mot de passe Wi-Fi fait de 8 à 63 caractères, ou 64 chiffres hexadécimaux."
     # remote.html
-    "A key and a secret are letters, digits and punctuation, with no spaces.": ~
+    "A key and a secret are letters, digits and punctuation, with no spaces.": "La clé et le secret sont des lettres, des chiffres et de la ponctuation, sans espaces."
     # netform.c, portal.c, remote.c
     "A network name is 1 to 32 characters.": "Un nom de réseau fait de 1 à 32 caractères."
     # fonts.c
@@ -69,15 +69,15 @@ fr:
     # sleeppage.c
     "A tap anywhere brings it back, and does not press anything.": "Un toucher n'importe où la rallume, sans rien actionner."
     # remote.html
-    "A working key is already saved.": ~
+    "A working key is already saved.": "Une clé valide est déjà enregistrée."
     # panel.c
-    "ADD": ~
+    "ADD": "AJOUTER"
     # browser.c
     "ALL": "TOUT"
     # remote.html
-    "API key": ~
+    "API key": "Clé d'API"
     # remote.html
-    "API secret": ~
+    "API secret": "Secret d'API"
     # panel.c
     "AUTO": "AUTO"
     # panel.c
@@ -89,7 +89,7 @@ fr:
     # radiobrowser.h
     "Add a station by phone…": "Ajouter une radio par téléphone…"
     # remote.html
-    "Add by feed address": ~
+    "Add by feed address": "Ajouter par adresse du flux"
     # portal.c, remote.html
     "Add station": "Ajouter la radio"
     # remote.html
@@ -109,7 +109,7 @@ fr:
     # ui.c
     "Allow this browser?": "Autoriser ce navigateur ?"
     # ui.c
-    "Allow this phone on the hotspot?": ~
+    "Allow this phone on the hotspot?": "Autoriser ce téléphone sur le point d'accès ?"
     # panel.c
     "Allowed devices": "Appareils"
     # remote.html
@@ -119,13 +119,13 @@ fr:
     # recorder.c
     "Already recording.": "Déjà en cours."
     # remote.html
-    "Another download is running. Pause or cancel it first.": ~
+    "Another download is running. Pause or cancel it first.": "Un autre téléchargement est en cours. Mettez-le en pause ou annulez-le d'abord."
     # remote.html
-    "Ask again": ~
+    "Ask again": "Redemander"
     # remote.html
     "Ask the player": "Demander au lecteur"
     # remote.html
-    "Asking Podcast Index…": ~
+    "Asking Podcast Index…": "Interrogation de Podcast Index…"
     # panel.c
     "Auto: USB, jack, mono. Off: no record.": "Auto : USB, prise, mono. Non : pas d'enregistrement."
     # ui.c
@@ -139,7 +139,7 @@ fr:
     # panel.c
     "BUSY": "OCCUPÉ"
     # netform.c, remote.html
-    "Back": ~
+    "Back": "Retour"
     # portal.c
     "Back to the form": "Retour au formulaire"
     # player.c
@@ -165,15 +165,15 @@ fr:
     # netform.c, ui.c
     "Cancel": "Annuler"
     # remote.html
-    "Cancel and delete": ~
+    "Cancel and delete": "Annuler et supprimer"
     # browser.c
-    "Cancel the download and delete it": ~
+    "Cancel the download and delete it": "Annuler le téléchargement et le supprimer"
     # player.c
     "Cannot record": "Enreg. impossible"
     # panel.c
     "Cert %.29s…": "Cert. %.29s…"
     # panel.c
-    "Choose one and type its password here.": ~
+    "Choose one and type its password here.": "Choisissez-en un et tapez son mot de passe ici."
     # portal.c
     "Choose the network this player should use, and enter its password. It is tried before it is saved.": "Choisissez le réseau que ce lecteur doit utiliser et saisissez son mot de passe. Il est essayé avant d'être enregistré."
     # remote.html
@@ -201,7 +201,7 @@ fr:
     # remote.c
     "Could not scan. Is Wi-Fi on, on the player?": "Recherche impossible. Le Wi-Fi du lecteur est-il activé?"
     # netform.c
-    "Could not scan. Is Wi-Fi on?": ~
+    "Could not scan. Is Wi-Fi on?": "Recherche impossible. Le Wi-Fi est-il activé ?"
     # recorder.c
     "Could not start the file.": "Impossible de démarrer\nle fichier."
     # bench.c
@@ -229,19 +229,19 @@ fr:
     # sleeppage.c
     "Dim screen": "Assombrir l'écran"
     # netform.c
-    "Done": ~
+    "Done": "Terminé"
     # ui.c, remote.html
     "Download": "Télécharger"
     # ui.c
     "Download fonts?": "Télécharger les polices ?"
     # remote.html
-    "Download to": ~
+    "Download to": "Télécharger sur"
     # browser.c
-    "Download to %s": ~
+    "Download to %s": "Télécharger sur %s"
     # remote.html
-    "Downloaded %s.": ~
+    "Downloaded %s.": "%s téléchargé."
     # remote.html
-    "Downloading %s: %s": ~
+    "Downloading %s: %s": "Téléchargement de %s : %s"
     # browser.c
     "EAT": "MANGER"
     # browser.c
@@ -281,21 +281,21 @@ fr:
     # sleeppage.c
     "For backlight life and battery. This panel cannot burn in.": "Pour la durée du rétroéclairage et la batterie. Cet écran ne marque pas."
     # remote.html
-    "Go on": ~
+    "Go on": "Reprendre"
     # browser.c
-    "Go on with the download": ~
+    "Go on with the download": "Reprendre le téléchargement"
     # ui.c
     "HCUT": "CHAUT"
     # panel.c
     "HEADSET": "CASQUE"
     # panel.c
-    "HOTSPOT": ~
+    "HOTSPOT": "PARTAGE"
     # panel.c
     "Headset, UAC: the jack, a USB mic.": "Casque, UAC : la prise, un micro USB."
     # netform.c
-    "Hide": ~
+    "Hide": "Masquer"
     # panel.c
-    "Hotspot": ~
+    "Hotspot": "Point d'accès"
     # ui.c
     "IDLE": "INACT"
     # ui.c
@@ -375,7 +375,7 @@ fr:
     # panel.c
     "No app connected.": "Aucune app connectée."
     # remote.html
-    "No internet: the player is on its own hotspot, or on no network. Podcast lists and downloads need a network with internet.": ~
+    "No internet: the player is on its own hotspot, or on no network. Podcast lists and downloads need a network with internet.": "Pas d'internet : le lecteur est sur son propre point d'accès, ou sur aucun réseau. Les listes et téléchargements de podcasts exigent un réseau avec internet."
     # recorder.c
     "No memory for the recording task.": "Pas de mémoire pour la\ntâche d'enregistrement."
     # bench.c
@@ -383,7 +383,7 @@ fr:
     # fonts.c
     "No memory to start\nthe download.": "Pas assez de mémoire\npour télécharger."
     # netform.c
-    "No networks heard. Scan again, or type a hidden one's name.": ~
+    "No networks heard. Scan again, or type a hidden one's name.": "Aucun réseau capté. Relancez la recherche ou tapez le nom d'un réseau masqué."
     # panel.c
     "No password: each address is allowed on the player.": "Sans mot de passe : chaque adresse est autorisée sur le lecteur."
     # panel.c
@@ -403,7 +403,7 @@ fr:
     # ui.c
     "Not now": "Plus tard"
     # remote.html
-    "Nothing here.": ~
+    "Nothing here.": "Rien ici."
     # recorder.c
     "Nothing is plugged into the headset jack.": "Rien n'est branché sur\nla prise casque."
     # remote.html
@@ -435,13 +435,13 @@ fr:
     # panel.c
     "Open %s": "Ouvrez %s"
     # panel.c
-    "Open network: %.32s": ~
+    "Open network: %.32s": "Réseau ouvert : %.32s"
     # netform.c, portal.c, remote.c
     "Open networks are not supported yet.": "Les réseaux ouverts ne sont pas encore pris en charge."
     # portal.c, remote.html
     "Or type a network name": "Ou saisissez un nom de réseau"
     # netform.c
-    "Other network": ~
+    "Other network": "Autre réseau"
     # portal.c, remote.html
     "Other or hidden network (type it below)": "Autre réseau ou réseau masqué (saisissez-le ci-dessous)"
     # panel.c
@@ -449,17 +449,17 @@ fr:
     # netform.c, portal.c, remote.html
     "Password": "Mot de passe"
     # remote.html
-    "Pause": ~
+    "Pause": "Pause"
     # browser.c
-    "Pause the download": ~
+    "Pause the download": "Mettre le téléchargement en pause"
     # remote.html
-    "Paused %s: %s": ~
+    "Paused %s: %s": "%s en pause : %s"
     # panel.c
-    "Phones allowed: %d -- new ones are asked here": ~
+    "Phones allowed: %d -- new ones are asked here": "Téléphones admis : %d ; les nouveaux, ici"
     # remote.html
     "Play": "Lire"
     # browser.c
-    "Play it while it downloads": ~
+    "Play it while it downloads": "Lire pendant le téléchargement"
     # remote.html
     "Play next": "Lire ensuite"
     # remote.html
@@ -469,21 +469,21 @@ fr:
     # panel.c
     "Play, pause, skip, seek and volume from an MPD app such as MALP or mpc.": "Lecture, pause, saut, avance et volume depuis une app MPD comme MALP ou mpc."
     # remote.html
-    "Podcast Index answered with something the player did not expect.": ~
+    "Podcast Index answered with something the player did not expect.": "Podcast Index a répondu quelque chose que le lecteur n'attendait pas."
     # remote.html
-    "Podcast Index did not answer.": ~
+    "Podcast Index did not answer.": "Podcast Index n'a pas répondu."
     # remote.html
-    "Podcast Index refused that key and secret.": ~
+    "Podcast Index refused that key and secret.": "Podcast Index a refusé cette clé et ce secret."
     # remote.html
-    "Podcast Index refused that key and secret. The player's clock has not been set from the network yet, and a wrong clock is refused the same way.": ~
+    "Podcast Index refused that key and secret. The player's clock has not been set from the network yet, and a wrong clock is refused the same way.": "Podcast Index a refusé cette clé et ce secret. L'horloge du lecteur n'a pas encore été réglée par le réseau, et une horloge fausse est refusée de la même façon."
     # remote.html
-    "Podcast directory search needs your own free API key and secret from %s, which asks for an email address to register. The player tries them before saving them, and once they work this form is locked.": ~
+    "Podcast directory search needs your own free API key and secret from %s, which asks for an email address to register. The player tries them before saving them, and once they work this form is locked.": "La recherche dans l'annuaire de podcasts demande votre propre clé et secret d'API gratuits, obtenus sur %s, qui demande une adresse e-mail pour l'inscription. Le lecteur les essaie avant de les enregistrer, et une fois qu'ils fonctionnent ce formulaire est verrouillé."
     # remote.html
-    "Podcast lists need a working Podcast Index key, above.": ~
+    "Podcast lists need a working Podcast Index key, above.": "Les listes de podcasts exigent une clé Podcast Index valide, ci-dessus."
     # remote.html
-    "Podcasts": ~
+    "Podcasts": "Podcasts"
     # browser.c
-    "Podcasts are found through Podcast Index, which needs your own free API key and secret from api.podcastindex.org. Enter them on the remote's page, under Podcast Index:": ~
+    "Podcasts are found through Podcast Index, which needs your own free API key and secret from api.podcastindex.org. Enter them on the remote's page, under Podcast Index:": "Les podcasts se trouvent via Podcast Index, qui demande votre propre clé et secret d'API gratuits sur api.podcastindex.org. Saisissez-les sur la page de la télécommande, sous Podcast Index :"
     # sleeppage.c, ui.c
     "Power off": "Éteindre"
     # ui.c
@@ -543,7 +543,7 @@ fr:
     # ui.c
     "ReplayGain is listening…": "ReplayGain écoute…"
     # remote.html
-    "Results for %s": ~
+    "Results for %s": "Résultats pour %s"
     # sleeppage.c
     "Rotation": "Rotation"
     # ui.c
@@ -563,7 +563,7 @@ fr:
     # remote.html
     "Scan": "Rechercher"
     # netform.c
-    "Scan again": ~
+    "Scan again": "Rechercher à nouveau"
     # netform.c, remote.c
     "Scanning…": "Recherche…"
     # sleeppage.c
@@ -571,9 +571,9 @@ fr:
     # sleeppage.c
     "Screen off": "Écran éteint"
     # remote.html
-    "Search": ~
+    "Search": "Rechercher"
     # remote.html
-    "Search Podcast Index": ~
+    "Search Podcast Index": "Rechercher dans Podcast Index"
     # panel.c
     "Sets the clock, in UTC. Streams need it: a certificate is invalid at an unset clock.": "Règle l'horloge, en UTC. Les flux en ont besoin : un certificat n'est pas valide si l'horloge n'est pas réglée."
     # remote.html
@@ -583,7 +583,7 @@ fr:
     # panel.c
     "Setup could not start.": "La configuration n'a pas pu démarrer."
     # netform.c
-    "Show": ~
+    "Show": "Afficher"
     # sleeppage.c
     "Sleep": "Veille"
     # remote.html
@@ -625,9 +625,9 @@ fr:
     # ui.c
     "TREB": "AIGU"
     # netform.c
-    "Tap a network, then type its password.": ~
+    "Tap a network, then type its password.": "Touchez un réseau, puis tapez son mot de passe."
     # remote.html
-    "That episode is already on the drive.": ~
+    "That episode is already on the drive.": "Cet épisode est déjà sur le support."
     # remote.c
     "That folder could not be opened.": "Impossible d'ouvrir ce dossier."
     # portal.c, remote.c
@@ -635,11 +635,11 @@ fr:
     # portal.c, remote.c
     "That form was too large to be a network name and a password.": "Ce formulaire est trop gros pour un nom de réseau et un mot de passe."
     # remote.html
-    "That is not a feed address the player can look up.": ~
+    "That is not a feed address the player can look up.": "Ce n'est pas une adresse de flux que le lecteur peut consulter."
     # portal.c, remote.c
     "That is not a usable stream address. It has to start with http:// or https:// and be one unbroken address.": "Cette adresse de flux n'est pas utilisable. Elle doit commencer par http:// ou https:// et être d'un seul tenant."
     # remote.html
-    "That is not something the player can search for.": ~
+    "That is not something the player can search for.": "Le lecteur ne peut pas rechercher cela."
     # portal.c, remote.c
     "That name cannot be used. Names are up to 63 characters and cannot start with a #.": "Ce nom n'est pas utilisable. Un nom fait au plus 63 caractères et ne peut pas commencer par #."
     # portal.c, remote.c
@@ -647,7 +647,7 @@ fr:
     # portal.c
     "That network was not found. Check the name and try again.": "Ce réseau est introuvable. Vérifiez le nom et réessayez."
     # remote.html
-    "That podcast's folder name is too long for the drive.": ~
+    "That podcast's folder name is too long for the drive.": "Le nom de dossier de ce podcast est trop long pour le support."
     # recorder.c
     "The USB microphone did not start.": "Le micro USB n'a pas\ndémarré."
     # recorder.c
@@ -661,7 +661,7 @@ fr:
     # sleeppage.c
     "The device turns off. The side button turns it back on.": "L'appareil s'éteint. Le bouton latéral le rallume."
     # remote.html
-    "The download of %s stopped: %s": ~
+    "The download of %s stopped: %s": "Le téléchargement de %s s'est arrêté : %s"
     # portal.c
     "The list is full at %d stations. Remove one from %s on the card to add another.": "La liste est pleine à %d radios. Retirez-en une de %s sur la carte pour en ajouter une autre."
     # recorder.c
@@ -673,21 +673,21 @@ fr:
     # netform.c, remote.c
     "The password has a character a Wi-Fi password cannot have -- often a phone's smart punctuation. Retype it with that turned off.": "Le mot de passe contient un caractère interdit en Wi-Fi, souvent la ponctuation intelligente du téléphone. Ressaisissez-le après l'avoir désactivée."
     # remote.html
-    "The player could not add that podcast. Try again.": ~
+    "The player could not add that podcast. Try again.": "Le lecteur n'a pas pu ajouter ce podcast. Réessayez."
     # remote.html
-    "The player could not reach Podcast Index.": ~
+    "The player could not reach Podcast Index.": "Le lecteur n'a pas pu joindre Podcast Index."
     # remote.html
-    "The player could not read a podcast feed at that address.": ~
+    "The player could not read a podcast feed at that address.": "Le lecteur n'a pas pu lire de flux de podcast à cette adresse."
     # remote.html
-    "The player could not save that. Try again.": ~
+    "The player could not save that. Try again.": "Le lecteur n'a pas pu l'enregistrer. Réessayez."
     # netform.c, remote.c, remote.html
     "The player could not start that. Try again.": "Le lecteur n'a pas pu lancer cela. Réessayez."
     # remote.html
     "The player did not answer.": "Le lecteur n'a pas répondu."
     # remote.html
-    "The player did not understand that.": ~
+    "The player did not understand that.": "Le lecteur n'a pas compris."
     # remote.html
-    "The player is already asking about something else. Answer it on the player; this page will ask again.": ~
+    "The player is already asking about something else. Answer it on the player; this page will ask again.": "Le lecteur pose déjà une autre question. Répondez-y sur le lecteur ; cette page redemandera."
     # remote.html
     "The player is on %s, and you are on its cable.": "Le lecteur est sur %s, et vous êtes sur son câble."
     # remote.html
@@ -701,11 +701,11 @@ fr:
     # remote.html
     "The player tests the network and password before saving them. The password is only ever sent over this encrypted connection.": "Le lecteur essaie le réseau et le mot de passe avant de les enregistrer. Le mot de passe n'est envoyé que par cette connexion chiffrée."
     # remote.html
-    "The player's screen has asked for another list since. Ask again to see this one.": ~
+    "The player's screen has asked for another list since. Ask again to see this one.": "L'écran du lecteur a demandé une autre liste depuis. Redemandez pour voir celle-ci."
     # remote.html
-    "The player's screen has since asked for another podcast's episodes. Ask again, then download.": ~
+    "The player's screen has since asked for another podcast's episodes. Ask again, then download.": "L'écran du lecteur a demandé depuis les épisodes d'un autre podcast. Redemandez, puis téléchargez."
     # browser.c
-    "The remote is off. Turn on Remote control on the NET tab, and its address shows here.": ~
+    "The remote is off. Turn on Remote control on the NET tab, and its address shows here.": "La télécommande est coupée. Activez Télécommande dans l'onglet NET, et son adresse s'affichera ici."
     # portal.c, remote.c
     "The station could not be saved. The card may be full, absent, or write-protected, or the list may already be full.": "La radio n'a pas pu être enregistrée. La carte est peut-être pleine, absente ou protégée en écriture, ou la liste déjà pleine."
     # bench.c
@@ -721,13 +721,13 @@ fr:
     # panel.c
     "Then it shows the address to use.": "Puis il affiche l'adresse à utiliser."
     # panel.c
-    "Then open https://%s/ -- %d connected": ~
+    "Then open https://%s/ -- %d connected": "Puis ouvrez https://%s/ -- %d connectés"
     # remote.html
-    "There is no card or drive in the player to add it to.": ~
+    "There is no card or drive in the player to add it to.": "Il n'y a ni carte ni clé dans le lecteur où l'ajouter."
     # remote.html
-    "There is no card or drive in the player to download to.": ~
+    "There is no card or drive in the player to download to.": "Il n'y a ni carte ni clé dans le lecteur où télécharger."
     # remote.html
-    "There is no download to do that to.": ~
+    "There is no download to do that to.": "Il n'y a aucun téléchargement concerné."
     # remote.html
     "This browser has not been allowed on the player yet.": "Ce navigateur n'est pas encore autorisé sur le lecteur."
     # bench.c
@@ -739,7 +739,7 @@ fr:
     # panel.c
     "Track: back to matching when a new track starts. Repeat one is not a new track.": "Piste : revient à la normale au début d'une nouvelle piste. Répéter une n'est pas une nouvelle piste."
     # remote.html
-    "Try and save": ~
+    "Try and save": "Essayer et enregistrer"
     # netform.c, panel.c
     "Trying %.32s…": "Essai de %.32s…"
     # portal.c
@@ -749,7 +749,7 @@ fr:
     # player.c
     "Turning off to protect the battery. Charge it before use.": "Extinction pour protéger\nla batterie. Rechargez-la\navant usage."
     # netform.c
-    "Type the network's name, then its password.": ~
+    "Type the network's name, then its password.": "Tapez le nom du réseau, puis son mot de passe."
     # browser.c
     "UP": "MONTER"
     # browser.c
@@ -761,7 +761,7 @@ fr:
     # browser.c
     "USB port on - waiting for a drive": "Port USB actif - en attente d'une clé"
     # panel.c
-    "Up; waiting for its address.": ~
+    "Up; waiting for its address.": "Actif ; en attente de son adresse."
     # ui.c
     "VOX": "VOIX"
     # remote.html
@@ -783,7 +783,7 @@ fr:
     # netform.c, remote.c
     "Wi-Fi is off on the player.": "Le Wi-Fi du lecteur est coupé."
     # remote.html
-    "Working. The key and secret are saved on the player.": ~
+    "Working. The key and secret are saved on the player.": "Ça fonctionne. La clé et le secret sont enregistrés sur le lecteur."
     # remote.html
     "You are reaching the player over Wi-Fi. Joining a different network drops this page; the player's NET tab shows which network it ended up on, and if the join fails it goes back to its saved networks within a minute.": "Vous joignez le lecteur par le Wi-Fi. Rejoindre un autre réseau coupe cette page ; l'onglet NET du lecteur indique sur quel réseau il a fini, et si la connexion échoue, il revient à ses réseaux enregistrés en moins d'une minute."
     # panel.c
@@ -791,9 +791,9 @@ fr:
     # browser.c
     "all start with  %s": "tous commencent par  %s"
     # remote.html
-    "an episode": ~
+    "an episode": "un épisode"
     # browser.c
-    "another episode is downloading": ~
+    "another episode is downloading": "un autre épisode se télécharge"
     # panel.c
     "app": "app"
     # panel.c
@@ -807,15 +807,15 @@ fr:
     # panel.c
     "connected": "connecté"
     # browser.c
-    "downloaded - tap it again to play": ~
+    "downloaded - tap it again to play": "téléchargé - touchez-le à nouveau pour lire"
     # browser.c
-    "downloading - %s": ~
+    "downloading - %s": "téléchargement - %s"
     # browser.c
-    "downloading - %s of %s": ~
+    "downloading - %s of %s": "téléchargement - %s sur %s"
     # panel.c
     "drive": "clé"
     # browser.c
-    "episodes - Podcast Index did not answer; UP, then try again": ~
+    "episodes - Podcast Index did not answer; UP, then try again": "épisodes - Podcast Index n'a pas répondu ; MONTER, puis réessayez"
     # panel.c
     "failed; the log says why": "échec ; le journal dit pourquoi"
     # player.c
@@ -855,11 +855,11 @@ fr:
     # browser.c, panel.c
     "no card in the slot": "pas de carte dans le lecteur"
     # browser.c
-    "no card or USB drive to download to": ~
+    "no card or USB drive to download to": "ni carte ni clé USB où télécharger"
     # player.c
     "no cover art": "pas de pochette"
     # browser.c
-    "no episodes listed": ~
+    "no episodes listed": "aucun épisode listé"
     # player.c
     "no network - check Wi-Fi or the cable, then tap again": "pas de réseau - vérifiez Wi-Fi/câble, retouchez"
     # player.c
@@ -873,7 +873,7 @@ fr:
     # player.c
     "nothing starred yet - tap a star to keep one": "aucun favori - touchez une étoile"
     # browser.c
-    "nothing trending in %s": ~
+    "nothing trending in %s": "rien en tendance dans %s"
     # panel.c, sleeppage.c, ui.c
     "off": "non"
     # panel.c
@@ -885,33 +885,33 @@ fr:
     # portal.c, remote.html
     "only if not in the list": "seulement s'il n'est pas dans la liste"
     # netform.c
-    "open": ~
+    "open": "ouvert"
     # portal.c, remote.html
     "optional": "facultatif"
     # browser.c
-    "paused - %s": ~
+    "paused - %s": "en pause - %s"
     # browser.c
-    "paused - %s of %s": ~
+    "paused - %s of %s": "en pause - %s sur %s"
     # player.c
     "playback stopped": "lecture arrêtée"
     # player.c
     "plug in to keep playing": "branchez pour continuer"
     # browser.c
-    "podcasts - Podcast Index did not answer; tap PODCAST to try again": ~
+    "podcasts - Podcast Index did not answer; tap PODCAST to try again": "podcasts - Podcast Index n'a pas répondu ; touchez PODCAST pour réessayer"
     # browser.c
-    "podcasts - Podcast Index key saved": ~
+    "podcasts - Podcast Index key saved": "podcasts - clé Podcast Index enregistrée"
     # browser.c
-    "podcasts - asking Podcast Index for %s": ~
+    "podcasts - asking Podcast Index for %s": "podcasts - demande de %s à Podcast Index"
     # browser.c
-    "podcasts - asking Podcast Index for its categories": ~
+    "podcasts - asking Podcast Index for its categories": "podcasts - demande des catégories à Podcast Index"
     # browser.c
-    "podcasts - asking Podcast Index for the episodes": ~
+    "podcasts - asking Podcast Index for the episodes": "podcasts - demande des épisodes à Podcast Index"
     # browser.c
-    "podcasts - checking the Podcast Index key": ~
+    "podcasts - checking the Podcast Index key": "podcasts - vérification de la clé Podcast Index"
     # browser.c
-    "podcasts - waiting for a network": ~
+    "podcasts - waiting for a network": "podcasts - en attente d'un réseau"
     # browser.c
-    "podcasts need a Podcast Index key": ~
+    "podcasts need a Podcast Index key": "les podcasts exigent une clé Podcast Index"
     # panel.c
     "port": "port"
     # panel.c
@@ -923,13 +923,13 @@ fr:
     # panel.c
     "route": "sortie"
     # remote.html
-    "saved on the player": ~
+    "saved on the player": "enregistré sur le lecteur"
     # panel.c
     "sector": "secteur"
     # player.c
     "slide or tap to cancel": "glissez/touchez : annuler"
     # netform.c
-    "space": ~
+    "space": "espace"
     # panel.c
     "speaker": "haut-parleur"
     # panel.c
@@ -945,7 +945,7 @@ fr:
     # remote.html
     "stop it on the player, or tap here": "arrêtez-le sur le lecteur, ou touchez ici"
     # browser.c
-    "stopped at %s - tap it to go on": ~
+    "stopped at %s - tap it to go on": "arrêté à %s - touchez-le pour reprendre"
     # panel.c
     "stopped: the volume went away": "arrêté : le volume a disparu"
     # player.c
@@ -957,7 +957,7 @@ fr:
     # player.c
     "the directory has nothing there": "l'annuaire n'a rien ici"
     # browser.c
-    "the download did not start": ~
+    "the download did not start": "le téléchargement n'a pas démarré"
     # panel.c
     "the setup network": "le réseau de configuration"
     # panel.c
@@ -967,7 +967,7 @@ fr:
     # player.c
     "then http://%s/": "puis http://%s/"
     # browser.c
-    "this episode's download": ~
+    "this episode's download": "le téléchargement de cet épisode"
     # panel.c
     "this player": "ce lecteur"
     # panel.c
@@ -994,17 +994,17 @@ fr:
       one: "%d app connectée."
       other: "%d apps connectées."
     "%d episodes, newest first":
-      one: ~
-      other: ~
+      one: "%d épisode, le plus récent d'abord"
+      other: "%d épisodes, les plus récents d'abord"
     "%d hidden networks nearby. A hidden network's name has to be typed.":
       one: "%d réseau masqué à proximité. Le nom d'un réseau masqué doit être saisi."
       other: "%d réseaux masqués à proximité. Le nom d'un réseau masqué doit être saisi."
     "%d podcast categories":
-      one: ~
-      other: ~
+      one: "%d catégorie de podcasts"
+      other: "%d catégories de podcasts"
     "%d podcasts in %s":
-      one: ~
-      other: ~
+      one: "%d podcast dans %s"
+      other: "%d podcasts dans %s"
     "%d stations from %s":
       one: "%d radio de %s"
       other: "%d radios de %s"

@@ -15,15 +15,15 @@ ja:
     # panel.c, remote.html
     "%d s": "%d 秒"
     # browser.c
-    "%s - Podcast Index did not answer; UP, then try again": ~
+    "%s - Podcast Index did not answer; UP, then try again": "%s - Podcast Index が応答なし。上へ で戻って再試行"
     # netform.c, remote.c
     "%s did not answer.": "%s から応答がありません。"
     # remote.html
     "%s left": "残り %s"
     # remote.html
-    "%s of %s": ~
+    "%s of %s": "%s / %s"
     # browser.c
-    "%s on Podcast Index": ~
+    "%s on Podcast Index": "Podcast Index の %s"
     # netform.c, remote.c
     "%s refused the password.": "%s がパスワードを拒否しました。"
     # netform.c, remote.c
@@ -59,7 +59,7 @@ ja:
     # netform.c, portal.c, remote.c
     "A Wi-Fi password is 8 to 63 characters, or 64 hex digits.": "Wi-Fiのパスワードは8～63文字、または16進数64桁です。"
     # remote.html
-    "A key and a secret are letters, digits and punctuation, with no spaces.": ~
+    "A key and a secret are letters, digits and punctuation, with no spaces.": "キーとシークレットは英字・数字・記号のみで、空白は含みません。"
     # netform.c, portal.c, remote.c
     "A network name is 1 to 32 characters.": "ネットワーク名は1～32文字です。"
     # fonts.c
@@ -69,15 +69,15 @@ ja:
     # sleeppage.c
     "A tap anywhere brings it back, and does not press anything.": "どこかをタップすると戻る。ボタンは押されない。"
     # remote.html
-    "A working key is already saved.": ~
+    "A working key is already saved.": "有効なキーは保存済みです。"
     # panel.c
-    "ADD": ~
+    "ADD": "追加"
     # browser.c
     "ALL": "全曲"
     # remote.html
-    "API key": ~
+    "API key": "API キー"
     # remote.html
-    "API secret": ~
+    "API secret": "API シークレット"
     # panel.c
     "AUTO": "自動"
     # panel.c
@@ -89,7 +89,7 @@ ja:
     # radiobrowser.h
     "Add a station by phone…": "スマホで局を追加…"
     # remote.html
-    "Add by feed address": ~
+    "Add by feed address": "フィードのアドレスで追加"
     # portal.c, remote.html
     "Add station": "局を追加"
     # remote.html
@@ -109,7 +109,7 @@ ja:
     # ui.c
     "Allow this browser?": "このブラウザを許可しますか？"
     # ui.c
-    "Allow this phone on the hotspot?": ~
+    "Allow this phone on the hotspot?": "このスマホをホットスポットに許可しますか？"
     # panel.c
     "Allowed devices": "許可済み機器"
     # remote.html
@@ -119,13 +119,13 @@ ja:
     # recorder.c
     "Already recording.": "録音中です。"
     # remote.html
-    "Another download is running. Pause or cancel it first.": ~
+    "Another download is running. Pause or cancel it first.": "別のダウンロードが進行中です。先に一時停止かキャンセルをしてください。"
     # remote.html
-    "Ask again": ~
+    "Ask again": "もう一度問い合わせ"
     # remote.html
     "Ask the player": "プレーヤーに尋ねる"
     # remote.html
-    "Asking Podcast Index…": ~
+    "Asking Podcast Index…": "Podcast Index に問い合わせ中…"
     # panel.c
     "Auto: USB, jack, mono. Off: no record.": "自動：USB、端子、モノラル。オフ：録音しない。"
     # ui.c
@@ -139,7 +139,7 @@ ja:
     # panel.c
     "BUSY": "作業中"
     # netform.c, remote.html
-    "Back": ~
+    "Back": "戻る"
     # portal.c
     "Back to the form": "フォームに戻る"
     # player.c
@@ -165,15 +165,15 @@ ja:
     # netform.c, ui.c
     "Cancel": "キャンセル"
     # remote.html
-    "Cancel and delete": ~
+    "Cancel and delete": "キャンセルして削除"
     # browser.c
-    "Cancel the download and delete it": ~
+    "Cancel the download and delete it": "ダウンロードを中止して削除"
     # player.c
     "Cannot record": "録音できない"
     # panel.c
     "Cert %.29s…": "証明書 %.29s…"
     # panel.c
-    "Choose one and type its password here.": ~
+    "Choose one and type its password here.": "1つ選び、ここでパスワードを入力。"
     # portal.c
     "Choose the network this player should use, and enter its password. It is tried before it is saved.": "この機器が使うネットワークを選び、パスワードを入力してください。保存する前に接続を試します。"
     # remote.html
@@ -201,7 +201,7 @@ ja:
     # remote.c
     "Could not scan. Is Wi-Fi on, on the player?": "スキャンできません。プレーヤーのWi-Fiはオンですか？"
     # netform.c
-    "Could not scan. Is Wi-Fi on?": ~
+    "Could not scan. Is Wi-Fi on?": "スキャンできません。Wi-Fi はオン？"
     # recorder.c
     "Could not start the file.": "ファイルを開始できない。"
     # bench.c
@@ -229,19 +229,19 @@ ja:
     # sleeppage.c
     "Dim screen": "画面を暗く"
     # netform.c
-    "Done": ~
+    "Done": "完了"
     # ui.c, remote.html
     "Download": "ダウンロード"
     # ui.c
     "Download fonts?": "フォントを取得しますか？"
     # remote.html
-    "Download to": ~
+    "Download to": "保存先"
     # browser.c
-    "Download to %s": ~
+    "Download to %s": "%s にダウンロード"
     # remote.html
-    "Downloaded %s.": ~
+    "Downloaded %s.": "%s をダウンロードしました。"
     # remote.html
-    "Downloading %s: %s": ~
+    "Downloading %s: %s": "%s をダウンロード中：%s"
     # browser.c
     "EAT": "消費"
     # browser.c
@@ -281,21 +281,21 @@ ja:
     # sleeppage.c
     "For backlight life and battery. This panel cannot burn in.": "バックライト寿命と電池のため。この画面は焼き付かない。"
     # remote.html
-    "Go on": ~
+    "Go on": "再開"
     # browser.c
-    "Go on with the download": ~
+    "Go on with the download": "ダウンロードを再開"
     # ui.c
     "HCUT": "HCUT"
     # panel.c
     "HEADSET": "ヘッドセット"
     # panel.c
-    "HOTSPOT": ~
+    "HOTSPOT": "ホットスポット"
     # panel.c
     "Headset, UAC: the jack, a USB mic.": "ヘッドセット、UAC：端子、USBマイク。"
     # netform.c
-    "Hide": ~
+    "Hide": "隠す"
     # panel.c
-    "Hotspot": ~
+    "Hotspot": "ホットスポット"
     # ui.c
     "IDLE": "待機"
     # ui.c
@@ -375,7 +375,7 @@ ja:
     # panel.c
     "No app connected.": "接続中のアプリなし。"
     # remote.html
-    "No internet: the player is on its own hotspot, or on no network. Podcast lists and downloads need a network with internet.": ~
+    "No internet: the player is on its own hotspot, or on no network. Podcast lists and downloads need a network with internet.": "インターネットなし：プレーヤーは自分のホットスポット上か、ネットワーク未接続です。ポッドキャストの一覧とダウンロードにはインターネットのあるネットワークが必要です。"
     # recorder.c
     "No memory for the recording task.": "録音タスクのメモリ不足。"
     # bench.c
@@ -383,7 +383,7 @@ ja:
     # fonts.c
     "No memory to start\nthe download.": "メモリ不足で\n開始できません。"
     # netform.c
-    "No networks heard. Scan again, or type a hidden one's name.": ~
+    "No networks heard. Scan again, or type a hidden one's name.": "ネットワークが見つかりません。再スキャンか、非公開ネットワーク名を入力。"
     # panel.c
     "No password: each address is allowed on the player.": "パスワードなし：アドレスごとにプレーヤーで許可する。"
     # panel.c
@@ -403,7 +403,7 @@ ja:
     # ui.c
     "Not now": "後で"
     # remote.html
-    "Nothing here.": ~
+    "Nothing here.": "何もありません。"
     # recorder.c
     "Nothing is plugged into the headset jack.": "ヘッドセット端子に\n何もつながっていない。"
     # remote.html
@@ -435,13 +435,13 @@ ja:
     # panel.c
     "Open %s": "%s を開く"
     # panel.c
-    "Open network: %.32s": ~
+    "Open network: %.32s": "オープン: %.32s"
     # netform.c, portal.c, remote.c
     "Open networks are not supported yet.": "パスワードなしのネットワークにはまだ対応していません。"
     # portal.c, remote.html
     "Or type a network name": "またはネットワーク名を入力"
     # netform.c
-    "Other network": ~
+    "Other network": "他のネットワーク"
     # portal.c, remote.html
     "Other or hidden network (type it below)": "その他・非公開のネットワーク（下に入力）"
     # panel.c
@@ -449,17 +449,17 @@ ja:
     # netform.c, portal.c, remote.html
     "Password": "パスワード"
     # remote.html
-    "Pause": ~
+    "Pause": "一時停止"
     # browser.c
-    "Pause the download": ~
+    "Pause the download": "ダウンロードを一時停止"
     # remote.html
-    "Paused %s: %s": ~
+    "Paused %s: %s": "%s を一時停止中：%s"
     # panel.c
-    "Phones allowed: %d -- new ones are asked here": ~
+    "Phones allowed: %d -- new ones are asked here": "許可済み: %d台 -- 新規はここで確認"
     # remote.html
     "Play": "再生"
     # browser.c
-    "Play it while it downloads": ~
+    "Play it while it downloads": "ダウンロードしながら再生"
     # remote.html
     "Play next": "次に再生"
     # remote.html
@@ -469,21 +469,21 @@ ja:
     # panel.c
     "Play, pause, skip, seek and volume from an MPD app such as MALP or mpc.": "MALPやmpcなどのMPDアプリから再生、一時停止、スキップ、シーク、音量。"
     # remote.html
-    "Podcast Index answered with something the player did not expect.": ~
+    "Podcast Index answered with something the player did not expect.": "Podcast Index から想定外の応答がありました。"
     # remote.html
-    "Podcast Index did not answer.": ~
+    "Podcast Index did not answer.": "Podcast Index が応答しませんでした。"
     # remote.html
-    "Podcast Index refused that key and secret.": ~
+    "Podcast Index refused that key and secret.": "Podcast Index がそのキーとシークレットを拒否しました。"
     # remote.html
-    "Podcast Index refused that key and secret. The player's clock has not been set from the network yet, and a wrong clock is refused the same way.": ~
+    "Podcast Index refused that key and secret. The player's clock has not been set from the network yet, and a wrong clock is refused the same way.": "Podcast Index がそのキーとシークレットを拒否しました。プレーヤーの時計はまだネットワークで合わせられておらず、時計が狂っていても同じように拒否されます。"
     # remote.html
-    "Podcast directory search needs your own free API key and secret from %s, which asks for an email address to register. The player tries them before saving them, and once they work this form is locked.": ~
+    "Podcast directory search needs your own free API key and secret from %s, which asks for an email address to register. The player tries them before saving them, and once they work this form is locked.": "ポッドキャスト検索には、%s で取得する自分用の無料 API キーとシークレットが必要です（登録にメールアドレスが必要）。プレーヤーは保存前に試し、使えるとこのフォームはロックされます。"
     # remote.html
-    "Podcast lists need a working Podcast Index key, above.": ~
+    "Podcast lists need a working Podcast Index key, above.": "ポッドキャスト一覧には、上の有効な Podcast Index キーが必要です。"
     # remote.html
-    "Podcasts": ~
+    "Podcasts": "ポッドキャスト"
     # browser.c
-    "Podcasts are found through Podcast Index, which needs your own free API key and secret from api.podcastindex.org. Enter them on the remote's page, under Podcast Index:": ~
+    "Podcasts are found through Podcast Index, which needs your own free API key and secret from api.podcastindex.org. Enter them on the remote's page, under Podcast Index:": "ポッドキャストは Podcast Index で探します。api.podcastindex.org で取得する自分用の無料 API キーとシークレットが必要です。リモコンのページの Podcast Index 欄に入力："
     # sleeppage.c, ui.c
     "Power off": "電源オフ"
     # ui.c
@@ -543,7 +543,7 @@ ja:
     # ui.c
     "ReplayGain is listening…": "ReplayGain 測定中…"
     # remote.html
-    "Results for %s": ~
+    "Results for %s": "%s の検索結果"
     # sleeppage.c
     "Rotation": "回転"
     # ui.c
@@ -563,7 +563,7 @@ ja:
     # remote.html
     "Scan": "スキャン"
     # netform.c
-    "Scan again": ~
+    "Scan again": "再スキャン"
     # netform.c, remote.c
     "Scanning…": "スキャン中…"
     # sleeppage.c
@@ -571,9 +571,9 @@ ja:
     # sleeppage.c
     "Screen off": "画面オフ"
     # remote.html
-    "Search": ~
+    "Search": "検索"
     # remote.html
-    "Search Podcast Index": ~
+    "Search Podcast Index": "Podcast Index を検索"
     # panel.c
     "Sets the clock, in UTC. Streams need it: a certificate is invalid at an unset clock.": "時計をUTCで合わせる。配信に必要：時計が未設定だと証明書が無効になる。"
     # remote.html
@@ -583,7 +583,7 @@ ja:
     # panel.c
     "Setup could not start.": "設定を開始できなかった。"
     # netform.c
-    "Show": ~
+    "Show": "表示"
     # sleeppage.c
     "Sleep": "スリープ"
     # remote.html
@@ -625,9 +625,9 @@ ja:
     # ui.c
     "TREB": "高音"
     # netform.c
-    "Tap a network, then type its password.": ~
+    "Tap a network, then type its password.": "ネットワークをタップし、パスワードを入力。"
     # remote.html
-    "That episode is already on the drive.": ~
+    "That episode is already on the drive.": "そのエピソードは保存済みです。"
     # remote.c
     "That folder could not be opened.": "そのフォルダを開けませんでした。"
     # portal.c, remote.c
@@ -635,11 +635,11 @@ ja:
     # portal.c, remote.c
     "That form was too large to be a network name and a password.": "ネットワーク名とパスワードにしては大きすぎるフォームです。"
     # remote.html
-    "That is not a feed address the player can look up.": ~
+    "That is not a feed address the player can look up.": "プレーヤーが調べられるフィードのアドレスではありません。"
     # portal.c, remote.c
     "That is not a usable stream address. It has to start with http:// or https:// and be one unbroken address.": "使えるストリームのアドレスではありません。http:// か https:// で始まる、途切れのない1つのアドレスにしてください。"
     # remote.html
-    "That is not something the player can search for.": ~
+    "That is not something the player can search for.": "プレーヤーではそれを検索できません。"
     # portal.c, remote.c
     "That name cannot be used. Names are up to 63 characters and cannot start with a #.": "その名前は使えません。名前は63文字までで、# で始めることはできません。"
     # portal.c, remote.c
@@ -647,7 +647,7 @@ ja:
     # portal.c
     "That network was not found. Check the name and try again.": "そのネットワークが見つかりません。名前を確認してもう一度お試しください。"
     # remote.html
-    "That podcast's folder name is too long for the drive.": ~
+    "That podcast's folder name is too long for the drive.": "そのポッドキャストのフォルダ名は長すぎて保存できません。"
     # recorder.c
     "The USB microphone did not start.": "USBマイクが\n起動しなかった。"
     # recorder.c
@@ -661,7 +661,7 @@ ja:
     # sleeppage.c
     "The device turns off. The side button turns it back on.": "本体の電源が切れる。側面のボタンで入る。"
     # remote.html
-    "The download of %s stopped: %s": ~
+    "The download of %s stopped: %s": "%s のダウンロードが止まりました：%s"
     # portal.c
     "The list is full at %d stations. Remove one from %s on the card to add another.": "リストは %d 局でいっぱいです。追加するには、カードの %s から1つ削除してください。"
     # recorder.c
@@ -673,21 +673,21 @@ ja:
     # netform.c, remote.c
     "The password has a character a Wi-Fi password cannot have -- often a phone's smart punctuation. Retype it with that turned off.": "パスワードにWi-Fiのパスワードに使えない文字があります。多くはスマホのスマート句読点です。オフにして入力し直してください。"
     # remote.html
-    "The player could not add that podcast. Try again.": ~
+    "The player could not add that podcast. Try again.": "そのポッドキャストを追加できませんでした。もう一度お試しください。"
     # remote.html
-    "The player could not reach Podcast Index.": ~
+    "The player could not reach Podcast Index.": "Podcast Index に接続できませんでした。"
     # remote.html
-    "The player could not read a podcast feed at that address.": ~
+    "The player could not read a podcast feed at that address.": "そのアドレスからポッドキャストのフィードを読めませんでした。"
     # remote.html
-    "The player could not save that. Try again.": ~
+    "The player could not save that. Try again.": "保存できませんでした。もう一度お試しください。"
     # netform.c, remote.c, remote.html
     "The player could not start that. Try again.": "プレーヤーで開始できませんでした。もう一度お試しください。"
     # remote.html
     "The player did not answer.": "プレーヤーから応答がありません。"
     # remote.html
-    "The player did not understand that.": ~
+    "The player did not understand that.": "プレーヤーが理解できませんでした。"
     # remote.html
-    "The player is already asking about something else. Answer it on the player; this page will ask again.": ~
+    "The player is already asking about something else. Answer it on the player; this page will ask again.": "プレーヤーは別の確認中です。プレーヤーで答えてください。このページは後で再確認します。"
     # remote.html
     "The player is on %s, and you are on its cable.": "プレーヤーは %s に接続中で、あなたはそのケーブル経由です。"
     # remote.html
@@ -701,11 +701,11 @@ ja:
     # remote.html
     "The player tests the network and password before saving them. The password is only ever sent over this encrypted connection.": "プレーヤーは保存する前にネットワークとパスワードを試します。パスワードはこの暗号化された接続でのみ送られます。"
     # remote.html
-    "The player's screen has asked for another list since. Ask again to see this one.": ~
+    "The player's screen has asked for another list since. Ask again to see this one.": "その後プレーヤーの画面が別の一覧を要求しました。これを見るにはもう一度問い合わせてください。"
     # remote.html
-    "The player's screen has since asked for another podcast's episodes. Ask again, then download.": ~
+    "The player's screen has since asked for another podcast's episodes. Ask again, then download.": "その後プレーヤーの画面が別のポッドキャストのエピソードを要求しました。もう一度問い合わせてからダウンロードしてください。"
     # browser.c
-    "The remote is off. Turn on Remote control on the NET tab, and its address shows here.": ~
+    "The remote is off. Turn on Remote control on the NET tab, and its address shows here.": "リモコンはオフです。NET タブでリモコンをオンにすると、ここにアドレスが出ます。"
     # portal.c, remote.c
     "The station could not be saved. The card may be full, absent, or write-protected, or the list may already be full.": "局を保存できませんでした。カードがいっぱい、未挿入、書き込み禁止か、リストがすでにいっぱいの可能性があります。"
     # bench.c
@@ -721,13 +721,13 @@ ja:
     # panel.c
     "Then it shows the address to use.": "その後、使うアドレスが出る。"
     # panel.c
-    "Then open https://%s/ -- %d connected": ~
+    "Then open https://%s/ -- %d connected": "https://%s/ を開く -- %d台接続"
     # remote.html
-    "There is no card or drive in the player to add it to.": ~
+    "There is no card or drive in the player to add it to.": "追加先のカードやドライブがプレーヤーにありません。"
     # remote.html
-    "There is no card or drive in the player to download to.": ~
+    "There is no card or drive in the player to download to.": "保存先のカードやドライブがプレーヤーにありません。"
     # remote.html
-    "There is no download to do that to.": ~
+    "There is no download to do that to.": "対象のダウンロードがありません。"
     # remote.html
     "This browser has not been allowed on the player yet.": "このブラウザはまだプレーヤーで許可されていません。"
     # bench.c
@@ -739,7 +739,7 @@ ja:
     # panel.c
     "Track: back to matching when a new track starts. Repeat one is not a new track.": "曲ごと：新しい曲が始まると元に戻ります。1曲リピートは新しい曲ではありません。"
     # remote.html
-    "Try and save": ~
+    "Try and save": "試して保存"
     # netform.c, panel.c
     "Trying %.32s…": "%.32s を試行中…"
     # portal.c
@@ -749,7 +749,7 @@ ja:
     # player.c
     "Turning off to protect the battery. Charge it before use.": "電池を守るため電源を切る。\n使う前に充電を。"
     # netform.c
-    "Type the network's name, then its password.": ~
+    "Type the network's name, then its password.": "ネットワーク名、次にパスワードを入力。"
     # browser.c
     "UP": "上へ"
     # browser.c
@@ -761,7 +761,7 @@ ja:
     # browser.c
     "USB port on - waiting for a drive": "USBポートオン - ドライブ待ち"
     # panel.c
-    "Up; waiting for its address.": ~
+    "Up; waiting for its address.": "起動済み。アドレス待ち。"
     # ui.c
     "VOX": "声"
     # remote.html
@@ -783,7 +783,7 @@ ja:
     # netform.c, remote.c
     "Wi-Fi is off on the player.": "プレーヤーのWi-Fiがオフです。"
     # remote.html
-    "Working. The key and secret are saved on the player.": ~
+    "Working. The key and secret are saved on the player.": "使えます。キーとシークレットはプレーヤーに保存されました。"
     # remote.html
     "You are reaching the player over Wi-Fi. Joining a different network drops this page; the player's NET tab shows which network it ended up on, and if the join fails it goes back to its saved networks within a minute.": "あなたはWi-Fi経由でプレーヤーに接続しています。別のネットワークに接続するとこのページは切れます。プレーヤーのNETタブに接続先が表示され、接続に失敗した場合は1分以内に保存済みのネットワークに戻ります。"
     # panel.c
@@ -791,9 +791,9 @@ ja:
     # browser.c
     "all start with  %s": "すべて %s で始まる"
     # remote.html
-    "an episode": ~
+    "an episode": "エピソード"
     # browser.c
-    "another episode is downloading": ~
+    "another episode is downloading": "別のエピソードをダウンロード中"
     # panel.c
     "app": "アプリ"
     # panel.c
@@ -807,15 +807,15 @@ ja:
     # panel.c
     "connected": "接続済み"
     # browser.c
-    "downloaded - tap it again to play": ~
+    "downloaded - tap it again to play": "ダウンロード済み - もう一度タップで再生"
     # browser.c
-    "downloading - %s": ~
+    "downloading - %s": "ダウンロード中 - %s"
     # browser.c
-    "downloading - %s of %s": ~
+    "downloading - %s of %s": "ダウンロード中 - %s / %s"
     # panel.c
     "drive": "ドライブ"
     # browser.c
-    "episodes - Podcast Index did not answer; UP, then try again": ~
+    "episodes - Podcast Index did not answer; UP, then try again": "エピソード - Podcast Index が応答なし。上へ で戻って再試行"
     # panel.c
     "failed; the log says why": "失敗。理由はログに"
     # player.c
@@ -855,11 +855,11 @@ ja:
     # browser.c, panel.c
     "no card in the slot": "スロットにカードなし"
     # browser.c
-    "no card or USB drive to download to": ~
+    "no card or USB drive to download to": "保存先のカードやUSBドライブがない"
     # player.c
     "no cover art": "カバーなし"
     # browser.c
-    "no episodes listed": ~
+    "no episodes listed": "エピソードなし"
     # player.c
     "no network - check Wi-Fi or the cable, then tap again": "ネットなし - Wi-Fiかケーブルを確認して再タップ"
     # player.c
@@ -873,7 +873,7 @@ ja:
     # player.c
     "nothing starred yet - tap a star to keep one": "まだお気に入りなし - 星をタップで保存"
     # browser.c
-    "nothing trending in %s": ~
+    "nothing trending in %s": "%s の人気はなし"
     # panel.c, sleeppage.c, ui.c
     "off": "オフ"
     # panel.c
@@ -885,33 +885,33 @@ ja:
     # portal.c, remote.html
     "only if not in the list": "リストにない場合のみ"
     # netform.c
-    "open": ~
+    "open": "オープン"
     # portal.c, remote.html
     "optional": "省略可"
     # browser.c
-    "paused - %s": ~
+    "paused - %s": "一時停止 - %s"
     # browser.c
-    "paused - %s of %s": ~
+    "paused - %s of %s": "一時停止 - %s / %s"
     # player.c
     "playback stopped": "再生停止"
     # player.c
     "plug in to keep playing": "給電して再生を続ける"
     # browser.c
-    "podcasts - Podcast Index did not answer; tap PODCAST to try again": ~
+    "podcasts - Podcast Index did not answer; tap PODCAST to try again": "ポッドキャスト - Podcast Index が応答なし。PODCAST をタップで再試行"
     # browser.c
-    "podcasts - Podcast Index key saved": ~
+    "podcasts - Podcast Index key saved": "ポッドキャスト - Podcast Index キーを保存しました"
     # browser.c
-    "podcasts - asking Podcast Index for %s": ~
+    "podcasts - asking Podcast Index for %s": "ポッドキャスト - Podcast Index に %s を問い合わせ中"
     # browser.c
-    "podcasts - asking Podcast Index for its categories": ~
+    "podcasts - asking Podcast Index for its categories": "ポッドキャスト - Podcast Index にカテゴリを問い合わせ中"
     # browser.c
-    "podcasts - asking Podcast Index for the episodes": ~
+    "podcasts - asking Podcast Index for the episodes": "ポッドキャスト - Podcast Index にエピソードを問い合わせ中"
     # browser.c
-    "podcasts - checking the Podcast Index key": ~
+    "podcasts - checking the Podcast Index key": "ポッドキャスト - Podcast Index キーを確認中"
     # browser.c
-    "podcasts - waiting for a network": ~
+    "podcasts - waiting for a network": "ポッドキャスト - ネットワーク待ち"
     # browser.c
-    "podcasts need a Podcast Index key": ~
+    "podcasts need a Podcast Index key": "ポッドキャストには Podcast Index キーが必要"
     # panel.c
     "port": "ポート"
     # panel.c
@@ -923,13 +923,13 @@ ja:
     # panel.c
     "route": "出力"
     # remote.html
-    "saved on the player": ~
+    "saved on the player": "プレーヤーに保存済み"
     # panel.c
     "sector": "セクタ"
     # player.c
     "slide or tap to cancel": "スライドかタップで中止"
     # netform.c
-    "space": ~
+    "space": "スペース"
     # panel.c
     "speaker": "スピーカー"
     # panel.c
@@ -945,7 +945,7 @@ ja:
     # remote.html
     "stop it on the player, or tap here": "プレーヤーで止めるか、ここをタップ"
     # browser.c
-    "stopped at %s - tap it to go on": ~
+    "stopped at %s - tap it to go on": "%s で停止 - タップで再開"
     # panel.c
     "stopped: the volume went away": "停止：ボリュームが外れた"
     # player.c
@@ -957,7 +957,7 @@ ja:
     # player.c
     "the directory has nothing there": "ディレクトリに何もない"
     # browser.c
-    "the download did not start": ~
+    "the download did not start": "ダウンロードが始まらなかった"
     # panel.c
     "the setup network": "設定用ネットワーク"
     # panel.c
@@ -967,7 +967,7 @@ ja:
     # player.c
     "then http://%s/": "次に http://%s/"
     # browser.c
-    "this episode's download": ~
+    "this episode's download": "このエピソードのダウンロード"
     # panel.c
     "this player": "この機器"
     # panel.c
@@ -992,13 +992,13 @@ ja:
     "%d apps connected.":
       other: "%d 個のアプリが接続中。"
     "%d episodes, newest first":
-      other: ~
+      other: "%d 件のエピソード、新しい順"
     "%d hidden networks nearby. A hidden network's name has to be typed.":
       other: "近くに非公開のネットワークが %d 件あります。非公開のネットワーク名は入力が必要です。"
     "%d podcast categories":
-      other: ~
+      other: "%d 件のポッドキャストカテゴリ"
     "%d podcasts in %s":
-      other: ~
+      other: "%d 件のポッドキャスト（%s）"
     "%d stations from %s":
       other: "%d 局、%s から"
     "%d tracks":

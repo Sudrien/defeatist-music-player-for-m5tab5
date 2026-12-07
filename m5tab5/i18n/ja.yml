@@ -62,8 +62,6 @@ ja:
     "A key and a secret are letters, digits and punctuation, with no spaces.": ~
     # netform.c, portal.c, remote.c
     "A network name is 1 to 32 characters.": "ネットワーク名は1～32文字です。"
-    # not in the source any more
-    "A phone supplies the password.": "パスワードはスマホから。"
     # fonts.c
     "A podcast is\ndownloading; asked\nagain after it.": "ポッドキャストを\nダウンロード中。\n終了後に再確認。"
     # panel.c
@@ -352,8 +350,6 @@ ja:
     "Move down": "下へ移動"
     # remote.html
     "Move up": "上へ移動"
-    # not in the source any more
-    "NEW": ~
     # ui.c
     "NO BATT": "電池なし"
     # portal.c, remote.html
@@ -368,16 +364,12 @@ ja:
     "Network setup is running on the player; use that page.": "プレーヤーでネットワーク設定中です。そちらのページを使ってください。"
     # panel.c
     "Network time": "ネット時刻"
-    # not in the source any more
-    "Network: %.32s": ~
     # powerdown.h, screendim.h
     "Never": "しない"
     # remote.html
     "Next": "次へ"
     # recorder.c
     "No USB microphone is plugged in.": "USBマイクが\nつながっていない。"
-    # not in the source any more
-    "No Wi-Fi in this build yet: a cable connects, the radio does not.": ~
     # portal.c
     "No answer from that network. Try again.": "そのネットワークから応答がありません。もう一度お試しください。"
     # panel.c
@@ -456,8 +448,6 @@ ja:
     "Over Wi-Fi or a USB Ethernet cable.": "Wi-Fi でも USB イーサネットのケーブルでも。"
     # netform.c, portal.c, remote.html
     "Password": "パスワード"
-    # not in the source any more
-    "Password: %s": ~
     # remote.html
     "Pause": ~
     # browser.c
@@ -478,14 +468,10 @@ ja:
     "Play, pause, skip, seek and volume from a browser on the same network.": "同じネットワークのブラウザから再生、一時停止、スキップ、シーク、音量。"
     # panel.c
     "Play, pause, skip, seek and volume from an MPD app such as MALP or mpc.": "MALPやmpcなどのMPDアプリから再生、一時停止、スキップ、シーク、音量。"
-    # not in the source any more
-    "Playback pauses while setup runs.": "設定中は再生を一時停止。"
     # remote.html
     "Podcast Index answered with something the player did not expect.": ~
     # remote.html
     "Podcast Index did not answer.": ~
-    # not in the source any more
-    "Podcast Index does not know that feed address.": ~
     # remote.html
     "Podcast Index refused that key and secret.": ~
     # remote.html
@@ -564,8 +550,6 @@ ja:
     "SLEEP": "睡眠"
     # ui.c
     "SLEEP %dM": "睡眠%d分"
-    # not in the source any more
-    "START": "開始"
     # panel.c
     "STEREO": "ステレオ"
     # panel.c
@@ -704,8 +688,6 @@ ja:
     "The player did not understand that.": ~
     # remote.html
     "The player is already asking about something else. Answer it on the player; this page will ask again.": ~
-    # not in the source any more
-    "The player is asking about another browser. Try again in a moment.": "プレーヤーは別のブラウザについて確認中です。少し待ってからもう一度お試しください。"
     # remote.html
     "The player is on %s, and you are on its cable.": "プレーヤーは %s に接続中で、あなたはそのケーブル経由です。"
     # remote.html
@@ -796,8 +778,6 @@ ja:
     "Waiting for a network.": "ネットワークを待っています。"
     # player.c
     "Waiting for network": "ネット待ち"
-    # not in the source any more
-    "Web radio, MPD, the remote and podcast downloads work on the cable.": ~
     # player.c
     "Web setup is open": "Web設定が開いている"
     # netform.c, remote.c

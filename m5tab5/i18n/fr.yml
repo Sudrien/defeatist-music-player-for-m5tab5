@@ -62,8 +62,6 @@ fr:
     "A key and a secret are letters, digits and punctuation, with no spaces.": ~
     # netform.c, portal.c, remote.c
     "A network name is 1 to 32 characters.": "Un nom de réseau fait de 1 à 32 caractères."
-    # not in the source any more
-    "A phone supplies the password.": "Un téléphone fournit le mot de passe."
     # fonts.c
     "A podcast is\ndownloading; asked\nagain after it.": "Un podcast se\ntélécharge ; redemandé\nensuite."
     # panel.c
@@ -352,8 +350,6 @@ fr:
     "Move down": "Descendre"
     # remote.html
     "Move up": "Monter"
-    # not in the source any more
-    "NEW": ~
     # ui.c
     "NO BATT": "SANS BATT"
     # portal.c, remote.html
@@ -368,16 +364,12 @@ fr:
     "Network setup is running on the player; use that page.": "La configuration réseau est en cours sur le lecteur ; utilisez cette page-là."
     # panel.c
     "Network time": "Heure réseau"
-    # not in the source any more
-    "Network: %.32s": ~
     # powerdown.h, screendim.h
     "Never": "Jamais"
     # remote.html
     "Next": "Suivant"
     # recorder.c
     "No USB microphone is plugged in.": "Aucun micro USB\nn'est branché."
-    # not in the source any more
-    "No Wi-Fi in this build yet: a cable connects, the radio does not.": ~
     # portal.c
     "No answer from that network. Try again.": "Ce réseau ne répond pas. Réessayez."
     # panel.c
@@ -456,8 +448,6 @@ fr:
     "Over Wi-Fi or a USB Ethernet cable.": "Par Wi-Fi ou par un câble Ethernet USB."
     # netform.c, portal.c, remote.html
     "Password": "Mot de passe"
-    # not in the source any more
-    "Password: %s": ~
     # remote.html
     "Pause": ~
     # browser.c
@@ -478,14 +468,10 @@ fr:
     "Play, pause, skip, seek and volume from a browser on the same network.": "Lecture, pause, saut, avance et volume depuis un navigateur du même réseau."
     # panel.c
     "Play, pause, skip, seek and volume from an MPD app such as MALP or mpc.": "Lecture, pause, saut, avance et volume depuis une app MPD comme MALP ou mpc."
-    # not in the source any more
-    "Playback pauses while setup runs.": "La lecture se met en pause pendant la configuration."
     # remote.html
     "Podcast Index answered with something the player did not expect.": ~
     # remote.html
     "Podcast Index did not answer.": ~
-    # not in the source any more
-    "Podcast Index does not know that feed address.": ~
     # remote.html
     "Podcast Index refused that key and secret.": ~
     # remote.html
@@ -564,8 +550,6 @@ fr:
     "SLEEP": "VEILLE"
     # ui.c
     "SLEEP %dM": "VEILLE %dM"
-    # not in the source any more
-    "START": "OUVRIR"
     # panel.c
     "STEREO": "STÉRÉO"
     # panel.c
@@ -704,8 +688,6 @@ fr:
     "The player did not understand that.": ~
     # remote.html
     "The player is already asking about something else. Answer it on the player; this page will ask again.": ~
-    # not in the source any more
-    "The player is asking about another browser. Try again in a moment.": "Le lecteur traite la demande d'un autre navigateur. Réessayez dans un instant."
     # remote.html
     "The player is on %s, and you are on its cable.": "Le lecteur est sur %s, et vous êtes sur son câble."
     # remote.html
@@ -796,8 +778,6 @@ fr:
     "Waiting for a network.": "En attente d'un réseau."
     # player.c
     "Waiting for network": "En attente du réseau"
-    # not in the source any more
-    "Web radio, MPD, the remote and podcast downloads work on the cable.": ~
     # player.c
     "Web setup is open": "Page web ouverte"
     # netform.c, remote.c

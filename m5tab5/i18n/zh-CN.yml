@@ -62,8 +62,6 @@ zh-CN:
     "A key and a secret are letters, digits and punctuation, with no spaces.": ~
     # netform.c, portal.c, remote.c
     "A network name is 1 to 32 characters.": "网络名称为 1 到 32 个字符。"
-    # not in the source any more
-    "A phone supplies the password.": "由手机输入密码。"
     # fonts.c
     "A podcast is\ndownloading; asked\nagain after it.": "播客正在下载，\n完成后再询问。"
     # panel.c
@@ -352,8 +350,6 @@ zh-CN:
     "Move down": "下移"
     # remote.html
     "Move up": "上移"
-    # not in the source any more
-    "NEW": ~
     # ui.c
     "NO BATT": "无电池"
     # portal.c, remote.html
@@ -368,16 +364,12 @@ zh-CN:
     "Network setup is running on the player; use that page.": "播放器正在进行网络设置，请使用那个页面。"
     # panel.c
     "Network time": "网络时间"
-    # not in the source any more
-    "Network: %.32s": ~
     # powerdown.h, screendim.h
     "Never": "从不"
     # remote.html
     "Next": "下一首"
     # recorder.c
     "No USB microphone is plugged in.": "未插入 USB 麦克风。"
-    # not in the source any more
-    "No Wi-Fi in this build yet: a cable connects, the radio does not.": ~
     # portal.c
     "No answer from that network. Try again.": "该网络没有响应。请重试。"
     # panel.c
@@ -456,8 +448,6 @@ zh-CN:
     "Over Wi-Fi or a USB Ethernet cable.": "通过 Wi-Fi 或 USB 以太网线均可。"
     # netform.c, portal.c, remote.html
     "Password": "密码"
-    # not in the source any more
-    "Password: %s": ~
     # remote.html
     "Pause": ~
     # browser.c
@@ -478,14 +468,10 @@ zh-CN:
     "Play, pause, skip, seek and volume from a browser on the same network.": "在同一网络的浏览器中播放、暂停、切歌、定位和调音量。"
     # panel.c
     "Play, pause, skip, seek and volume from an MPD app such as MALP or mpc.": "用 MALP 或 mpc 等 MPD 应用播放、暂停、切歌、定位和调音量。"
-    # not in the source any more
-    "Playback pauses while setup runs.": "设置期间暂停播放。"
     # remote.html
     "Podcast Index answered with something the player did not expect.": ~
     # remote.html
     "Podcast Index did not answer.": ~
-    # not in the source any more
-    "Podcast Index does not know that feed address.": ~
     # remote.html
     "Podcast Index refused that key and secret.": ~
     # remote.html
@@ -564,8 +550,6 @@ zh-CN:
     "SLEEP": "睡眠"
     # ui.c
     "SLEEP %dM": "睡眠%d分"
-    # not in the source any more
-    "START": "开始"
     # panel.c
     "STEREO": "立体声"
     # panel.c
@@ -704,8 +688,6 @@ zh-CN:
     "The player did not understand that.": ~
     # remote.html
     "The player is already asking about something else. Answer it on the player; this page will ask again.": ~
-    # not in the source any more
-    "The player is asking about another browser. Try again in a moment.": "播放器正在询问另一个浏览器。请稍后再试。"
     # remote.html
     "The player is on %s, and you are on its cable.": "播放器连接在 %s，你通过它的网线连接。"
     # remote.html
@@ -796,8 +778,6 @@ zh-CN:
     "Waiting for a network.": "正在等待网络。"
     # player.c
     "Waiting for network": "等待网络"
-    # not in the source any more
-    "Web radio, MPD, the remote and podcast downloads work on the cable.": ~
     # player.c
     "Web setup is open": "网页设置已开启"
     # netform.c, remote.c
